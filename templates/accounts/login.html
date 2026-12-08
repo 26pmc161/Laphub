@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign In | LapHub Enterprise Architecture{% endblock %}
+
+{% block content %}
+<main class="flex-1 w-full max-w-[480px] mx-auto px-4 py-16 flex items-center justify-center">
+  <div class="glass-surface w-full rounded-2xl p-space-xl border border-border-highlight shadow-2xl relative overflow-hidden glow-cyan-sm">
+    <div class="absolute -right-20 -top-20 w-48 h-48 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="text-center mb-space-lg">
+      <div class="w-12 h-12 rounded-xl bg-surface-card border border-border-highlight flex items-center justify-center text-primary-container mx-auto mb-3 glow-cyan-sm">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">laptop_chromebook</span>
+      </div>
+      <h1 class="font-headline-md text-headline-md font-bold text-text-primary tracking-tight">Access Hardware Node</h1>
+      <p class="font-body-sm text-text-secondary mt-1">Authenticate into LapHub to manage requisitions, orders, and telemetry.</p>
+    </div>
+
+    <form action="{% url 'accounts:login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" method="POST" class="space-y-space-md">
+      {% csrf_token %}
+      {% if request.GET.next %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}"/>
+      {% elif request.POST.next %}
+        <input type="hidden" name="next" value="{{ request.POST.next }}"/>
+      {% endif %}
+      <div>
+        <label for="email_or_username" class="block font-label-md text-xs text-text-secondary mb-1">Email or Username</label>
+        <div class="relative">
+          <input 
+            id="email_or_username"
+            name="email_or_username" 
+            type="text" 
+            required 
+            value="{{ request.POST.email_or_username|default:'' }}"
+            placeholder="operator@domain.com" 
+            class="w-full h-11 px-3 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-label-md text-xs text-text-secondary mb-1">Secure Password</label>
+        <div class="relative">
+          <input 
+            name="password" 
+            type="password" 
+            required 
+            placeholder="••••••••" 
+            class="w-full h-11 px-3 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-label-mono text-text-muted">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" checked class="w-3.5 h-3.5 rounded text-primary-container bg-surface-base border-gray-600 focus:ring-0"/>
+          <span>Persist session</span>
+        </label>
+      </div>
+
+      <button type="submit" class="w-full h-11 rounded-xl bg-primary-container hover:bg-primary text-surface-base font-headline-sm text-sm font-bold flex items-center justify-center gap-2 glow-cyan-button active:scale-[0.99] transition-all">
+        <span class="material-symbols-outlined text-base">login</span>
+        <span>Authorize & Enter Node</span>
+      </button>
+
+      <div class="pt-2 text-center text-xs font-body-sm text-text-secondary">
+        Don't have a registered node? 
+        <a href="{% url 'accounts:register' %}{% if request.GET.next %}?next={{ request.GET.next }}{% elif request.POST.next %}?next={{ request.POST.next }}{% endif %}" class="text-primary-container font-semibold hover:underline">Create Account</a>
+      </div>
+    </form>
+  </div>
+</main>
+{% endblock %}

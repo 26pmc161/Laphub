@@ -1,0 +1,789 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ laptop.title }} | LapHub{% endblock %}
+
+{% block content %}
+<!-- Contextual Breadcrumb Strip -->
+<div class="w-full bg-surface-dim/40 border-b border-border-subtle">
+  <div class="max-w-[1440px] mx-auto px-space-lg md:px-margin-desktop py-2.5 flex items-center gap-2 font-label-md text-label-md text-text-muted overflow-x-auto whitespace-nowrap">
+    <a class="hover:text-text-primary transition-colors flex items-center gap-1" href="{% url 'core:home' %}">
+      <span class="material-symbols-outlined text-sm">home</span> Store
+    </a>
+    <span class="material-symbols-outlined text-xs text-text-muted">chevron_right</span>
+    <a class="hover:text-text-primary transition-colors" href="{% url 'catalog:list' %}">Laptops</a>
+    <span class="material-symbols-outlined text-xs text-text-muted">chevron_right</span>
+    <a class="hover:text-text-primary transition-colors" href="{% url 'catalog:list' %}?brand={{ laptop.brand.name }}">{{ laptop.brand.name }}</a>
+    <span class="material-symbols-outlined text-xs text-text-muted">chevron_right</span>
+    <span class="text-text-primary font-medium">{{ laptop.title }}</span>
+  </div>
+</div>
+
+<!-- Main PDP Container -->
+<main class="flex-1 max-w-[1440px] mx-auto w-full px-space-lg md:px-margin-desktop py-space-xl">
+  <!-- Top Product Stage Split Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+    
+    <!-- Left Column: Interactive Product Gallery (7 Cols) -->
+    <div class="lg:col-span-7 flex flex-col gap-space-md sticky lg:top-28">
+      <!-- Main High-Res Showcase Canvas -->
+      <div class="relative w-full aspect-[16/10] bg-surface-card/80 backdrop-blur-md border border-border-subtle rounded-xl overflow-hidden group flex items-center justify-center p-6">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,229,255,0.08)_0%,_transparent_70%)] pointer-events-none"></div>
+        
+        <!-- Badges Floating Over Image -->
+        <div class="absolute top-4 left-4 z-10 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-surface-base/80 backdrop-blur-md border border-border-subtle text-primary-container font-label-mono text-xs flex items-center gap-1.5 shadow-lg">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+            2024 PLATFORM REFRESH
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-base/80 backdrop-blur-md border border-purple-500/30 text-purple-400 font-label-mono text-xs">
+            {{ laptop.display|slice:":13" }}
+          </span>
+        </div>
+
+        <!-- 360 View Indicator Badge -->
+        <div class="absolute top-4 right-4 z-10">
+          <button onclick="showToast('Initiating 360-degree holographic telemetry...', 'success')" class="px-3 py-1.5 rounded-full bg-surface-card/90 backdrop-blur-md border border-border-subtle hover:border-primary-container text-text-secondary hover:text-primary-container transition-all flex items-center gap-1.5 font-label-mono text-xs cursor-pointer shadow-lg active:scale-95">
+            <span class="material-symbols-outlined text-sm">360</span>
+            <span>Interactive 360°</span>
+          </button>
+        </div>
+
+        <!-- Main Product Hardware Render -->
+        <img 
+          id="mainGalleryImg"
+          src="{{ laptop.main_image }}" 
+          alt="{{ laptop.title }}"
+          class="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] transition-all duration-300 transform group-hover:scale-[1.02]"
+        />
+        <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border-highlight to-transparent opacity-60"></div>
+      </div>
+
+      <!-- Dynamic Multi-Image Gallery Strip -->
+      <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-space-sm py-1">
+        {% for img in laptop.all_images %}
+          <button 
+            type="button"
+            onclick="switchGalleryImage('{{ img.url }}', this)" 
+            class="gallery-thumb group relative aspect-[16/11] bg-surface-card/80 border {% if forloop.first %}border-2 border-primary-container shadow-sm glow-cyan-sm{% else %}border-border-subtle hover:border-border-highlight{% endif %} rounded-lg p-1.5 overflow-hidden flex items-center justify-center transition-all bg-surface-container-lowest cursor-pointer"
+            title="{{ img.label }}"
+          >
+            <img src="{{ img.url }}" class="w-full h-full object-contain {% if not forloop.first %}opacity-75 group-hover:opacity-100{% endif %} transition-opacity" alt="{{ img.label }}"/>
+            <span class="absolute bottom-1 right-1 font-label-mono text-[8px] text-text-muted bg-surface-base/90 px-1 rounded truncate max-w-[90%]">{{ img.label|slice:":12" }}</span>
+          </button>
+        {% empty %}
+          <button 
+            type="button"
+            onclick="switchGalleryImage('{{ laptop.main_image }}', this)" 
+            class="gallery-thumb group relative aspect-[16/11] bg-surface-card/80 border-2 border-primary-container rounded-lg p-2 overflow-hidden flex items-center justify-center transition-all bg-surface-container-lowest"
+          >
+            <img src="{{ laptop.main_image }}" class="w-full h-full object-contain" alt="Main"/>
+            <span class="absolute bottom-1 right-1 font-label-mono text-[8px] text-primary-container bg-surface-base/90 px-1 rounded">Primary</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      <!-- Quick Proof Badges -->
+      <div class="grid grid-cols-3 gap-space-sm pt-2">
+        <div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-card/40 border border-border-subtle">
+          <span class="material-symbols-outlined text-primary-container text-lg">local_shipping</span>
+          <div class="leading-none">
+            <p class="font-label-md text-label-md text-text-primary">Insured Freight</p>
+            <p class="font-body-sm text-body-sm text-text-muted">Air express courier</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-card/40 border border-border-subtle">
+          <span class="material-symbols-outlined text-status-success text-lg">verified_user</span>
+          <div class="leading-none">
+            <p class="font-label-md text-label-md text-text-primary">Official Brand Node</p>
+            <p class="font-body-sm text-body-sm text-text-muted">Genuine factory seal</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-card/40 border border-border-subtle">
+          <span class="material-symbols-outlined text-purple-400 text-lg">autorenew</span>
+          <div class="leading-none">
+            <p class="font-label-md text-label-md text-text-primary">30-Day Zero Dead Pixel</p>
+            <p class="font-body-sm text-body-sm text-text-muted">Direct panel swap</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Product Title, Configurations, Pricing & Purchase Blocks (5 Cols) -->
+    <div class="lg:col-span-5 flex flex-col gap-space-lg">
+      <!-- Header Info & Rating -->
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-label-mono text-label-mono text-text-muted">SKU: {{ laptop.sku }}</span>
+          {% if laptop.is_available_for_purchase %}
+            <span class="px-2.5 py-0.5 rounded-full font-label-mono text-xs bg-status-success/10 border border-status-success/30 text-status-success flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+              {{ laptop.stock_status_label }} - Ships Today
+            </span>
+          {% else %}
+            <span class="px-2.5 py-0.5 rounded-full font-label-mono text-xs bg-status-danger/10 border border-status-danger/30 text-status-danger flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span>
+              {{ laptop.stock_status_label }}
+            </span>
+          {% endif %}
+        </div>
+        <div class="flex items-center gap-2 mb-2">
+          <a href="{% url 'catalog:list' %}?brand={{ laptop.brand.name }}" class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-xs font-semibold hover:bg-primary-container/20 transition-colors" title="Brand: {{ laptop.brand.name }}">
+            {{ laptop.brand.name }}
+          </a>
+          <a href="{% url 'catalog:list' %}?category={{ laptop.category.slug }}" class="px-2.5 py-0.5 rounded-full bg-surface-card border border-border-subtle text-text-secondary font-label-mono text-xs hover:text-text-primary transition-colors" title="Category: {{ laptop.category.name }}">
+            {{ laptop.category.name }}
+          </a>
+        </div>
+        <h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight mb-2">
+          {{ laptop.title }}
+        </h1>
+        <p class="font-body-md text-body-md text-text-secondary">
+          {{ laptop.description|default:"Ultra-slim 16-inch creator & esports flagship. CNC milled unibody, ROG Nebula OLED 0.2ms display, and dedicated neural processing silicon." }}
+        </p>
+        {% if laptop.brand.description %}
+          <p class="font-body-sm text-xs text-text-muted mt-2 border-l-2 border-primary-container pl-2.5 italic">
+            {{ laptop.brand.name }}: {{ laptop.brand.description }}
+          </p>
+        {% endif %}
+
+        <!-- Buyer Rating -->
+        <div class="flex items-center gap-3 mt-3 pt-3 border-t border-border-subtle">
+          <div class="flex items-center text-status-warning">
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="font-label-md text-label-md text-text-primary ml-1.5 font-bold">{{ laptop.rating }}</span>
+          </div>
+          <span class="text-text-muted">•</span>
+          <a class="font-label-md text-label-md text-primary-container hover:underline" href="#reviews">
+            {{ laptop.review_count }} Verified Architect & Gamer Reviews
+          </a>
+        </div>
+      </div>
+
+      <!-- Price Section -->
+      <div class="p-space-md rounded-xl bg-surface-card/90 border border-border-subtle backdrop-blur-md">
+        <div class="flex items-baseline justify-between">
+          <div class="flex items-baseline gap-3">
+            <span id="activePriceDisplay" class="font-display-hero-mobile text-display-hero-mobile font-extrabold text-text-primary tracking-tight">
+              ₹{{ laptop.price }}
+            </span>
+            {% if laptop.original_price %}
+              <span class="font-body-lg text-body-lg text-text-muted line-through">
+                ₹{{ laptop.original_price }}
+              </span>
+            {% endif %}
+          </div>
+          {% if laptop.discount_percent > 0 %}
+            <span class="px-2 py-1 rounded bg-status-success/20 text-status-success font-label-mono text-xs font-bold border border-status-success/30">
+              SAVE {{ laptop.discount_percent }}%
+            </span>
+          {% endif %}
+        </div>
+        <p class="font-body-sm text-body-sm text-text-muted mt-1 flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm text-primary-container">payments</span>
+          Starting at ₹12,999/mo with 0% APR financing via LapHub Enterprise Node.
+        </p>
+      </div>
+
+      <!-- Hardware Configuration Selectors -->
+      <div class="space-y-space-md">
+        <!-- GPU Selector -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="font-label-md text-label-md text-text-secondary uppercase">Graphics Processing Unit (GPU)</label>
+            <span class="font-label-mono text-xs text-primary-container">Dynamic Boost Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm">
+            <button type="button" class="config-opt p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-label-md text-label-md text-text-primary font-bold">{{ laptop.gpu }}</span>
+                <span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#00e5ff]"></span>
+              </div>
+              <span class="inline-block mt-1 font-label-mono text-[11px] text-primary-container font-semibold">Base Config</span>
+            </button>
+            <button type="button" class="config-opt p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-label-md text-label-md text-text-secondary font-medium">Overclocked Edition</span>
+              </div>
+              <span class="inline-block mt-1 font-label-mono text-[11px] text-status-success">+₹18,500</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CPU Selector -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="font-label-md text-label-md text-text-secondary uppercase">Processor (CPU)</label>
+            <span class="font-label-mono text-xs text-text-muted">Intel AI Boost / Apple Neural</span>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm">
+            <button type="button" class="config-opt p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-label-md text-label-md text-text-primary font-bold">{{ laptop.processor }}</span>
+                <span class="material-symbols-outlined text-primary-container text-sm">check_circle</span>
+              </div>
+            </button>
+            <button type="button" class="config-opt p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+              <span class="font-label-md text-label-md text-text-secondary font-medium block">Extreme Binned Die</span>
+              <span class="inline-block mt-1 font-label-mono text-[11px] text-text-muted">+₹15,000</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RAM Selector -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="font-label-md text-label-md text-text-secondary uppercase">Unified Memory (RAM)</label>
+            <span class="font-label-mono text-xs text-text-muted">High-Bandwidth Bus</span>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm">
+            <button type="button" class="config-opt p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all">
+              <span class="font-label-md text-label-md text-text-primary font-bold block">{{ laptop.ram }}</span>
+              <span class="font-label-mono text-[11px] text-text-muted">Included</span>
+            </button>
+            <button type="button" class="config-opt p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+              <span class="font-label-md text-label-md text-text-secondary font-medium block">64GB Dual-Channel</span>
+              <span class="font-label-mono text-[11px] text-text-muted">+₹24,000 Pro Tier</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Highlights Box -->
+      <div class="p-4 rounded-xl bg-surface-container-low/70 border border-border-subtle flex flex-col gap-2.5">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container text-lg">bolt</span>
+          <span class="font-label-md text-label-md text-text-primary font-semibold">Engineering Vanguard Highlights</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-body-sm text-body-sm text-text-secondary">
+          <div class="bg-surface-card/80 p-2 rounded border border-border-subtle">
+            <p class="font-label-mono text-text-primary text-xs font-bold">{{ laptop.display|slice:":12" }}</p>
+            <p class="text-[11px] text-text-muted">0.2ms OLED Nebula</p>
+          </div>
+          <div class="bg-surface-card/80 p-2 rounded border border-border-subtle">
+            <p class="font-label-mono text-text-primary text-xs font-bold">1.49 cm Chassis</p>
+            <p class="text-[11px] text-text-muted">CNC Aircraft alloy</p>
+          </div>
+          <div class="bg-surface-card/80 p-2 rounded border border-border-subtle">
+            <p class="font-label-mono text-text-primary text-xs font-bold">0dB Ambient</p>
+            <p class="text-[11px] text-text-muted">Liquid metal vector</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Purchase Action Form -->
+      <form action="{% url 'cart:add' laptop.id %}" method="POST" class="flex flex-col gap-space-sm pt-2">
+        {% csrf_token %}
+        <input type="hidden" name="specs" value="{{ laptop.processor }} • {{ laptop.gpu }} • {{ laptop.ram }}"/>
+        <div class="flex gap-space-sm">
+          <!-- Quantity Picker -->
+          <div class="flex items-center border border-border-subtle rounded-lg bg-surface-card px-2">
+            <button type="button" onclick="const q = document.getElementById('itemQty'); if (q.value > 1) q.value--;" class="w-8 h-10 flex items-center justify-center text-text-secondary hover:text-text-primary active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-sm">remove</span>
+            </button>
+            <input type="number" id="itemQty" name="quantity" value="1" min="1" max="{{ laptop.stock }}" class="w-10 text-center font-label-mono text-sm text-text-primary font-bold bg-transparent border-none focus:ring-0 p-0"/>
+            <button type="button" onclick="const q = document.getElementById('itemQty'); q.value++;" class="w-8 h-10 flex items-center justify-center text-text-secondary hover:text-text-primary active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-sm">add</span>
+            </button>
+          </div>
+
+          <!-- Primary CTA: Add to Cart -->
+          {% if laptop.is_available_for_purchase %}
+            <button type="submit" class="flex-1 py-3 px-6 rounded-lg bg-primary-container text-surface-base font-label-lg text-label-lg font-bold hover:brightness-105 active:scale-98 transition-all flex items-center justify-center gap-2 glow-cyan-button">
+              <span class="material-symbols-outlined">shopping_bag</span>
+              <span>Add to Cart</span>
+            </button>
+          {% else %}
+            <button type="button" disabled class="flex-1 py-3 px-6 rounded-lg bg-surface-dim border border-border-subtle text-text-muted font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 cursor-not-allowed opacity-70">
+              <span class="material-symbols-outlined">block</span>
+              <span>{{ laptop.stock_status_label }}</span>
+            </button>
+          {% endif %}
+
+          <!-- Secondary: Wishlist -->
+          <button 
+            type="button" 
+            class="ajax-toggle-wishlist p-3 rounded-lg border {% if laptop.id in wishlist_laptop_ids %}border-status-danger/50 text-status-danger bg-status-danger/10{% else %}border-border-subtle bg-surface-card hover:border-status-danger/40 hover:text-status-danger text-text-secondary{% endif %} transition-all active:scale-95 flex items-center justify-center" 
+            title="{% if laptop.id in wishlist_laptop_ids %}Remove from Wishlist{% else %}Save to Wishlist{% endif %}"
+            data-laptop-id="{{ laptop.id }}"
+          >
+            <span class="material-symbols-outlined" style="{% if laptop.id in wishlist_laptop_ids %}font-variation-settings: 'FILL' 1;{% endif %}">favorite</span>
+          </button>
+        </div>
+
+        <!-- Instant Buy Button -->
+        <button type="submit" name="next" value="{% url 'orders:checkout' %}" class="w-full py-3 px-6 rounded-lg bg-surface-container-high border border-border-subtle hover:bg-surface-card-hover text-text-primary font-label-lg text-label-lg font-semibold active:scale-98 transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-primary-container">bolt</span>
+          <span>Instant Express Checkout</span>
+        </button>
+
+        <!-- Delivery Estimate Calculator -->
+        <div class="flex items-center justify-between p-3 rounded-lg bg-surface-card/40 border border-border-subtle font-body-sm text-body-sm text-text-secondary">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container text-sm">schedule</span>
+            <span>Order within <strong class="text-text-primary">3 hrs 42 mins</strong> for <strong>Tomorrow arrival</strong>.</span>
+          </div>
+          <span class="font-label-mono text-xs text-primary-container">Verified Node</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section Divider -->
+  <div class="h-px bg-border-subtle my-space-3xl w-full"></div>
+
+  <!-- Technical Specification Tabbed Table Module -->
+  <section class="mb-space-3xl" id="specifications">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-4">
+      <div>
+        <span class="font-label-mono text-xs text-primary-container uppercase tracking-wider">Engineering Blueprint</span>
+        <h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight mt-1">Full Technical Specifications</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:text-primary-container font-label-md text-label-md text-text-secondary flex items-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-sm">download</span>
+          <span>Download Spec Sheet (PDF)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Specs Table Container -->
+    <div class="rounded-xl border border-border-subtle bg-surface-card/70 backdrop-blur-md overflow-hidden shadow-xl">
+      <table class="w-full text-left border-collapse spec-table">
+        <thead>
+          <tr class="bg-surface-dim/90 border-b border-border-subtle">
+            <th class="py-3.5 px-6 font-label-mono text-xs font-semibold text-text-secondary uppercase w-1/4">Hardware Domain</th>
+            <th class="py-3.5 px-6 font-label-mono text-xs font-semibold text-text-secondary uppercase w-3/4">Architecture Specification & Standards</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border-subtle font-body-sm text-body-sm">
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">tv</span>
+              Display Matrix
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.display }}. 0.2ms gray-to-gray response, 100% DCI-P3 color gamut, DisplayHDR True Black certified, Dolby Vision HDR support, factory calibrated Delta E &lt; 1.
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">memory</span>
+              Central Processor (CPU)
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.processor }} with dedicated neural processing silicon (NPU) for accelerated local machine learning workloads and high-throughput thread compilation.
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">sports_esports</span>
+              Graphics Subsystem (GPU)
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.gpu }}. High-TGP sustained power envelope with hardware Ray Tracing Cores, DLSS 3.5 Frame Generation, and Advanced Optimus MUX switching.
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">storage</span>
+              Memory & Storage Array
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.ram }} high-frequency memory bus. Primary storage: {{ laptop.storage }} PCIe 4.0 NVMe SSD (up to 7,200 MB/s sequential throughput).
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">cable</span>
+              High-Speed I/O & Networking
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.io_ports }}. Wi-Fi 7 (802.11be) triple-band + Bluetooth 5.4 wireless controller.
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">battery_charging_full</span>
+              Battery & Thermals
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.battery_thermals }}. Intelligent Cooling dual fans with vapor chamber thermodynamics and liquid metal thermal interface.
+            </td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container text-base">straighten</span>
+              Chassis & Form Factor
+            </td>
+            <td class="py-4 px-6 text-text-secondary">
+              {{ laptop.chassis_dimensions }}. CNC-machined aerospace alloy unibody with precision anodized finish.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Verified Customer Reviews & Interactive Telemetry Section -->
+  <section class="mb-space-3xl" id="reviews">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+      <!-- Left: Rating Summary Breakdown (4 Cols) -->
+      <div class="lg:col-span-4 p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle h-fit">
+        <h3 class="font-headline-sm text-headline-sm text-text-primary">Verified Hardware Telemetry</h3>
+        <p class="font-body-sm text-body-sm text-text-muted mt-0.5">Real-world thermal and workflow benchmarks from verified purchasers.</p>
+        
+        <!-- Big Rating Badge -->
+        <div class="flex items-baseline gap-3 my-4">
+          <span class="font-display-hero text-display-hero text-primary-container leading-none font-bold">{{ laptop.rating }}</span>
+          <div>
+            <div class="flex text-status-warning text-base">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <p class="font-label-mono text-xs text-text-secondary mt-1">{{ recommend_pct }}% Recommendation Rate</p>
+            <p class="font-label-mono text-[11px] text-text-muted mt-0.5">{{ total_reviews }} Verified Review{{ total_reviews|pluralize }}</p>
+          </div>
+        </div>
+
+        <!-- Rating Bars -->
+        <div class="space-y-2.5 my-4">
+          <div class="flex items-center gap-2 font-label-mono text-xs">
+            <span class="w-12 text-text-muted">5 Stars</span>
+            <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: {{ breakdown_pct.5 }}%;"></div>
+            </div>
+            <span class="w-8 text-right text-text-secondary">{{ breakdown_pct.5 }}%</span>
+          </div>
+          <div class="flex items-center gap-2 font-label-mono text-xs">
+            <span class="w-12 text-text-muted">4 Stars</span>
+            <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full bg-primary-container/80 rounded-full transition-all duration-500" style="width: {{ breakdown_pct.4 }}%;"></div>
+            </div>
+            <span class="w-8 text-right text-text-secondary">{{ breakdown_pct.4 }}%</span>
+          </div>
+          <div class="flex items-center gap-2 font-label-mono text-xs">
+            <span class="w-12 text-text-muted">3 Stars</span>
+            <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full bg-primary-container/60 rounded-full transition-all duration-500" style="width: {{ breakdown_pct.3 }}%;"></div>
+            </div>
+            <span class="w-8 text-right text-text-secondary">{{ breakdown_pct.3 }}%</span>
+          </div>
+          <div class="flex items-center gap-2 font-label-mono text-xs">
+            <span class="w-12 text-text-muted">2 Stars</span>
+            <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full bg-primary-container/40 rounded-full transition-all duration-500" style="width: {{ breakdown_pct.2 }}%;"></div>
+            </div>
+            <span class="w-8 text-right text-text-secondary">{{ breakdown_pct.2 }}%</span>
+          </div>
+          <div class="flex items-center gap-2 font-label-mono text-xs">
+            <span class="w-12 text-text-muted">1 Star</span>
+            <div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full bg-primary-container/20 rounded-full transition-all duration-500" style="width: {{ breakdown_pct.1 }}%;"></div>
+            </div>
+            <span class="w-8 text-right text-text-secondary">{{ breakdown_pct.1 }}%</span>
+          </div>
+        </div>
+
+        <!-- Purchase Gating & Action Button -->
+        {% if not user.is_authenticated %}
+          <!-- Unauthenticated Guest -->
+          <div class="mt-5 p-3.5 rounded-xl bg-surface-dim/70 border border-border-subtle flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-text-secondary font-label-mono text-xs font-semibold">
+              <span class="material-symbols-outlined text-sm text-primary-container">lock</span>
+              <span>Verified Purchaser Access</span>
+            </div>
+            <p class="font-body-sm text-xs text-text-muted leading-relaxed">
+              Only verified customers who purchased this architecture can rate and review.
+            </p>
+            <a href="{% url 'accounts:login' %}?next={{ request.path }}#reviews" class="w-full mt-1 py-2 px-3 rounded-lg border border-primary-container/40 bg-primary-container/10 hover:bg-primary-container/20 text-primary-container font-label-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-sm">login</span>
+              <span>Sign In to Leave a Review</span>
+            </a>
+          </div>
+        {% elif not has_purchased %}
+          <!-- Authenticated but NOT Purchased -->
+          <div class="mt-5 p-3.5 rounded-xl bg-surface-dim/70 border border-status-warning/30 flex flex-col gap-2.5">
+            <div class="flex items-center gap-2 text-status-warning font-label-mono text-xs font-semibold">
+              <span class="material-symbols-outlined text-base">verified_user</span>
+              <span>Verified Purchase Required</span>
+            </div>
+            <p class="font-body-sm text-xs text-text-muted leading-relaxed">
+              Reviews are restricted exclusively to customers who have ordered and received this hardware unit.
+            </p>
+            <div class="p-2 rounded bg-surface-base/80 border border-border-subtle/50 text-[11px] font-label-mono text-text-secondary">
+              Account: <span class="text-text-primary">{{ request.user.email|default:request.user.username }}</span>
+              <br><span class="text-status-warning">No completed order found for this SKU.</span>
+            </div>
+            <a href="#activePriceDisplay" onclick="document.querySelector('#addToCartBtn')?.scrollIntoView({behavior:'smooth'})" class="w-full mt-1 py-2 px-3 rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-card-hover text-text-primary font-label-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-sm">shopping_cart</span>
+              <span>Purchase Hardware to Review</span>
+            </a>
+          </div>
+        {% else %}
+          <!-- Authenticated AND Verified Purchaser -->
+          <div class="mt-5 p-3.5 rounded-xl bg-status-success/10 border border-status-success/30 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-success/20 border border-status-success/40 text-status-success font-label-mono text-[10px] font-bold">
+                <span class="material-symbols-outlined text-xs">verified</span>
+                VERIFIED PURCHASER UNLOCKED
+              </span>
+            </div>
+            <p class="font-body-sm text-xs text-text-secondary">
+              {% if user_review %}
+                You reviewed this hardware on {{ user_review.created_at|date:"M d, Y" }}. You can update your benchmark feedback anytime.
+              {% else %}
+                You have verified ownership of this hardware unit. Share your real-world performance benchmarks!
+              {% endif %}
+            </p>
+            <button 
+              type="button" 
+              onclick="openReviewModal()" 
+              class="w-full py-2.5 rounded-lg bg-primary-container text-on-primary font-semibold text-xs hover:glow-button active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-primary-container/20"
+            >
+              <span class="material-symbols-outlined text-sm">rate_review</span>
+              <span>{% if user_review %}Edit Your Review{% else %}Submit Benchmark & Review{% endif %}</span>
+            </button>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Right: Reviews List (8 Cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-space-md">
+        {% if reviews %}
+          {% for rev in reviews %}
+            <div class="p-4 rounded-xl bg-surface-card/60 border {% if rev.user == request.user %}border-primary-container/40 shadow-lg glow-cyan/10{% else %}border-border-subtle{% endif %} flex flex-col gap-3 transition-colors">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-surface-container-high border border-border-subtle flex items-center justify-center text-primary-container font-bold text-xs uppercase">
+                    {{ rev.author_name|slice:":2" }}
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-label-md text-label-md text-text-primary font-semibold">{{ rev.author_name }}</span>
+                      {% if rev.role_title %}
+                        <span class="text-text-muted text-xs">({{ rev.role_title }})</span>
+                      {% endif %}
+                      {% if rev.is_verified_purchaser %}
+                        <span class="px-1.5 py-0.2 rounded bg-status-success/10 text-status-success border border-status-success/20 font-label-mono text-[9px]">VERIFIED PURCHASER</span>
+                      {% endif %}
+                      {% if rev.user == request.user %}
+                        <span class="px-1.5 py-0.2 rounded bg-primary-container/10 text-primary-container border border-primary-container/30 font-label-mono text-[9px]">YOUR REVIEW</span>
+                      {% endif %}
+                    </div>
+                    <p class="font-label-mono text-[11px] text-text-muted mt-0.5">Telemetry Benchmark • {{ rev.created_at|date:"M d, Y" }}</p>
+                  </div>
+                </div>
+                <div class="flex text-status-warning text-xs">
+                  {% for star_idx in "12345" %}
+                    {% if forloop.counter <= rev.rating %}
+                      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    {% else %}
+                      <span class="material-symbols-outlined text-border-subtle" style="font-variation-settings: 'FILL' 0;">star</span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+              <p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+                "{{ rev.comment }}"
+              </p>
+            </div>
+          {% endfor %}
+        {% else %}
+          <!-- Empty State -->
+          <div class="p-12 rounded-xl bg-surface-card/40 border border-dashed border-border-subtle flex flex-col items-center justify-center text-center">
+            <div class="w-14 h-14 rounded-full bg-surface-dim border border-border-subtle flex items-center justify-center text-text-muted mb-3">
+              <span class="material-symbols-outlined text-2xl">rate_review</span>
+            </div>
+            <h4 class="font-headline-sm text-base font-semibold text-text-primary">No Verified Reviews Yet</h4>
+            <p class="font-body-sm text-xs text-text-muted max-w-sm mt-1.5 leading-relaxed">
+              Be the first verified customer to deploy this hardware architecture and submit workflow telemetry benchmarks.
+            </p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: SUBMIT / EDIT VERIFIED CUSTOMER REVIEW                             -->
+  <!-- ========================================================================= -->
+  {% if has_purchased %}
+  <div id="review-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden overflow-y-auto">
+    <div class="bg-surface-card border border-primary-container/40 w-full max-w-lg rounded-2xl p-space-lg shadow-2xl relative my-8 glow-cyan animate-in fade-in zoom-in-95">
+      
+      <div class="flex items-start justify-between pb-3 border-b border-border-subtle mb-4">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-status-success/15 border border-status-success/30 text-status-success font-label-mono text-[10px] font-bold mb-1">
+            <span class="material-symbols-outlined text-xs">verified</span>
+            VERIFIED PURCHASER BENCHMARK
+          </span>
+          <h3 class="font-headline-sm text-base font-bold text-text-primary">
+            {% if user_review %}Edit Your Hardware Review{% else %}Submit Telemetry Benchmark & Review{% endif %}
+          </h3>
+          <p class="font-label-mono text-xs text-primary-container mt-0.5">{{ laptop.title }} (SKU: {{ laptop.sku }})</p>
+        </div>
+        <button type="button" onclick="closeReviewModal()" class="text-text-muted hover:text-text-primary p-1 rounded-lg">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form action="{% url 'catalog:submit_review' laptop.slug %}" method="POST" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="rating" id="review_rating_input" value="{{ user_review.rating|default:5 }}"/>
+
+        <!-- Interactive 5-Star Rating Selector -->
+        <div>
+          <label class="block font-label-md text-label-md text-text-secondary mb-1.5">Hardware Rating *</label>
+          <div class="flex items-center gap-1.5 py-1">
+            {% for star_val in "12345" %}
+              <button 
+                type="button" 
+                onclick="setReviewRating({{ star_val }})" 
+                class="review-star-btn p-1 rounded hover:bg-surface-dim transition-all active:scale-95 cursor-pointer text-status-warning"
+                data-star="{{ star_val }}"
+              >
+                <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">star</span>
+              </button>
+            {% endfor %}
+          </div>
+          <span id="review_rating_text" class="font-label-mono text-xs text-primary-container font-semibold">
+            5 Stars - Exceptional Flagship Architecture
+          </span>
+        </div>
+
+        <!-- Author Name and Professional Specialty -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-label-md text-xs text-text-secondary mb-1">Reviewer Display Name *</label>
+            <input 
+              name="author_name" 
+              type="text" 
+              required
+              value="{{ user_review.author_name|default:request.user.get_full_name|default:request.user.username }}" 
+              class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary text-xs font-medium focus:border-primary-container outline-none"
+              placeholder="e.g. Alex Mercer"
+            />
+          </div>
+          <div>
+            <label class="block font-label-md text-xs text-text-secondary mb-1">Professional Role / Specialty</label>
+            <input 
+              name="role_title" 
+              type="text" 
+              value="{{ user_review.role_title|default:'Verified Architect' }}" 
+              class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary text-xs font-medium focus:border-primary-container outline-none"
+              placeholder="e.g. Senior ML Engineer, 3D Artist"
+            />
+          </div>
+        </div>
+
+        <!-- Telemetry & Review Comment -->
+        <div>
+          <label class="block font-label-md text-xs text-text-secondary mb-1">Benchmark & Technical Feedback *</label>
+          <textarea 
+            name="comment" 
+            required 
+            rows="4" 
+            class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary text-xs leading-relaxed focus:border-primary-container outline-none placeholder:text-text-muted"
+            placeholder="Describe real-world sustained thermals under load, fan acoustics, OLED color accuracy, compilation speeds, and chassis ergonomics..."
+          >{{ user_review.comment|default:'' }}</textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="pt-3 border-t border-border-subtle flex items-center justify-end gap-2.5">
+          <button 
+            type="button" 
+            onclick="closeReviewModal()" 
+            class="px-4 py-2 rounded-lg bg-surface-dim border border-border-subtle hover:bg-surface-card-hover text-text-secondary hover:text-text-primary text-xs font-semibold transition-all cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            class="px-5 py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-xs hover:glow-button active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer shadow-lg shadow-primary-container/25"
+          >
+            <span class="material-symbols-outlined text-sm">send</span>
+            <span>{% if user_review %}Save Updated Review{% else %}Publish Verified Review{% endif %}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openReviewModal() {
+      const modal = document.getElementById('review-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeReviewModal() {
+      const modal = document.getElementById('review-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function setReviewRating(starVal) {
+      const input = document.getElementById('review_rating_input');
+      if (input) input.value = starVal;
+
+      const stars = document.querySelectorAll('.review-star-btn');
+      stars.forEach((btn, idx) => {
+        const starIcon = btn.querySelector('.material-symbols-outlined');
+        if (idx < starVal) {
+          starIcon.classList.add('text-status-warning');
+          starIcon.classList.remove('text-border-subtle');
+          starIcon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          starIcon.classList.remove('text-status-warning');
+          starIcon.classList.add('text-border-subtle');
+          starIcon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+
+      const ratingLabels = {
+        1: '1 Star - Below Expectations',
+        2: '2 Stars - Suboptimal Performance',
+        3: '3 Stars - Satisfactory Hardware',
+        4: '4 Stars - High Performance Workhorse',
+        5: '5 Stars - Exceptional Flagship Architecture'
+      };
+      const labelEl = document.getElementById('review_rating_text');
+      if (labelEl) labelEl.textContent = ratingLabels[starVal] || `${starVal} Stars`;
+    }
+
+    // Set initial rating on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const initialRating = parseInt(document.getElementById('review_rating_input')?.value || '5', 10);
+      setReviewRating(initialRating);
+    });
+  </script>
+  {% endif %}
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const purchaseForm = document.querySelector('form[action*="/cart/add/"]');
+      if (purchaseForm) {
+        purchaseForm.addEventListener('submit', function(e) {
+          if (typeof window.IS_AUTHENTICATED !== 'undefined' && !window.IS_AUTHENTICATED) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof showToast === 'function') {
+              showToast('Please sign in to add items to your cart.', 'error');
+            }
+            const currentUrl = window.location.pathname + window.location.search;
+            setTimeout(function() {
+              window.location.href = '/accounts/login/?next=' + encodeURIComponent(currentUrl);
+            }, 800);
+          }
+        });
+      }
+    });
+  </script>
+</main>
+{% endblock %}

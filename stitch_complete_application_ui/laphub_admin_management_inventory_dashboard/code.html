@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LapHub Enterprise Management Node - Hardware Inventory &amp; Executive Dashboard</title>
+<!-- Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00363d",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#cdd7ff",
+            "primary": "#c3f5ff",
+            "primary-container": "#00e5ff",
+            "surface-variant": "#31353e",
+            "surface-container-lowest": "#0a0e16",
+            "status-danger": "#EF4444",
+            "outline-variant": "#3b494c",
+            "text-muted": "#6B7280",
+            "on-tertiary-fixed": "#23005c",
+            "border-subtle": "rgba(255, 255, 255, 0.08)",
+            "tertiary-fixed": "#e9ddff",
+            "border-highlight": "rgba(0, 229, 255, 0.3)",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed-variant": "#004f58",
+            "on-tertiary-fixed-variant": "#5516be",
+            "surface-container-highest": "#31353e",
+            "error": "#ffb4ab",
+            "on-tertiary": "#3c0091",
+            "surface-card-hover": "#1F2937",
+            "tertiary-fixed-dim": "#d0bcff",
+            "outline": "#849396",
+            "background": "#0f131c",
+            "text-secondary": "#9CA3AF",
+            "surface-tint": "#00daf3",
+            "surface-base": "#0B0F17",
+            "on-background": "#dfe2ee",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-card": "#111827",
+            "secondary": "#b4c5ff",
+            "on-error": "#690005",
+            "surface-container": "#1c2028",
+            "surface-container-low": "#181c24",
+            "inverse-on-surface": "#2c3039",
+            "secondary-container": "#0053db",
+            "on-secondary-fixed-variant": "#003ea8",
+            "inverse-primary": "#006875",
+            "surface-bright": "#353942",
+            "status-warning": "#F59E0B",
+            "secondary-fixed": "#dbe1ff",
+            "on-secondary-fixed": "#00174b",
+            "tertiary": "#f2e9ff",
+            "inverse-surface": "#dfe2ee",
+            "on-surface": "#dfe2ee",
+            "tertiary-container": "#d9c8ff",
+            "on-primary-container": "#00626e",
+            "on-secondary": "#002a78",
+            "primary-fixed": "#9cf0ff",
+            "text-primary": "#F9FAFB",
+            "on-primary-fixed": "#001f24",
+            "primary-fixed-dim": "#00daf3",
+            "status-success": "#10B981",
+            "on-tertiary-container": "#6834d1",
+            "surface": "#0f131c",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-3xl": "4rem",
+            "gutter": "1.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-mono": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.025em", "fontWeight": "600" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* Glassmorphism, smooth glow, and custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0e16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+    .glow-cyan {
+      box-shadow: 0 0 24px -2px rgba(0, 229, 255, 0.25);
+    }
+    .glow-button {
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-text-primary min-h-screen font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT: SideNavBar (Admin Rail)                                 -->
+<!-- ========================================================================= -->
+<aside class="fixed top-0 left-0 h-screen w-[260px] p-space-md flex flex-col justify-between overflow-y-auto bg-surface-container-lowest border-r border-border-subtle shadow-xl z-40">
+<!-- Top Branding and Enterprise Node Badge -->
+<div>
+<div class="flex items-center gap-space-sm pb-space-lg mb-space-md border-b border-border-subtle">
+<div class="w-10 h-10 rounded-lg bg-surface-card border border-border-highlight flex items-center justify-center text-primary-container glow-cyan">
+<span class="material-symbols-outlined text-2xl" data-icon="memory">memory</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary tracking-tight">LapHub Management</span>
+<span class="font-label-mono text-label-mono text-text-muted flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-ping"></span>
+            Enterprise Hardware Node
+          </span>
+</div>
+</div>
+<!-- Rail Primary Navigation -->
+<nav class="space-y-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg bg-primary-container/10 text-primary-container border-l-2 border-primary-container font-label-md text-label-md active:scale-98 transition-transform" href="#dashboard">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card-hover/40 transition-colors font-label-md text-label-md" href="#inventory">
+<span class="material-symbols-outlined text-lg" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+<span class="ml-auto font-label-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-card border border-border-subtle text-text-secondary">1.4K</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card-hover/40 transition-colors font-label-md text-label-md" href="#orders">
+<span class="material-symbols-outlined text-lg" data-icon="receipt_long">receipt_long</span>
+<span>Orders</span>
+<span class="ml-auto w-2 h-2 rounded-full bg-status-warning"></span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card-hover/40 transition-colors font-label-md text-label-md" href="#customers">
+<span class="material-symbols-outlined text-lg" data-icon="group">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card-hover/40 transition-colors font-label-md text-label-md" href="#analytics">
+<span class="material-symbols-outlined text-lg" data-icon="monitoring">monitoring</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card-hover/40 transition-colors font-label-md text-label-md" href="#settings">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Quick Action CTA -->
+<div class="mt-space-xl pt-space-md border-t border-border-subtle">
+<button class="w-full flex items-center justify-center gap-space-xs py-2.5 px-space-md rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold hover:glow-button active:scale-95 transition-all duration-200" onclick="document.getElementById('add-laptop-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+<span>Add Hardware</span>
+</button>
+</div>
+</div>
+<!-- Bottom Rail Support & System Diagnostics -->
+<div class="space-y-3 pt-space-md border-t border-border-subtle">
+<div class="p-3 rounded-lg bg-surface-card/60 border border-border-subtle backdrop-blur-md">
+<div class="flex items-center justify-between text-xs text-text-muted mb-1">
+<span>Cluster CPU</span>
+<span class="font-label-mono text-primary-container">34%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-dim rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 34%"></div>
+</div>
+</div>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-card-hover/40 transition-colors font-label-md text-label-md" href="#support">
+<span class="material-symbols-outlined text-lg" data-icon="headset_mic">headset_mic</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-status-danger hover:bg-status-danger/10 transition-colors font-label-md text-label-md" href="#logout">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- MAIN ADMINISTRATIVE VIEWPORT (Offset by 260px for Side Rail)             -->
+<!-- ========================================================================= -->
+<div class="ml-0 md:ml-[260px] min-h-screen flex flex-col">
+<!-- Top Admin Header / Telemetry Bar -->
+<header class="sticky top-0 z-30 bg-surface-dim/80 backdrop-blur-md border-b border-border-subtle px-space-md md:px-space-xl py-space-sm flex flex-col md:flex-row items-center justify-between gap-space-md">
+<!-- System Telemetry Status Live Badge -->
+<div class="flex items-center gap-space-md w-full md:w-auto">
+<div class="flex items-center gap-2 px-space-sm py-1.5 rounded-full bg-surface-card border border-border-subtle font-label-mono text-label-mono">
+<span class="w-2 h-2 rounded-full bg-status-success animate-pulse"></span>
+<span class="text-text-primary hidden sm:inline">All Systems Operational</span>
+<span class="text-text-muted">• MySQL 8.4 Connected • Python 3.12 Engine</span>
+</div>
+</div>
+<!-- Global Omnisearch Bar -->
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-lg" data-icon="search">search</span>
+<input class="w-full pl-9 pr-10 py-1.5 rounded-lg bg-surface-card/80 border border-border-subtle focus:border-primary-container focus:ring-1 focus:ring-primary-container text-body-sm font-body-sm text-text-primary placeholder:text-text-muted transition-all outline-none" placeholder="Search orders, SKU, customer email..." type="text"/>
+<kbd class="absolute right-3 top-1/2 -translate-y-1/2 font-label-mono text-[10px] text-text-muted bg-surface-base px-1.5 py-0.5 rounded border border-border-subtle">⌘K</kbd>
+</div>
+<!-- Trailing Action and Admin Profile Cluster -->
+<div class="flex items-center gap-space-md w-full md:w-auto justify-end">
+<button class="relative p-2 rounded-lg bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary hover:border-border-highlight transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary-container rounded-full"></span>
+</button>
+<div class="h-6 w-px bg-border-subtle hidden md:block"></div>
+<!-- Admin Profile Badge -->
+<div class="flex items-center gap-space-sm pl-space-xs">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-secondary-container to-primary-container p-0.5">
+<div class="w-full h-full rounded-full bg-surface-card flex items-center justify-center text-primary-container font-headline-sm text-xs font-bold">
+              SA
+            </div>
+</div>
+<div class="hidden lg:flex flex-col text-left">
+<span class="font-label-md text-label-md text-text-primary font-semibold leading-tight">Super Administrator</span>
+<span class="font-label-mono text-xs text-text-muted">root@laphub.com</span>
+</div>
+<span class="material-symbols-outlined text-text-muted text-sm hidden lg:block" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</header>
+<!-- CONTENT WRAPPER -->
+<main class="flex-1 p-space-md md:p-space-xl max-w-[1440px] w-full mx-auto space-y-space-xl">
+<!-- Page Title & Operational Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg font-bold text-text-primary tracking-tight">Executive Management</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-label-mono font-semibold">SRS v4.1 Node</span>
+</div>
+<p class="font-body-md text-body-md text-text-secondary mt-1">High-performance warehouse inventory, live sales telemetry, and instant fulfillment dispatch.</p>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-card border border-border-subtle hover:bg-surface-card-hover font-label-md text-label-md text-text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="file_download">file_download</span>
+<span>Export CSV</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-card border border-border-subtle hover:bg-surface-card-hover font-label-md text-label-md text-text-primary transition-all active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="sync">sync</span>
+<span>Sync ERP</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:glow-button active:scale-95 transition-all" onclick="document.getElementById('add-laptop-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-base" data-icon="add">add</span>
+<span>Add Laptop SKU</span>
+</button>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- SECTION 1: EXECUTIVE KPI METRIC CARDS (Bento Grid)                        -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1: Gross Revenue -->
+<div class="p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md relative overflow-hidden group hover:border-primary-container/40 transition-all duration-300">
+<div class="absolute top-0 right-0 w-28 h-28 bg-primary-container/5 rounded-full blur-2xl group-hover:bg-primary-container/10 transition-all"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Gross Revenue</span>
+<div class="w-8 h-8 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-lg" data-icon="payments">payments</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg font-bold text-text-primary tracking-tight mb-1">$384,920</div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono">
+<span class="inline-flex items-center text-status-success font-semibold">
+<span class="material-symbols-outlined text-sm mr-0.5" data-icon="trending_up">trending_up</span> +18.4%
+            </span>
+<span class="text-text-muted">vs last month</span>
+</div>
+</div>
+<!-- KPI 2: Active Inventory Units -->
+<div class="p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md relative overflow-hidden group hover:border-primary-container/40 transition-all duration-300">
+<div class="absolute top-0 right-0 w-28 h-28 bg-secondary-container/10 rounded-full blur-2xl group-hover:bg-secondary-container/20 transition-all"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Active Inventory</span>
+<div class="w-8 h-8 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg" data-icon="inventory">inventory</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg font-bold text-text-primary tracking-tight mb-1">1,420 Units</div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-text-muted">
+<span class="text-text-primary font-semibold">42 SKUs</span> across <span class="text-primary-container font-semibold">8 Brands</span>
+</div>
+</div>
+<!-- KPI 3: Pending Orders -->
+<div class="p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md relative overflow-hidden group hover:border-status-warning/40 transition-all duration-300">
+<div class="absolute top-0 right-0 w-28 h-28 bg-status-warning/5 rounded-full blur-2xl group-hover:bg-status-warning/10 transition-all"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Processing Orders</span>
+<div class="w-8 h-8 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center text-status-warning">
+<span class="material-symbols-outlined text-lg" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg font-bold text-text-primary tracking-tight mb-1">38 Orders</div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono">
+<span class="px-2 py-0.5 rounded-full bg-status-warning/10 border border-status-warning/30 text-status-warning font-semibold">
+              Awaiting Dispatch
+            </span>
+<span class="text-text-muted">9 Express SLA</span>
+</div>
+</div>
+<!-- KPI 4: Registered Users -->
+<div class="p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md relative overflow-hidden group hover:border-tertiary-container/40 transition-all duration-300">
+<div class="absolute top-0 right-0 w-28 h-28 bg-tertiary-container/5 rounded-full blur-2xl group-hover:bg-tertiary-container/10 transition-all"></div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-text-secondary uppercase tracking-wider">Registered Base</span>
+<div class="w-8 h-8 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-lg" data-icon="badge">badge</span>
+</div>
+</div>
+<div class="font-headline-lg text-headline-lg font-bold text-text-primary tracking-tight mb-1">8,920</div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-text-muted">
+<span class="text-status-success font-semibold">+142</span> newly verified this week
+          </div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 2: TELEMETRY & SYSTEM ANALYTICS DOCK                              -->
+<!-- ========================================================================= -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Live Throughput SVG Sparkline & Node Health -->
+<div class="lg:col-span-2 p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Real-Time Revenue Telemetry</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Hourly distributed transaction volume across global hardware checkout nodes.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-dim border border-border-subtle font-label-mono text-xs text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span> Live WebSockets
+              </span>
+</div>
+</div>
+<!-- Synthetic Modern Technical Chart Graphic -->
+<div class="relative w-full h-44 bg-surface-dim/60 rounded-lg p-2 border border-border-subtle flex flex-col justify-end overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(#00e5ff_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+<svg class="w-full h-32 overflow-visible" preserveaspectratio="none" viewbox="0 0 500 120">
+<defs>
+<lineargradient id="cyanGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,90 Q40,80 80,40 T160,50 T240,20 T320,60 T400,30 T500,10 L500,120 L0,120 Z" fill="url(#cyanGrad)"></path>
+<path d="M0,90 Q40,80 80,40 T160,50 T240,20 T320,60 T400,30 T500,10" fill="none" stroke="#00e5ff" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Highlight Nodes -->
+<circle class="animate-pulse" cx="240" cy="20" fill="#00e5ff" r="4"></circle>
+<circle cx="500" cy="10" fill="#00e5ff" r="4"></circle>
+</svg>
+<!-- Bottom Axes -->
+<div class="flex justify-between font-label-mono text-[10px] text-text-muted mt-2 pt-2 border-t border-border-subtle">
+<span>00:00 UTC</span>
+<span>04:00</span>
+<span>08:00</span>
+<span>12:00</span>
+<span>16:00</span>
+<span>20:00</span>
+<span>LIVE</span>
+</div>
+</div>
+</div>
+<!-- Inventory Architecture Allocation -->
+<div class="p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md flex flex-col justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary mb-1">Architecture Distribution</h2>
+<p class="font-body-sm text-body-sm text-text-muted mb-space-md">Current warehouse SKU split by computational workload target.</p>
+<div class="space-y-space-md">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-text-primary">Extreme Gaming (RTX 40-Series)</span>
+<span class="font-label-mono text-primary-container font-semibold">580 Units (41%)</span>
+</div>
+<div class="w-full h-2 bg-surface-dim rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 41%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-text-primary">Pro Mobile Workstations</span>
+<span class="font-label-mono text-secondary font-semibold">490 Units (35%)</span>
+</div>
+<div class="w-full h-2 bg-surface-dim rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-text-primary">Ultra-thin Creators &amp; Dev</span>
+<span class="font-label-mono text-tertiary-fixed-dim font-semibold">350 Units (24%)</span>
+</div>
+<div class="w-full h-2 bg-surface-dim rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-border-subtle flex items-center justify-between text-xs text-text-muted">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-success"></span> All Warehouse Nodes Synced</span>
+<a class="text-primary-container hover:underline font-label-mono" href="#inventory">View Details →</a>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 3: INTERACTIVE PRODUCT INVENTORY TABLE (SRS Section 3.6 & 4.1)     -->
+<!-- ========================================================================= -->
+<section class="rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md overflow-hidden" id="inventory">
+<!-- Table Control Toolbar -->
+<div class="p-space-lg border-b border-border-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Hardware Inventory Management</h2>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle font-label-mono text-xs text-text-secondary">SRS 3.6</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted">Modify specs, calibrate warehouse pricing, regulate active SKU availability.</p>
+</div>
+<!-- Controls: Filters + Search + Action -->
+<div class="flex flex-wrap items-center gap-2">
+<!-- Brand Filter -->
+<select class="py-1.5 px-3 rounded-lg bg-surface-dim border border-border-subtle text-text-secondary font-label-md text-label-md focus:border-primary-container focus:outline-none">
+<option>All Brands (Apple, ASUS, Lenovo, Dell, Razer)</option>
+<option>Apple Silicon</option>
+<option>ASUS ROG</option>
+<option>Lenovo ThinkPad</option>
+<option>Dell Technologies</option>
+<option>Razer Inc.</option>
+</select>
+<!-- Stock Status Filter -->
+<select class="py-1.5 px-3 rounded-lg bg-surface-dim border border-border-subtle text-text-secondary font-label-md text-label-md focus:border-primary-container focus:outline-none">
+<option>All Stock Levels</option>
+<option>In Stock (&gt;10 units)</option>
+<option>Low Stock (&lt;5 units)</option>
+<option>Out of Stock (0 units)</option>
+</select>
+<!-- Search SKU Input -->
+<div class="relative">
+<input class="pl-8 pr-3 py-1.5 rounded-lg bg-surface-dim border border-border-subtle text-text-primary placeholder:text-text-muted text-body-sm font-body-sm focus:border-primary-container focus:outline-none w-48 lg:w-56" placeholder="Filter by SKU or Chipset..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-text-muted text-sm" data-icon="filter_alt">filter_alt</span>
+</div>
+<!-- Quick Add Product Button -->
+<button class="flex items-center gap-1 py-1.5 px-3.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:glow-button active:scale-95 transition-all" onclick="document.getElementById('add-laptop-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-base" data-icon="add">add</span>
+<span>+ Add Laptop Product</span>
+</button>
+</div>
+</div>
+<!-- High Density Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-dim/70 border-b border-border-subtle text-text-secondary font-label-md text-label-md tracking-wider">
+<th class="py-3 px-space-md font-semibold">SKU &amp; HARDWARE UNIT</th>
+<th class="py-3 px-space-md font-semibold">CATEGORY</th>
+<th class="py-3 px-space-md font-semibold">TECHNICAL SPECIFICATIONS</th>
+<th class="py-3 px-space-md font-semibold text-right">UNIT PRICE</th>
+<th class="py-3 px-space-md font-semibold text-center">STOCK QTY</th>
+<th class="py-3 px-space-md font-semibold text-center">STATUS</th>
+<th class="py-3 px-space-md font-semibold text-right">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle font-body-sm text-body-sm">
+<!-- Row 1: ASUS ROG Zephyrus G16 -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-3.5 px-space-md flex items-center gap-space-sm">
+<div class="w-12 h-10 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center p-1 relative overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="A sleek high performance dark obsidian ASUS gaming laptop rendered on an elevated metallic stage illuminated by a focused electric cyan spotlight with deep violet rim lighting in a minimal studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-peVqvTXHVEIOk4RtzXlKLQqlnr3tWUofAcy0x-F_dey1P9NlJmzDIKLf7YNLuIrF-LLyK_u0TNx_QJ2W8rJ-9qDvv6PBwUQvfUlP1Zmu6H9VDBzEAWhynpczC1xQg0RDESIQOeIve5yO0lkcnBQ741Z6MtOsCnuol9rWaAnnW0drkUx5L3jF4_GZcpuhXzgaEHbebkK71R8GDJedHtuTBjkzvmrNx8gzrGQGK3h_k2idDDY3C3_PdQ"/>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-semibold text-text-primary group-hover:text-primary-container transition-colors">ASUS ROG Zephyrus G16</div>
+<div class="font-label-mono text-xs text-text-muted">SKU: ASUS-ROG-G16-2024</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-dim border border-border-subtle text-text-secondary font-label-mono text-xs">Gaming</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/10 border border-tertiary-container/30 text-tertiary-fixed-dim font-label-mono text-[11px]">Core Ultra 9</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-[11px]">RTX 4090 16GB</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">32GB DDR5</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">240Hz OLED</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">$3,299.00</td>
+<td class="py-3.5 px-space-md text-center font-label-mono text-sm font-semibold text-text-primary">24 Units</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-success/10 border border-status-success/30 text-status-success font-label-mono text-xs">
+                    In Stock
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Edit Spec">
+<span class="material-symbols-outlined text-base" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-status-warning transition-all" title="Update Stock">
+<span class="material-symbols-outlined text-base" data-icon="inventory_2">inventory_2</span>
+</button>
+<button class="p-1.5 rounded hover:bg-status-danger/10 text-text-muted hover:text-status-danger transition-all" title="Delete Product">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: MacBook Pro 16" M3 Max -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-3.5 px-space-md flex items-center gap-space-sm">
+<div class="w-12 h-10 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center p-1 relative overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="Space Black Apple MacBook Pro sixteen inch laptop display open showing a crisp architectural terminal against deep cosmic black background with soft reflective glass beneath." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHQikvL6No7oRsnDgKCkDlmzoparadHflWHihNbJ8f7mj6XtS9WPxid08arCsmfJrYTVJwoj5tJzrqZo6ZmyvG_5bJayHR-Jt1RmWba_DbzC2gT9esn_gofy-7_q49yT9bJ0eEZGN6kdPLXRHZWW5OxgyYK4nBgLM5x-KwXbiAHmRacwQNo6Cngz-LNSR5htCLxBV1bKhi12e3KY8Os_2b5dtGAnTkHO5FiNDjacZjvKDgTna3AF7VLg"/>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-semibold text-text-primary group-hover:text-primary-container transition-colors">MacBook Pro 16" M3 Max</div>
+<div class="font-label-mono text-xs text-text-muted">SKU: APL-MBP16-M3X-48</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-dim border border-border-subtle text-text-secondary font-label-mono text-xs">Workstation</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/10 border border-tertiary-container/30 text-tertiary-fixed-dim font-label-mono text-[11px]">16-Core CPU</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-[11px]">40-Core GPU</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">48GB Unified</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">1TB PCIe 4.0</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">$3,999.00</td>
+<td class="py-3.5 px-space-md text-center font-label-mono text-sm font-semibold text-text-primary">12 Units</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-success/10 border border-status-success/30 text-status-success font-label-mono text-xs">
+                    In Stock
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Edit Spec">
+<span class="material-symbols-outlined text-base" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-status-warning transition-all" title="Update Stock">
+<span class="material-symbols-outlined text-base" data-icon="inventory_2">inventory_2</span>
+</button>
+<button class="p-1.5 rounded hover:bg-status-danger/10 text-text-muted hover:text-status-danger transition-all" title="Delete Product">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Lenovo ThinkPad P1 Gen 6 -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-3.5 px-space-md flex items-center gap-space-sm">
+<div class="w-12 h-10 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center p-1 relative overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="Rugged industrial carbon fiber matte black Lenovo ThinkPad workstation laptop highlighting iconic red TrackPoint accent under moody ambient enterprise laboratory lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvCHUaaQamoh0CxTaXuFM230WD3TfZEZ1gDSwQxArrz_F7VOpzNfu_fzJVPNpzcOxopUYrJ8mA6t6iSsy9XEo_ykkhkMAnngGxCE9QsrpOIByxFs6APvHGKx_isry3int4ZL4Cfwpoa2iqtppc4jjXEqHQZKGz7OZ8uinWTXShihpg9KlTOpWpCVJCvEkzThK_C2kSPUYNS_eKEd15c-l1tfLzFmm1R07QyjnKyjIIJ3gj1vopMrW2Gg"/>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-semibold text-text-primary group-hover:text-primary-container transition-colors">Lenovo ThinkPad P1 Gen 6</div>
+<div class="font-label-mono text-xs text-text-muted">SKU: LNV-TP-P1G6-ADA</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-dim border border-border-subtle text-text-secondary font-label-mono text-xs">Workstation</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/10 border border-tertiary-container/30 text-tertiary-fixed-dim font-label-mono text-[11px]">i9-13900H</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-[11px]">RTX 4000 Ada</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">64GB ECC</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">2TB NVMe</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">$3,450.00</td>
+<td class="py-3.5 px-space-md text-center font-label-mono text-sm font-semibold text-status-warning">3 Units</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-warning/10 border border-status-warning/30 text-status-warning font-label-mono text-xs">
+                    Low Stock
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Edit Spec">
+<span class="material-symbols-outlined text-base" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-status-warning transition-all" title="Update Stock">
+<span class="material-symbols-outlined text-base" data-icon="inventory_2">inventory_2</span>
+</button>
+<button class="p-1.5 rounded hover:bg-status-danger/10 text-text-muted hover:text-status-danger transition-all" title="Delete Product">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Dell XPS 16 (9640) -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-3.5 px-space-md flex items-center gap-space-sm">
+<div class="w-12 h-10 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center p-1 relative overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="Futuristic platinum silver aluminum Dell XPS ultrabook laptop showcasing seamless glass trackpad and minimalist keyboard surrounded by clean high-tech studio shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsuoeSUW2DM1MaC40p_i10BQQ97r-X6pDc8fVUlOufiNBdMJ1R8SN4dgoCf0EO6dsT-oOe4xlY2O1w3jv8WeijYk7kIqj2Qts54E_YGOiEdFfPjtI3QvoHc7kj43SYNh_PFL0-4GK7H49BtU1TkhptO_9-aLNPXPKDOumdkKWd65V1h8OQzItt-sL2EJyRxhJnSB1jSpY--N-mgavWQsUHV1eu10MIoEL6GQ9p8AMeUib3-1EKkV4TDg"/>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-semibold text-text-primary group-hover:text-primary-container transition-colors">Dell XPS 16 (9640)</div>
+<div class="font-label-mono text-xs text-text-muted">SKU: DEL-XPS16-U7-4070</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-dim border border-border-subtle text-text-secondary font-label-mono text-xs">Ultrabook</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/10 border border-tertiary-container/30 text-tertiary-fixed-dim font-label-mono text-[11px]">Ultra 7 155H</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-[11px]">RTX 4070 8GB</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">32GB LPDDR5x</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">4K OLED Touch</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">$2,899.00</td>
+<td class="py-3.5 px-space-md text-center font-label-mono text-sm font-semibold text-text-primary">18 Units</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-success/10 border border-status-success/30 text-status-success font-label-mono text-xs">
+                    In Stock
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Edit Spec">
+<span class="material-symbols-outlined text-base" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-status-warning transition-all" title="Update Stock">
+<span class="material-symbols-outlined text-base" data-icon="inventory_2">inventory_2</span>
+</button>
+<button class="p-1.5 rounded hover:bg-status-danger/10 text-text-muted hover:text-status-danger transition-all" title="Delete Product">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Razer Blade 16 (Dual-Mode Mini-LED) -->
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="py-3.5 px-space-md flex items-center gap-space-sm">
+<div class="w-12 h-10 rounded-lg bg-surface-dim border border-border-subtle flex items-center justify-center p-1 relative overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-contain" data-alt="Anodized black aluminum Razer Blade 16 gaming laptop open with glowing chromatic keyboard backlighting casting emerald and electric cyan reflections on glossy dark surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAibln8Vs2g4QJgn50-_zcA52HGsvY4bR3KM9Wu5FXIXKOvQfE8Ox79vkzTH71ldyPww9JYkIbaEznJ-TmBeFHAeP8vXyMFM4sK4q8kGdslMQc2JR3URgkNW14Msfnv-bXpMt0Si5cAqEjP5j3SKnk0ykrYtxzA8ubmQ-qt-rLNXn3KlWX8YQwzPQvsK9jqx-nuwU6xSk6HnpCXmFEzdahAVxMqKaVTMKnr57zZFKHJ8-_FcnA04t7eYQ"/>
+</div>
+<div>
+<div class="font-headline-sm text-sm font-semibold text-text-primary group-hover:text-primary-container transition-colors">Razer Blade 16 Dual-Mode</div>
+<div class="font-label-mono text-xs text-text-muted">SKU: RZR-BLD16-14900HX</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-dim border border-border-subtle text-text-secondary font-label-mono text-xs">Gaming</span>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/10 border border-tertiary-container/30 text-tertiary-fixed-dim font-label-mono text-[11px]">i9-14900HX</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-[11px]">RTX 4080 12GB</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">32GB DDR5</span>
+<span class="px-2 py-0.5 rounded bg-surface-dim border border-border-subtle text-text-muted font-label-mono text-[11px]">Mini-LED UHD+</span>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">$3,599.99</td>
+<td class="py-3.5 px-space-md text-center font-label-mono text-sm font-semibold text-status-danger">0 Units</td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-status-danger/10 border border-status-danger/30 text-status-danger font-label-mono text-xs">
+                    Out of Stock
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Edit Spec">
+<span class="material-symbols-outlined text-base" data-icon="edit_note">edit_note</span>
+</button>
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-status-warning transition-all" title="Update Stock">
+<span class="material-symbols-outlined text-base" data-icon="inventory_2">inventory_2</span>
+</button>
+<button class="p-1.5 rounded hover:bg-status-danger/10 text-text-muted hover:text-status-danger transition-all" title="Delete Product">
+<span class="material-symbols-outlined text-base" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination and Volume Summary -->
+<div class="p-space-md border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-dim/40 text-text-secondary font-label-mono text-xs">
+<div>
+            Showing <span class="text-text-primary font-semibold">1-5</span> of <span class="text-text-primary font-semibold">42</span> Registered Hardware Configurations
+          </div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-dim border border-border-subtle hover:bg-surface-card text-text-muted hover:text-text-primary disabled:opacity-50" disabled="">Previous</button>
+<span class="px-2 py-1 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-semibold">1</span>
+<button class="px-2.5 py-1 rounded bg-surface-dim border border-border-subtle hover:bg-surface-card text-text-muted hover:text-text-primary">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-dim border border-border-subtle hover:bg-surface-card text-text-muted hover:text-text-primary">3</button>
+<button class="px-2.5 py-1 rounded bg-surface-dim border border-border-subtle hover:bg-surface-card text-text-muted hover:text-text-primary">Next</button>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- SECTION 4: RECENT ORDERS DISPATCH & FULFILLMENT PANEL                     -->
+<!-- ========================================================================= -->
+<section class="rounded-xl bg-surface-card/80 border border-border-subtle backdrop-blur-md overflow-hidden" id="orders">
+<div class="p-space-lg border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-text-primary">Live Customer Orders &amp; Logistics Pipeline</h2>
+<p class="font-body-sm text-body-sm text-text-muted">Instant payment clearing, serial tagging, and automated delivery note creation.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-xs text-text-muted">Filter:</span>
+<button class="px-2.5 py-1 rounded bg-surface-card border border-border-subtle text-xs text-text-secondary hover:text-text-primary">All (38)</button>
+<button class="px-2.5 py-1 rounded bg-status-warning/10 border border-status-warning/30 text-xs text-status-warning font-semibold">Pending (14)</button>
+<button class="px-2.5 py-1 rounded bg-surface-card border border-border-subtle text-xs text-text-secondary hover:text-text-primary">Dispatched (21)</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-dim/70 border-b border-border-subtle text-text-secondary font-label-md text-label-md tracking-wider">
+<th class="py-3 px-space-md font-semibold">ORDER ID</th>
+<th class="py-3 px-space-md font-semibold">CUSTOMER</th>
+<th class="py-3 px-space-md font-semibold">LAPTOP ARCHITECTURE</th>
+<th class="py-3 px-space-md font-semibold text-right">TOTAL</th>
+<th class="py-3 px-space-md font-semibold text-center">PAYMENT MODE</th>
+<th class="py-3 px-space-md font-semibold text-center">STATUS PIPELINE</th>
+<th class="py-3 px-space-md font-semibold text-right">INVOICE &amp; ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle font-body-sm text-body-sm">
+<!-- Order Row 1 -->
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="py-3.5 px-space-md font-label-mono text-primary-container font-semibold">
+                  #LH-ORD-98421
+                </td>
+<td class="py-3.5 px-space-md">
+<div class="font-semibold text-text-primary">Alex Mercer</div>
+<div class="text-xs text-text-muted">alex.m@neurocraft.ai</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary font-medium">ASUS ROG Zephyrus G16 (RTX 4090)</div>
+<div class="font-label-mono text-xs text-text-muted">SN: G16-992-KLA8</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">
+                  $3,299.00
+                </td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-dim border border-border-subtle font-label-mono text-xs text-text-secondary">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="credit_card">credit_card</span> Stripe Card
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<select class="py-1 px-2.5 rounded-full bg-status-warning/10 border border-status-warning/30 text-status-warning font-label-mono text-xs focus:outline-none cursor-pointer">
+<option selected="">Pending Dispatch</option>
+<option>Dispatched</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Download PDF Invoice">
+<span class="material-symbols-outlined text-base" data-icon="receipt">receipt</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-card border border-border-subtle hover:bg-surface-card-hover text-xs font-label-mono text-text-primary transition-all">
+                      Dispatch
+                    </button>
+</div>
+</td>
+</tr>
+<!-- Order Row 2 -->
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="py-3.5 px-space-md font-label-mono text-primary-container font-semibold">
+                  #LH-ORD-98420
+                </td>
+<td class="py-3.5 px-space-md">
+<div class="font-semibold text-text-primary">Elena Rostova</div>
+<div class="text-xs text-text-muted">e.rostova@quantumnode.io</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary font-medium">MacBook Pro 16" M3 Max (48GB)</div>
+<div class="font-label-mono text-xs text-text-muted">SN: AP-M3M-8819</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">
+                  $3,999.00
+                </td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-dim border border-border-subtle font-label-mono text-xs text-text-secondary">
+<span class="material-symbols-outlined text-xs text-secondary" data-icon="qr_code_2">qr_code_2</span> UPI FastPay
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<select class="py-1 px-2.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-xs focus:outline-none cursor-pointer">
+<option>Pending Dispatch</option>
+<option selected="">Dispatched (FedEx)</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Download PDF Invoice">
+<span class="material-symbols-outlined text-base" data-icon="receipt">receipt</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-card border border-border-subtle hover:bg-surface-card-hover text-xs font-label-mono text-text-primary transition-all">
+                      Track
+                    </button>
+</div>
+</td>
+</tr>
+<!-- Order Row 3 -->
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="py-3.5 px-space-md font-label-mono text-primary-container font-semibold">
+                  #LH-ORD-98419
+                </td>
+<td class="py-3.5 px-space-md">
+<div class="font-semibold text-text-primary">Marcus Vance</div>
+<div class="text-xs text-text-muted">m.vance@synthetic.design</div>
+</td>
+<td class="py-3.5 px-space-md">
+<div class="text-text-primary font-medium">Dell XPS 16 (9640) Touch</div>
+<div class="font-label-mono text-xs text-text-muted">SN: DL-9640-1049</div>
+</td>
+<td class="py-3.5 px-space-md text-right font-headline-sm text-sm font-bold text-text-primary">
+                  $2,899.00
+                </td>
+<td class="py-3.5 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-dim border border-border-subtle font-label-mono text-xs text-text-secondary">
+<span class="material-symbols-outlined text-xs text-status-warning" data-icon="local_atm">local_atm</span> Enterprise COD
+                  </span>
+</td>
+<td class="py-3.5 px-space-md text-center">
+<select class="py-1 px-2.5 rounded-full bg-status-success/10 border border-status-success/30 text-status-success font-label-mono text-xs focus:outline-none cursor-pointer">
+<option>Pending Dispatch</option>
+<option>Dispatched</option>
+<option selected="">Delivered &amp; Verified</option>
+<option>Cancelled</option>
+</select>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded hover:bg-surface-card-hover text-text-secondary hover:text-primary-container transition-all" title="Download PDF Invoice">
+<span class="material-symbols-outlined text-base" data-icon="receipt">receipt</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-surface-card border border-border-subtle hover:bg-surface-card-hover text-xs font-label-mono text-text-secondary transition-all">
+                      Archived
+                    </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT: Footer (Standard Footer)                                -->
+<!-- ========================================================================= -->
+<footer class="w-full mt-auto py-space-2xl px-space-lg md:px-margin-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-space-lg bg-surface-container-lowest border-t border-border-subtle text-text-muted">
+<div class="flex flex-col md:flex-row items-center gap-space-md">
+<span class="font-headline-md text-headline-md font-extrabold text-primary-container tracking-tight">LapHub</span>
+<span class="font-body-sm text-body-sm text-text-muted text-center md:text-left">
+          © 2025 LapHub Inc. Ultra-Performance Computing Architectures. All rights reserved.
+        </span>
+</div>
+<div class="flex flex-wrap justify-center items-center gap-space-md font-label-mono text-label-mono">
+<a class="text-text-muted hover:text-text-secondary hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#warranty">Hardware Warranty</a>
+<a class="text-text-muted hover:text-text-secondary hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#leasing">Enterprise Leasing</a>
+<a class="text-text-muted hover:text-text-secondary hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#terms">Terms of Sale</a>
+<a class="text-text-muted hover:text-text-secondary hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#privacy">Privacy Protocol</a>
+<a class="text-text-muted hover:text-text-secondary hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#support">Technical Support</a>
+<a class="text-text-muted hover:text-text-secondary hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#drivers">Driver Repository</a>
+</div>
+</footer>
+</div>
+<!-- ========================================================================= -->
+<!-- MODAL: ADD NEW LAPTOP HARDWARE (SRS Section 3.3 Product Onboarding)       -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden" id="add-laptop-modal">
+<div class="bg-surface-card border border-border-subtle w-full max-w-2xl rounded-xl p-space-lg shadow-2xl relative glow-cyan">
+<div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Add New Laptop Hardware Node</h3>
+</div>
+<button class="p-1 rounded text-text-muted hover:text-text-primary" onclick="document.getElementById('add-laptop-modal').classList.add('hidden')">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-space-md" onsubmit="event.preventDefault(); document.getElementById('add-laptop-modal').classList.add('hidden');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">Laptop Architecture Name</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary placeholder:text-text-muted text-body-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none" placeholder="e.g. ASUS ROG Strix SCAR 18" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">Unique SKU Code</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary placeholder:text-text-muted text-body-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none" placeholder="e.g. ASUS-SCAR18-2024" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">Brand Manufacturer</label>
+<select class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary text-body-sm focus:border-primary-container outline-none">
+<option>ASUS ROG</option>
+<option>Apple Inc.</option>
+<option>Lenovo ThinkPad</option>
+<option>Dell Technologies</option>
+<option>Razer</option>
+<option>HP Omen</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">Target Category</label>
+<select class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary text-body-sm focus:border-primary-container outline-none">
+<option>Extreme Gaming</option>
+<option>Workstation</option>
+<option>Ultrabook</option>
+<option>Enterprise</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">Initial Stock Units</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary placeholder:text-text-muted text-body-sm focus:border-primary-container outline-none" placeholder="20" required="" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">Processor (CPU) &amp; Graphics (GPU)</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary placeholder:text-text-muted text-body-sm focus:border-primary-container outline-none" placeholder="Intel Core Ultra 9 185H / RTX 4090" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1">MSRP Unit Price ($ USD)</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-primary placeholder:text-text-muted text-body-sm focus:border-primary-container outline-none" placeholder="3899.00" required="" type="text"/>
+</div>
+</div>
+<div class="pt-space-md border-t border-border-subtle flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-dim border border-border-subtle text-text-secondary hover:text-text-primary text-body-sm" onclick="document.getElementById('add-laptop-modal').classList.add('hidden')" type="button">
+            Cancel
+          </button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary font-semibold text-body-sm hover:glow-button active:scale-95 transition-all" type="submit">
+            Commit Hardware to Database
+          </button>
+</div>
+</form>
+</div>
+</div>
+</body></html>

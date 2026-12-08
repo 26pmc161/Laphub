@@ -1,0 +1,344 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Laptop Product Catalog & Advanced Telemetry | LapHub{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-space-lg md:px-margin-desktop py-space-lg">
+  <!-- Breadcrumb Navigation -->
+  <nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-text-muted font-label-md text-label-md mb-space-md">
+    <a class="hover:text-text-primary transition-colors flex items-center gap-1" href="{% url 'core:home' %}">
+      <span class="material-symbols-outlined text-sm" data-icon="home">home</span>
+      <span>Home</span>
+    </a>
+    <span class="material-symbols-outlined text-xs text-text-muted" data-icon="chevron_right">chevron_right</span>
+    <a class="hover:text-text-primary transition-colors" href="{% url 'catalog:list' %}">Laptops</a>
+    <span class="material-symbols-outlined text-xs text-text-muted" data-icon="chevron_right">chevron_right</span>
+    <span class="text-primary-container font-medium">All Laptops & Workstations</span>
+  </nav>
+
+  <!-- Catalog Header & Query Controls -->
+  <section class="bg-surface-card/60 backdrop-blur-md border border-border-subtle rounded-xl p-space-md md:p-space-lg mb-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+    <div>
+      <div class="flex items-center gap-space-sm">
+        <h1 class="font-headline-lg text-headline-lg text-text-primary font-bold tracking-tight">Ultra-Performance Computing</h1>
+        <span class="px-2.5 py-0.5 rounded-full font-label-mono text-label-mono bg-primary-container/10 border border-primary-container/30 text-primary-container">PRO STORE</span>
+      </div>
+      <p class="text-text-secondary font-body-sm text-body-sm mt-1 flex items-center gap-2">
+        <span>Showing <strong class="text-text-primary font-semibold">{{ total_count }}</strong> High-Performance Laptops</span>
+        <span class="w-1 h-1 rounded-full bg-text-muted"></span>
+        <span class="text-status-success flex items-center gap-1 font-label-mono text-label-mono">
+          <span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+          Real-time Inventory Active
+        </span>
+      </p>
+    </div>
+
+    <!-- Controls Cluster: Sort & View Toggle -->
+    <div class="flex items-center gap-space-sm flex-wrap self-end md:self-center">
+      <!-- Sort Form -->
+      <form id="sortForm" method="GET" class="flex items-center gap-2 bg-surface-container-lowest/80 border border-border-subtle rounded-lg px-3 py-1.5 text-text-secondary">
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        {% if deals_only %}<input type="hidden" name="deals" value="1">{% endif %}
+        <span class="material-symbols-outlined text-sm text-text-muted">swap_vert</span>
+        <label class="font-label-md text-label-md text-text-muted" for="sort-select">Sort by:</label>
+        <select name="sort" onchange="document.getElementById('sortForm').submit()" class="bg-transparent border-none text-text-primary font-label-md text-label-md p-0 focus:ring-0 cursor-pointer outline-none" id="sort-select">
+          <option value="featured" {% if sort_by == 'featured' %}selected{% endif %} class="bg-surface-card text-text-primary">Featured Flagships</option>
+          <option value="price-asc" {% if sort_by == 'price-asc' %}selected{% endif %} class="bg-surface-card text-text-primary">Price: Low to High</option>
+          <option value="price-desc" {% if sort_by == 'price-desc' %}selected{% endif %} class="bg-surface-card text-text-primary">Price: High to Low</option>
+          <option value="rating" {% if sort_by == 'rating' %}selected{% endif %} class="bg-surface-card text-text-primary">Customer Rating</option>
+        </select>
+      </form>
+
+      <!-- View Mode Toggle Buttons -->
+      <div aria-label="View format" class="flex items-center bg-surface-container-lowest/80 border border-border-subtle rounded-lg p-1" role="group">
+        <button class="px-2 py-1 rounded bg-primary-container/20 text-primary-container flex items-center justify-center transition-colors" title="Grid View" type="button">
+          <span class="material-symbols-outlined text-lg">grid_view</span>
+        </button>
+        <button class="px-2 py-1 rounded text-text-muted hover:text-text-primary flex items-center justify-center transition-colors" title="List View" type="button">
+          <span class="material-symbols-outlined text-lg">view_list</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layout Grid: Left Sidebar + Product Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+    <!-- LEFT SIDEBAR: Faceted Advanced Filter Panel (lg:col-span-3) -->
+    <aside class="lg:col-span-3 space-y-space-md">
+      <form id="filterForm" method="GET" action="{% url 'catalog:list' %}" class="bg-surface-card/80 backdrop-blur-md border border-border-subtle rounded-xl p-space-md divide-y divide-border-subtle">
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        {% if deals_only %}<input type="hidden" name="deals" value="1">{% endif %}
+        {% if sort_by and sort_by != 'featured' %}<input type="hidden" name="sort" value="{{ sort_by }}">{% endif %}
+        
+        <!-- Filter Header with Reset -->
+        <div class="pb-space-sm flex items-center justify-between">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary-container text-lg">tune</span>
+            <span class="font-headline-sm text-headline-sm text-text-primary font-bold">Filters</span>
+          </div>
+          <a href="{% url 'catalog:list' %}" class="font-label-mono text-label-mono text-primary-container hover:underline transition-all">Clear All</a>
+        </div>
+
+        <!-- Quick Stock Toggles -->
+        <div class="py-space-md space-y-space-sm">
+          <label class="flex items-center justify-between cursor-pointer group">
+            <span class="font-label-md text-label-md text-text-primary flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-status-success"></span>
+              In Stock Only
+            </span>
+            <input 
+              name="in_stock" 
+              value="1" 
+              onchange="document.getElementById('filterForm').submit()"
+              {% if in_stock_only %}checked{% endif %}
+              class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container focus:ring-primary-container" 
+              type="checkbox"
+            />
+          </label>
+        </div>
+
+        <!-- Price Range Slider -->
+        <div class="py-space-md">
+          <div class="flex justify-between items-center mb-space-xs">
+            <h2 class="font-label-lg text-label-lg text-text-primary font-semibold">Max Price</h2>
+            <span class="font-label-mono text-label-mono text-primary-container" id="priceDisplay">₹{{ price_max }}</span>
+          </div>
+          <div class="relative py-2">
+            <input 
+              name="price_max"
+              id="priceSlider"
+              class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary-container" 
+              max="500000" 
+              min="40000" 
+              step="5000"
+              value="{{ price_max }}"
+              type="range"
+              oninput="document.getElementById('priceDisplay').innerText = '₹' + Number(this.value).toLocaleString('en-IN')"
+              onchange="document.getElementById('filterForm').submit()"
+            />
+          </div>
+          <div class="flex justify-between text-text-muted font-label-mono text-xs">
+            <span>₹40,000</span>
+            <span>₹2,50,000</span>
+            <span>₹5,00,000+</span>
+          </div>
+        </div>
+
+        <!-- Brand Filter -->
+        <div class="py-space-md">
+          <h2 class="font-label-lg text-label-lg text-text-primary font-semibold mb-space-sm">Manufacturer</h2>
+          <div class="space-y-space-xs font-body-sm text-body-sm">
+            {% for b in all_brands %}
+              <label class="flex items-center justify-between text-text-secondary hover:text-text-primary cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input 
+                    name="brand" 
+                    value="{{ b.name }}" 
+                    onchange="document.getElementById('filterForm').submit()"
+                    {% if b.name in selected_brands %}checked{% endif %}
+                    class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container focus:ring-primary-container" 
+                    type="checkbox"
+                  />
+                  <span>{{ b.name }}</span>
+                </span>
+                <span class="font-label-mono text-xs text-text-muted">{{ b.active_laptop_count }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Processor Family -->
+        <div class="py-space-md">
+          <h2 class="font-label-lg text-label-lg text-text-primary font-semibold mb-space-sm">Processor Architecture</h2>
+          <div class="space-y-space-xs font-body-sm text-body-sm">
+            <label class="flex items-center gap-2 text-text-secondary hover:text-text-primary cursor-pointer">
+              <input name="cpu" value="Ultra" onchange="document.getElementById('filterForm').submit()" {% if request.GET.cpu == 'Ultra' %}checked{% endif %} class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container" type="checkbox"/>
+              <span>Intel Core Ultra Series</span>
+            </label>
+            <label class="flex items-center gap-2 text-text-secondary hover:text-text-primary cursor-pointer">
+              <input name="cpu" value="M3" onchange="document.getElementById('filterForm').submit()" {% if request.GET.cpu == 'M3' %}checked{% endif %} class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container" type="checkbox"/>
+              <span>Apple Silicon M3 Series</span>
+            </label>
+            <label class="flex items-center gap-2 text-text-secondary hover:text-text-primary cursor-pointer">
+              <input name="cpu" value="i9" onchange="document.getElementById('filterForm').submit()" {% if request.GET.cpu == 'i9' %}checked{% endif %} class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container" type="checkbox"/>
+              <span>Intel Core i9 14th Gen</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Graphics / GPU -->
+        <div class="py-space-md">
+          <h2 class="font-label-lg text-label-lg text-text-primary font-semibold mb-space-sm">Graphics Processing (GPU)</h2>
+          <div class="space-y-space-xs font-body-sm text-body-sm">
+            <label class="flex items-center gap-2 text-text-secondary hover:text-text-primary cursor-pointer">
+              <input name="gpu" value="4090" onchange="document.getElementById('filterForm').submit()" {% if request.GET.gpu == '4090' %}checked{% endif %} class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container" type="checkbox"/>
+              <span class="text-text-primary font-medium">NVIDIA RTX 4090</span>
+            </label>
+            <label class="flex items-center gap-2 text-text-secondary hover:text-text-primary cursor-pointer">
+              <input name="gpu" value="4080" onchange="document.getElementById('filterForm').submit()" {% if request.GET.gpu == '4080' %}checked{% endif %} class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container" type="checkbox"/>
+              <span>NVIDIA RTX 4080</span>
+            </label>
+            <label class="flex items-center gap-2 text-text-secondary hover:text-text-primary cursor-pointer">
+              <input name="gpu" value="4070" onchange="document.getElementById('filterForm').submit()" {% if request.GET.gpu == '4070' %}checked{% endif %} class="w-4 h-4 rounded bg-surface-container-lowest border-border-subtle text-primary-container" type="checkbox"/>
+              <span>NVIDIA RTX 4070</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- RAM Capacity -->
+        <div class="py-space-md">
+          <h2 class="font-label-lg text-label-lg text-text-primary font-semibold mb-space-sm">Unified / System RAM</h2>
+          <div class="grid grid-cols-2 gap-space-xs font-label-mono text-label-mono">
+            <a href="{% url 'catalog:list' %}?q=16GB" class="py-1 px-2.5 rounded text-center border border-border-subtle text-text-muted hover:border-primary-container/40">16GB</a>
+            <a href="{% url 'catalog:list' %}?q=32GB" class="py-1 px-2.5 rounded text-center border border-primary-container bg-primary-container/10 text-primary-container font-semibold">32GB</a>
+            <a href="{% url 'catalog:list' %}?q=64GB" class="py-1 px-2.5 rounded text-center border border-primary-container bg-primary-container/10 text-primary-container font-semibold">64GB</a>
+            <a href="{% url 'catalog:list' %}?q=128GB" class="py-1 px-2.5 rounded text-center border border-border-subtle text-text-muted hover:border-primary-container/40">128GB</a>
+          </div>
+        </div>
+      </form>
+    </aside>
+
+    <!-- MAIN PRODUCT GRID (lg:col-span-9) -->
+    <main class="lg:col-span-9">
+      {% if laptops %}
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-lg">
+          {% for laptop in laptops %}
+            <article class="bg-surface-card/80 backdrop-blur-md border border-border-subtle hover:border-primary-container/40 rounded-xl p-space-md flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl group">
+              <div>
+                <!-- Hardware Visual Stage -->
+                <div class="relative w-full h-48 rounded-lg bg-surface-container-lowest flex items-center justify-center p-space-md overflow-hidden border border-border-subtle">
+                  <div class="absolute inset-0 bg-gradient-to-t from-primary-container/5 via-transparent to-transparent"></div>
+                  <img class="h-40 w-auto object-contain z-10 transition-transform duration-300 group-hover:scale-105" src="{{ laptop.main_image }}" alt="{{ laptop.title }}"/>
+                  
+                  {% if laptop.stock > 10 %}
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full font-label-mono text-[10px] bg-status-success/12 border border-status-success/30 text-status-success font-semibold">IN STOCK</span>
+                  {% elif laptop.stock > 0 %}
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full font-label-mono text-[10px] bg-status-warning/12 border border-status-warning/30 text-status-warning font-semibold">LOW STOCK</span>
+                  {% else %}
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full font-label-mono text-[10px] bg-status-danger/12 border border-status-danger/30 text-status-danger font-semibold">OUT OF STOCK</span>
+                  {% endif %}
+
+                  <button 
+                    class="ajax-toggle-wishlist absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-surface-card/90 {% if laptop.id in wishlist_laptop_ids %}text-status-danger border-status-danger/40{% else %}text-text-muted border-border-subtle hover:text-status-danger{% endif %} flex items-center justify-center border backdrop-blur-sm transition-all hover:scale-110 active:scale-95 z-20" 
+                    title="{% if laptop.id in wishlist_laptop_ids %}Remove from Wishlist{% else %}Add to Wishlist{% endif %}" 
+                    type="button"
+                    data-laptop-id="{{ laptop.id }}"
+                  >
+                    <span class="material-symbols-outlined text-sm" style="{% if laptop.id in wishlist_laptop_ids %}font-variation-settings: 'FILL' 1;{% endif %}">favorite</span>
+                  </button>
+                </div>
+
+                <!-- Product Info -->
+                <div class="mt-space-md">
+                  <div class="flex items-center justify-between text-text-muted font-label-mono text-xs">
+                    <span class="text-primary-container font-semibold">{{ laptop.brand.name }} <span class="text-text-muted font-normal">• {{ laptop.category.name }}</span></span>
+                    <div class="flex items-center gap-1 text-status-warning">
+                      <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+                      <span class="font-bold text-text-primary">{{ laptop.rating }}</span>
+                      <span class="text-text-muted">({{ laptop.review_count }})</span>
+                    </div>
+                  </div>
+
+                  <h2 class="font-headline-sm text-headline-sm text-text-primary font-bold mt-1 group-hover:text-primary-container transition-colors line-clamp-1">
+                    <a href="{% url 'catalog:detail' laptop.slug %}">{{ laptop.title }}</a>
+                  </h2>
+
+                  <!-- Specs Badge Pills -->
+                  <div class="flex flex-wrap gap-1.5 mt-space-sm">
+                    <span class="px-2 py-0.5 rounded-full font-label-mono text-[11px] bg-primary-container/10 border border-primary-container/30 text-primary-container truncate max-w-[130px]">{{ laptop.processor }}</span>
+                    <span class="px-2 py-0.5 rounded-full font-label-mono text-[11px] bg-tertiary/10 border border-tertiary-fixed/30 text-secondary truncate max-w-[130px]">{{ laptop.gpu }}</span>
+                    <span class="px-2 py-0.5 rounded-full font-label-mono text-[11px] bg-surface-container-high text-text-secondary">{{ laptop.ram }}</span>
+                    <span class="px-2 py-0.5 rounded-full font-label-mono text-[11px] bg-surface-container-high text-text-secondary truncate max-w-[110px]">{{ laptop.display|slice:":14" }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pricing & Action Node -->
+              <div class="mt-space-lg pt-space-sm border-t border-border-subtle">
+                <div class="flex items-baseline justify-between mb-space-sm">
+                  <div>
+                    <span class="font-label-mono text-xl font-extrabold text-text-primary">₹{{ laptop.price }}</span>
+                    {% if laptop.original_price %}
+                      <span class="font-label-mono text-xs text-text-muted line-through ml-2">₹{{ laptop.original_price }}</span>
+                    {% endif %}
+                  </div>
+                  {% if laptop.discount_percent > 0 %}
+                    <span class="font-label-mono text-xs text-status-success font-semibold">-{{ laptop.discount_percent }}% SAVING</span>
+                  {% else %}
+                    <span class="font-label-mono text-xs text-primary-container font-semibold">FLAGSHIP</span>
+                  {% endif %}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  {% if laptop.is_available_for_purchase %}
+                    <button 
+                      data-laptop-id="{{ laptop.id }}"
+                      class="ajax-add-cart flex-1 py-2 px-3 rounded-lg bg-primary-container text-surface-base font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95"
+                      type="button"
+                    >
+                      <span class="material-symbols-outlined text-base">shopping_bag</span>
+                      <span>Add to Cart</span>
+                    </button>
+                  {% else %}
+                    <button 
+                      disabled
+                      class="flex-1 py-2 px-3 rounded-lg bg-surface-dim border border-border-subtle text-text-muted font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 cursor-not-allowed opacity-70"
+                      type="button"
+                    >
+                      <span class="material-symbols-outlined text-base">block</span>
+                      <span>Out of Stock</span>
+                    </button>
+                  {% endif %}
+                  <a href="{% url 'catalog:detail' laptop.slug %}" class="p-2 rounded-lg border border-border-subtle hover:bg-surface-card-hover text-text-secondary hover:text-text-primary transition-colors flex items-center justify-center" title="Inspect Node">
+                    <span class="material-symbols-outlined text-lg">visibility</span>
+                  </a>
+                </div>
+
+                <!-- Quick Compare Toggle -->
+                <label class="mt-2.5 flex items-center gap-1.5 text-xs text-text-muted cursor-pointer hover:text-text-primary">
+                  <input class="w-3.5 h-3.5 rounded bg-surface-container-lowest border-border-subtle text-primary-container focus:ring-primary-container" type="checkbox"/>
+                  <span>Compare architecture</span>
+                </label>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="p-12 rounded-xl bg-surface-card/60 border border-border-subtle text-center space-y-3">
+          <span class="material-symbols-outlined text-4xl text-primary-container">search_off</span>
+          <h3 class="font-headline-sm text-text-primary font-bold">No Hardware Matches Found</h3>
+          <p class="text-text-secondary text-sm max-w-md mx-auto">Try resetting filters or searching with alternative parameters (e.g. RTX 4080, M3 Max, 32GB).</p>
+          <a href="{% url 'catalog:list' %}" class="inline-block px-4 py-2 rounded-lg bg-primary-container text-surface-base font-label-md text-xs font-semibold">Reset Catalog</a>
+        </div>
+      {% endif %}
+
+      <!-- Pagination Bar & Infinite Load Indicator -->
+      <section class="mt-space-2xl flex flex-col sm:flex-row items-center justify-between gap-space-md p-space-md bg-surface-card/60 backdrop-blur-md border border-border-subtle rounded-xl">
+        <div class="font-body-sm text-body-sm text-text-secondary">
+          Displaying <span class="text-text-primary font-semibold">{{ total_count }}</span> Registered Hardware Configurations
+        </div>
+        
+        <!-- Page Selectors -->
+        <div class="flex items-center gap-1">
+          <button class="w-9 h-9 rounded-lg border border-border-subtle text-text-muted flex items-center justify-center" disabled>
+            <span class="material-symbols-outlined text-sm">chevron_left</span>
+          </button>
+          <button class="w-9 h-9 rounded-lg bg-primary-container text-surface-base font-label-mono text-label-mono font-bold flex items-center justify-center shadow-[0_0_12px_rgba(0,229,255,0.3)]">1</button>
+          <button class="w-9 h-9 rounded-lg border border-border-subtle text-text-secondary font-label-mono text-label-mono flex items-center justify-center">2</button>
+          <button class="w-9 h-9 rounded-lg border border-border-subtle text-text-muted hover:text-text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+          </button>
+        </div>
+
+        <button onclick="showToast('Synchronized live inventory with warehouse nodes', 'success')" class="text-xs font-label-mono text-primary-container flex items-center gap-1.5 hover:underline">
+          <span class="material-symbols-outlined text-sm">sync</span>
+          <span>Refresh Hardware Telemetry</span>
+        </button>
+      </section>
+    </main>
+  </div>
+</main>
+{% endblock %}

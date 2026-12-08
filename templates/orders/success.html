@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed #{{ order.order_number }} | LapHub{% endblock %}
+
+{% block content %}
+<main class="flex-1 w-full max-w-[1000px] mx-auto px-space-md md:px-margin-desktop py-space-xl">
+  <div class="glass-surface rounded-2xl p-space-xl border border-border-highlight text-center space-y-space-md shadow-2xl glow-cyan-sm">
+    <div class="w-16 h-16 rounded-full bg-status-success/20 border-2 border-status-success text-status-success flex items-center justify-center mx-auto shadow-lg">
+      <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check</span>
+    </div>
+
+    <div>
+      <span class="font-label-mono text-xs text-status-success font-semibold tracking-wider uppercase">ORDER ENCRYPTED & DISPATCHED</span>
+      <h1 class="font-headline-lg text-headline-lg font-bold text-text-primary mt-1">Hardware Requisition Confirmed</h1>
+      <p class="font-body-md text-text-secondary max-w-lg mx-auto mt-2">
+        Requisition <strong class="text-primary-container font-label-mono">{{ order.order_number }}</strong> has entered the factory serialization queue. An automated dispatch notice has been routed to <strong class="text-text-primary">{{ order.email }}</strong>.
+      </p>
+    </div>
+
+    <!-- Logistics Summary Card -->
+    <div class="p-space-md rounded-xl bg-surface-card/60 border border-border-subtle max-w-xl mx-auto text-left font-body-sm space-y-2">
+      <div class="flex justify-between border-b border-border-subtle pb-2">
+        <span class="text-text-muted">Carrier Tracking Node:</span>
+        <span class="font-label-mono text-primary-container font-bold">{{ order.tracking_id }}</span>
+      </div>
+      <div class="flex justify-between border-b border-border-subtle pb-2">
+        <span class="text-text-muted">Estimated Delivery:</span>
+        <span class="text-text-primary font-semibold">{{ order.estimated_delivery }}</span>
+      </div>
+      <div class="flex justify-between border-b border-border-subtle pb-2">
+        <span class="text-text-muted">Originating Cart Reference:</span>
+        <span class="font-label-mono text-primary-container font-bold">#{{ order.cart_id|default:"N/A" }}</span>
+      </div>
+      <div class="flex justify-between border-b border-border-subtle pb-2">
+        <span class="text-text-muted">Payment Rail:</span>
+        <span class="text-text-primary font-label-mono">{{ order.payment_method }} ({{ order.payment_status }})</span>
+      </div>
+      <div class="flex justify-between pt-1 font-label-md">
+        <span class="text-text-primary font-bold">Total Authorized:</span>
+        <span class="font-headline-sm text-lg font-extrabold text-primary-container">₹{{ order.total_amount }}</span>
+      </div>
+    </div>
+
+    <!-- Ordered Items -->
+    <div class="max-w-xl mx-auto space-y-2 text-left pt-2">
+      <h3 class="font-label-md text-xs text-text-muted uppercase tracking-wider">Configured Hardware Units</h3>
+      {% for item in order.items.all %}
+        <div class="p-3 rounded-lg bg-surface-base border border-border-subtle flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="{{ item.laptop.main_image }}" class="w-12 h-10 object-contain rounded" alt="{{ item.laptop.title }}"/>
+            <div>
+              <p class="font-label-md text-text-primary font-semibold">{{ item.laptop.title }}</p>
+              <p class="text-[11px] font-label-mono text-text-muted">{{ item.selected_specs|slice:":30" }}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="font-label-mono text-sm text-text-primary font-bold">₹{{ item.price }}</span>
+            <span class="block text-[10px] text-text-muted">Qty: {{ item.quantity }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Actions -->
+    <div class="flex flex-wrap items-center justify-center gap-space-sm pt-4">
+      <a href="{% url 'accounts:dashboard' %}" class="px-6 py-3 rounded-lg bg-primary-container text-surface-base font-label-lg font-bold glow-cyan-button active:scale-95 transition-all flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">dashboard</span>
+        <span>View Order Details</span>
+      </a>
+      <a href="{% url 'orders:invoice' order.id %}" target="_blank" class="px-5 py-3 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-border-subtle text-text-primary font-label-md transition-all flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">receipt</span>
+        <span>Tax Invoice (PDF)</span>
+      </a>
+      <a href="{% url 'catalog:list' %}" class="px-5 py-3 rounded-lg bg-surface-base hover:bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary font-label-md transition-all">
+        Back to Catalog
+      </a>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASUS ROG Zephyrus G16 (2024) OLED | LapHub</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00363d",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#cdd7ff",
+            "primary": "#c3f5ff",
+            "primary-container": "#00e5ff",
+            "surface-variant": "#31353e",
+            "surface-container-lowest": "#0a0e16",
+            "status-danger": "#EF4444",
+            "outline-variant": "#3b494c",
+            "text-muted": "#6B7280",
+            "on-tertiary-fixed": "#23005c",
+            "border-subtle": "rgba(255, 255, 255, 0.08)",
+            "tertiary-fixed": "#e9ddff",
+            "border-highlight": "rgba(0, 229, 255, 0.3)",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed-variant": "#004f58",
+            "on-tertiary-fixed-variant": "#5516be",
+            "surface-container-highest": "#31353e",
+            "error": "#ffb4ab",
+            "on-tertiary": "#3c0091",
+            "surface-card-hover": "#1F2937",
+            "tertiary-fixed-dim": "#d0bcff",
+            "outline": "#849396",
+            "background": "#0f131c",
+            "text-secondary": "#9CA3AF",
+            "surface-tint": "#00daf3",
+            "surface-base": "#0B0F17",
+            "on-background": "#dfe2ee",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-card": "#111827",
+            "secondary": "#b4c5ff",
+            "on-error": "#690005",
+            "surface-container": "#1c2028",
+            "surface-container-low": "#181c24",
+            "inverse-on-surface": "#2c3039",
+            "secondary-container": "#0053db",
+            "on-secondary-fixed-variant": "#003ea8",
+            "inverse-primary": "#006875",
+            "surface-bright": "#353942",
+            "status-warning": "#F59E0B",
+            "secondary-fixed": "#dbe1ff",
+            "on-secondary-fixed": "#00174b",
+            "tertiary": "#f2e9ff",
+            "inverse-surface": "#dfe2ee",
+            "on-surface": "#dfe2ee",
+            "tertiary-container": "#d9c8ff",
+            "on-primary-container": "#00626e",
+            "on-secondary": "#002a78",
+            "primary-fixed": "#9cf0ff",
+            "text-primary": "#F9FAFB",
+            "on-primary-fixed": "#001f24",
+            "primary-fixed-dim": "#00daf3",
+            "status-success": "#10B981",
+            "on-tertiary-container": "#6834d1",
+            "surface": "#0f131c",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-3xl": "4rem",
+            "gutter": "1.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-mono": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.025em", "fontWeight": "600" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .spec-table tr:hover td {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 24px -2px rgba(0, 229, 255, 0.35);
+    }
+    .glow-cyan-button {
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-text-primary antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-surface-base">
+<!-- TopNavBar Header (Shared Component) -->
+<header class="w-full sticky top-0 z-50 bg-surface-dim/80 backdrop-blur-md border-b border-border-subtle shadow-2xl">
+<div class="w-full h-20 max-w-[1440px] mx-auto px-space-lg md:px-margin-desktop flex items-center justify-between gap-space-md">
+<!-- Left: Logo & Search -->
+<div class="flex items-center gap-space-xl">
+<a class="font-headline-md text-headline-md font-extrabold text-primary-container tracking-tight flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary-container" data-icon="laptop_chromebook">laptop_chromebook</span>
+<span>LapHub</span>
+</a>
+<!-- Search Bar on Left -->
+<div class="relative hidden lg:block w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-lg" data-icon="search">search</span>
+<input class="w-full bg-surface-card/80 border border-border-subtle rounded-lg pl-9 pr-4 py-1.5 text-body-sm text-text-primary placeholder-text-muted focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search specs, GPUs, SKUs..." type="text"/>
+</div>
+</div>
+<!-- Center: Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Laptops</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Workstations</a>
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-label-lg text-label-lg" href="#">Gaming</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Accessories</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Deals</a>
+</nav>
+<!-- Right: Actions -->
+<div class="flex items-center gap-space-md">
+<button class="text-text-secondary hover:text-text-primary transition-colors p-2 rounded-lg hover:bg-surface-card-hover/50 relative" title="Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="text-text-secondary hover:text-text-primary transition-colors p-2 rounded-lg hover:bg-surface-card-hover/50" title="Wishlist">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors p-2 rounded-lg hover:bg-surface-card-hover/50 relative" title="Cart">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-container text-surface-base font-label-mono text-[10px] font-bold">1</span>
+</button>
+<div class="h-6 w-px bg-border-subtle mx-1 hidden sm:block"></div>
+<button class="hidden sm:flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card/60 hover:bg-surface-card-hover/80 transition-colors">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border border-border-subtle flex items-center justify-center text-primary-container text-xs font-bold">
+            JD
+          </div>
+<span class="font-label-md text-label-md text-text-primary">Account</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Contextual Breadcrumb Strip -->
+<div class="w-full bg-surface-dim/40 border-b border-border-subtle">
+<div class="max-w-[1440px] mx-auto px-space-lg md:px-margin-desktop py-2.5 flex items-center gap-2 font-label-md text-label-md text-text-muted overflow-x-auto whitespace-nowrap">
+<a class="hover:text-text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="home">home</span> Store
+      </a>
+<span class="material-symbols-outlined text-xs text-text-muted" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-text-primary transition-colors" href="#">Gaming Laptops</a>
+<span class="material-symbols-outlined text-xs text-text-muted" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-text-primary transition-colors" href="#">ASUS ROG</a>
+<span class="material-symbols-outlined text-xs text-text-muted" data-icon="chevron_right">chevron_right</span>
+<span class="text-text-primary font-medium">Zephyrus G16 (2024) GU605MY</span>
+</div>
+</div>
+<!-- Main PDP Container -->
+<main class="flex-1 max-w-[1440px] mx-auto w-full px-space-lg md:px-margin-desktop py-space-xl">
+<!-- Top Product Stage Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: Interactive Product Gallery (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md sticky lg:top-28">
+<!-- Main High-Res Showcase Canvas -->
+<div class="relative w-full aspect-[16/10] bg-surface-card/80 backdrop-blur-md border border-border-subtle rounded-xl overflow-hidden group flex items-center justify-center p-6">
+<!-- Spotlight Gradient Backdrop -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,229,255,0.08)_0%,_transparent_70%)] pointer-events-none"></div>
+<!-- Badges Floating Over Image -->
+<div class="absolute top-4 left-4 z-10 flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-base/80 backdrop-blur-md border border-border-subtle text-primary-container font-label-mono text-xs flex items-center gap-1.5 shadow-lg">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+              2024 PLATFORM REFRESH
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-base/80 backdrop-blur-md border border-purple-500/30 text-purple-400 font-label-mono text-xs">
+              2.5K 240Hz OLED
+            </span>
+</div>
+<!-- 360 View Indicator Badge -->
+<div class="absolute top-4 right-4 z-10">
+<button class="px-3 py-1.5 rounded-full bg-surface-card/90 backdrop-blur-md border border-border-subtle hover:border-primary-container text-text-secondary hover:text-primary-container transition-all flex items-center gap-1.5 font-label-mono text-xs cursor-pointer shadow-lg active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="360">360</span>
+<span>Interactive 360°</span>
+</button>
+</div>
+<!-- Main Product Hardware Render -->
+<img class="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] transition-all duration-300 transform group-hover:scale-[1.02]" data-alt="A studio photograph of the ASUS ROG Zephyrus G16 2024 OLED gaming laptop in Eclipse Gray open on an ultra-minimalist matte black reflective surface. The screen showcases an electric cyan and deep violet abstract cybernetic wallpaper, illuminating the pristine CNC aluminum chassis. The keyboard features subtle white backlighting with an ambient cyan glow along the Slash Lighting LED strip on the lid reflection. Crisp architectural precision lighting against a dark moody atmosphere." id="mainGalleryImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5ePzI93IGV9fpjamqlLGfnBfcV6ActCuZ7AZwTna-8qIgTuMznU-XPtXWpYCW2qX9D7rL6FqfoItcPDjr4sy1_y3g1E-Z839EWIywgbDCFGNSnVcwkp3VQjHtQ_i4qSuRWM8whCa9L6hXc6_irIRAmBu0qdM04JSASVHR5yeCqMsRW0xNtY603MCiCFSeaTfCFuqoE79rsthudP6NSUFp8HNf4FVkCJyV0hfwAgg-vqbCQOV9pNy-9A"/>
+<!-- Ambient Bottom Glare Line -->
+<div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border-highlight to-transparent opacity-60"></div>
+</div>
+<!-- Thumbnails Gallery Strip -->
+<div class="grid grid-cols-4 gap-space-sm">
+<!-- Thumb 1: Front Open (Active) -->
+<button class="group relative aspect-[16/11] bg-surface-card/80 border-2 border-primary-container rounded-lg p-2 overflow-hidden flex items-center justify-center transition-all bg-surface-container-lowest">
+<img class="w-full h-full object-contain" data-alt="High-resolution close-up thumbnail shot of the ASUS ROG Zephyrus G16 open at a 110-degree angle displaying its glossy 16-inch 240Hz OLED display with vibrant cyan and violet visual art. Sleek dark aesthetics with minimal bezels on an obsidian tech background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFRglYfid6N5xY7LADiSRzD5LswbMSR1hEvpsYY7MmB2WFGE0XygnVEJxqO9x70lZiCIFfgrAwMqcW5d_kDquIRnfVcofPbz3LnhwyTdG_eWoXjZ5JVucWn3ExKU5KoElGBHPP-bgz9dA5EqCc4ywd8BTyOl9CWb2YEpvJCnLkY4blh7tLcWH0To2mFCJwmk9GwlZ6iU3IRatmxZzWsphM0mE36W1Z9XSbWNS8c4rPvPZiFTI9pVoBqw"/>
+<span class="absolute bottom-1 right-1.5 font-label-mono text-[9px] text-primary-container bg-surface-base/90 px-1 rounded">Front</span>
+</button>
+<!-- Thumb 2: Side Ports & Profile -->
+<button class="group relative aspect-[16/11] bg-surface-card/60 border border-border-subtle hover:border-border-highlight rounded-lg p-2 overflow-hidden flex items-center justify-center transition-all bg-surface-container-lowest">
+<img class="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Detailed architectural side profile view showing the ultra-slim 1.49cm aluminum CNC chassis of the ASUS ROG Zephyrus G16, displaying the precision engineered Thunderbolt 4 port, HDMI 2.1 connector, and full-size SD Express 7.0 card reader slot highlighted by subtle neon rim lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzDYcaNLiPMlF3L2F_276u7LJQU_tfgB6RLgrHTJvOmZkkg_K0gf6_6_1nxFJven9AYQi3dB-VqNd1jR_q53-TbYwlM6X3xtO60SRKJDNJS-gac_S3bWFtWe0X2T5bkwU_Dbzyw_xll1AMsaX66r-IBenmr_qvGhttCQNqUroRbwsfToS7NfAsgdRG_tsxix6nEdejKeMIrjCgVaX_jxg5aBElhQwCNNOf5fqPcdaCRUwHR2KF__H0dQ"/>
+<span class="absolute bottom-1 right-1.5 font-label-mono text-[9px] text-text-muted bg-surface-base/90 px-1 rounded">I/O Ports</span>
+</button>
+<!-- Thumb 3: Keyboard & Trackpad -->
+<button class="group relative aspect-[16/11] bg-surface-card/60 border border-border-subtle hover:border-border-highlight rounded-lg p-2 overflow-hidden flex items-center justify-center transition-all bg-surface-container-lowest">
+<img class="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Top-down overhead perspective thumbnail of the ROG Zephyrus G16 stealth deck featuring individual key RGB illumination with 1.7mm key travel, quad speaker grilles with Dolby Atmos branding, and an expansive glass touchpad framed in matte dark charcoal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw7v5qVGlNAM-4YmJhGptTUICZnfLRp4dx7xf2Xi0WxLMP10vnxZpfEgJzJnycHPVc23FyY7C2b-pkHGXN-oYa1ogxb4BXq-bonUXtnGlmBQ9X3UTqGfU2kOCLgJiq-sq66oi2iJuLrAvV-LzV5yp3-A8Ty-Lqh6eQB5YCQJYFLIRzrLpE47AUkHuNM1pClkq3qkxLCBH7UgIMXPgW_kAAYUVardbEiY1RM_lZvzsHpNvJSEUIcRy_RQ"/>
+<span class="absolute bottom-1 right-1.5 font-label-mono text-[9px] text-text-muted bg-surface-base/90 px-1 rounded">Deck</span>
+</button>
+<!-- Thumb 4: Vapor Chamber Thermal Engineering -->
+<button class="group relative aspect-[16/11] bg-surface-card/60 border border-border-subtle hover:border-border-highlight rounded-lg p-2 overflow-hidden flex items-center justify-center transition-all bg-surface-container-lowest">
+<img class="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Exploded technical render cutaway thumbnail showing the ROG Intelligent Cooling vapor chamber system, dual Arc Flow fans, and liquid metal thermal compound across the CPU and GPU dies, glowing with cold electric cyan and deep violet thermodynamic vectors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Ysyb8vB-ioq9pl_hUASMWoljlIybfponWjyUQvqpWYisblP_RcMr0ewCWJqpu7KD4hD9Nit-Iv7wtldWzBFh6UjATdRTBnyoqQuEUOd_nfcEj74wQ7OT7D40i71rRGTA45b8yolmcRMcBhQtbWDysKqfUO9roaktsmNGiQ45uZOCtzFw0k9ByU6K16e138DZzARUJzu3r2pLkvHYNyib6u2HbrTtjWehbUrSD73qV4QHlvkz6HIg2g"/>
+<span class="absolute bottom-1 right-1.5 font-label-mono text-[9px] text-text-muted bg-surface-base/90 px-1 rounded">Vapor 0dB</span>
+</button>
+</div>
+<!-- Quick Proof Badges -->
+<div class="grid grid-cols-3 gap-space-sm pt-2">
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-card/40 border border-border-subtle">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="local_shipping">local_shipping</span>
+<div class="leading-none">
+<p class="font-label-md text-label-md text-text-primary">Insured Freight</p>
+<p class="font-body-sm text-body-sm text-text-muted">Air express courier</p>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-card/40 border border-border-subtle">
+<span class="material-symbols-outlined text-status-success text-lg" data-icon="verified_user">verified_user</span>
+<div class="leading-none">
+<p class="font-label-md text-label-md text-text-primary">ROG Official Node</p>
+<p class="font-body-sm text-body-sm text-text-muted">Genuine factory seal</p>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-card/40 border border-border-subtle">
+<span class="material-symbols-outlined text-purple-400 text-lg" data-icon="autorenew">autorenew</span>
+<div class="leading-none">
+<p class="font-label-md text-label-md text-text-primary">30-Day Zero Dead Pixel</p>
+<p class="font-body-sm text-body-sm text-text-muted">Direct panel swap</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Product Title, Configurations, Pricing & Purchase Blocks (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Header Info & Rating -->
+<div>
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="font-label-mono text-label-mono text-text-muted">SKU: ROG-G16-GU605MY-U94080</span>
+<span class="px-2.5 py-0.5 rounded-full font-label-mono text-xs bg-status-success/10 border border-status-success/30 text-status-success flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+              In Stock - Ships Today
+            </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight mb-2">
+            ASUS ROG Zephyrus G16 (2024) OLED
+          </h1>
+<p class="font-body-md text-body-md text-text-secondary">
+            Ultra-slim 16-inch creator &amp; esports flagship. CNC milled unibody, ROG Nebula OLED 0.2ms display, and dedicated neural processing silicon.
+          </p>
+<!-- Buyer Rating -->
+<div class="flex items-center gap-3 mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center text-status-warning">
+<span class="material-symbols-outlined text-base" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-text-primary ml-1.5 font-bold">4.9</span>
+</div>
+<span class="text-text-muted">•</span>
+<a class="font-label-md text-label-md text-primary-container hover:underline" href="#reviews">
+              348 Verified Architect &amp; Gamer Reviews
+            </a>
+</div>
+</div>
+<!-- Price Section -->
+<div class="p-space-md rounded-xl bg-surface-card/90 border border-border-subtle backdrop-blur-md">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-3">
+<span class="font-display-hero-mobile text-display-hero-mobile font-extrabold text-text-primary tracking-tight">
+                $2,499.00
+              </span>
+<span class="font-body-lg text-body-lg text-text-muted line-through">
+                $2,799.00
+              </span>
+</div>
+<span class="px-2 py-1 rounded bg-status-success/20 text-status-success font-label-mono text-xs font-bold border border-status-success/30">
+              SAVE $300
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="payments">payments</span>
+            Starting at $218/mo with 0% APR financing via LapHub Enterprise Node.
+          </p>
+</div>
+<!-- Hardware Configuration Selectors -->
+<div class="space-y-space-md">
+<!-- Selector: GPU -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Graphics Processing Unit (GPU)</label>
+<span class="font-label-mono text-xs text-primary-container">Selected: 175W Dynamic Boost</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="relative p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all group">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-primary font-bold">RTX 4080 12GB</span>
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#00e5ff]"></span>
+</div>
+<p class="font-label-mono text-[11px] text-text-muted mt-0.5">GDDR6 • 12GB VRAM</p>
+<span class="inline-block mt-1 font-label-mono text-[11px] text-primary-container font-semibold">Included in Price</span>
+</button>
+<button class="p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary font-medium">RTX 4070 8GB</span>
+</div>
+<p class="font-label-mono text-[11px] text-text-muted mt-0.5">GDDR6 • 8GB VRAM</p>
+<span class="inline-block mt-1 font-label-mono text-[11px] text-status-success">-$450.00</span>
+</button>
+</div>
+</div>
+<!-- Selector: Processor (CPU) -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Processor (CPU)</label>
+<span class="font-label-mono text-xs text-text-muted">Intel AI Boost NPU</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-primary font-bold">Core Ultra 9 185H</span>
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<p class="font-label-mono text-[11px] text-text-muted mt-0.5">16 Cores • 22 Threads • 5.1GHz</p>
+</button>
+<button class="p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-text-secondary font-medium">Core Ultra 7 155H</span>
+</div>
+<p class="font-label-mono text-[11px] text-text-muted mt-0.5">16 Cores • 4.8GHz Max</p>
+<span class="inline-block mt-1 font-label-mono text-[11px] text-status-success">-$220.00</span>
+</button>
+</div>
+</div>
+<!-- Selector: System Memory -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Unified Memory (RAM)</label>
+<span class="font-label-mono text-xs text-text-muted">Dual-Channel Onboard</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all">
+<span class="font-label-md text-label-md text-text-primary font-bold block">32GB LPDDR5X</span>
+<span class="font-label-mono text-[11px] text-text-muted">7467 MHz High-Bandwidth</span>
+</button>
+<button class="p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+<span class="font-label-md text-label-md text-text-secondary font-medium block">64GB LPDDR5X</span>
+<span class="font-label-mono text-[11px] text-text-muted">+$320.00 (Creator Pro)</span>
+</button>
+</div>
+</div>
+<!-- Selector: Storage Architecture -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-md text-label-md text-text-secondary uppercase">Solid State Drive (SSD)</label>
+<span class="font-label-mono text-xs text-text-muted">Gen 4 Performance</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="p-3 rounded-lg border-2 border-primary-container bg-primary-container/10 text-left transition-all">
+<span class="font-label-md text-label-md text-text-primary font-bold block">2TB PCIe 4.0 NVMe</span>
+<span class="font-label-mono text-[11px] text-text-muted">7,200 MB/s Read Speed</span>
+</button>
+<button class="p-3 rounded-lg border border-border-subtle bg-surface-card/50 hover:border-border-highlight text-left transition-all">
+<span class="font-label-md text-label-md text-text-secondary font-medium block">4TB RAID 0 NVMe</span>
+<span class="font-label-mono text-[11px] text-text-muted">+$380.00 (Dual 2TB)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Key Highlights Box -->
+<div class="p-4 rounded-xl bg-surface-container-low/70 border border-border-subtle flex flex-col gap-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="spark">spark</span>
+<span class="font-label-md text-label-md text-text-primary font-semibold">Engineering Vanguard Highlights</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-body-sm text-body-sm text-text-secondary">
+<div class="bg-surface-card/80 p-2 rounded border border-border-subtle">
+<p class="font-label-mono text-text-primary text-xs font-bold">2.5K 240Hz</p>
+<p class="text-[11px] text-text-muted">0.2ms OLED Nebula</p>
+</div>
+<div class="bg-surface-card/80 p-2 rounded border border-border-subtle">
+<p class="font-label-mono text-text-primary text-xs font-bold">1.49 cm / 1.85 kg</p>
+<p class="text-[11px] text-text-muted">CNC Aircraft-grade alloy</p>
+</div>
+<div class="bg-surface-card/80 p-2 rounded border border-border-subtle">
+<p class="font-label-mono text-text-primary text-xs font-bold">0dB Ambient</p>
+<p class="text-[11px] text-text-muted">Liquid metal compound</p>
+</div>
+</div>
+</div>
+<!-- Warranty & Protection Selector -->
+<div class="p-space-md rounded-xl bg-surface-card/80 border border-border-subtle flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-lg" data-icon="security">security</span>
+<div>
+<span class="font-label-md text-label-md text-text-primary">Coverage &amp; Enterprise Support</span>
+<p class="font-body-sm text-body-sm text-text-muted">Official ASUS ROG Global Protection Node</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded font-label-mono text-[10px] bg-status-success/20 text-status-success">2-YR INCLUDED</span>
+</div>
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-dim border border-border-subtle hover:border-border-highlight cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<input checked="" class="w-[18px] h-[18px] rounded text-primary-container focus:ring-0 focus:ring-offset-0 bg-surface-card border-border-subtle" type="checkbox"/>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Accidental Damage Protection (ADP)</p>
+<p class="font-body-sm text-body-sm text-text-muted">Spill, drops &amp; surge coverage + dedicated overnight loaner</p>
+</div>
+</div>
+<span class="font-label-mono text-xs text-text-primary font-bold">+$129.00</span>
+</label>
+</div>
+<!-- Purchase Action Cluster -->
+<div class="flex flex-col gap-space-sm pt-2">
+<div class="flex gap-space-sm">
+<!-- Quantity Picker -->
+<div class="flex items-center border border-border-subtle rounded-lg bg-surface-card px-2">
+<button class="w-8 h-10 flex items-center justify-center text-text-secondary hover:text-text-primary active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="remove">remove</span>
+</button>
+<span class="w-8 text-center font-label-mono text-sm text-text-primary font-bold">1</span>
+<button class="w-8 h-10 flex items-center justify-center text-text-secondary hover:text-text-primary active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<!-- Primary CTA: Add to Cart -->
+<button class="flex-1 py-3 px-6 rounded-lg bg-primary-container text-surface-base font-label-lg text-label-lg font-bold hover:brightness-105 active:scale-98 transition-all flex items-center justify-center gap-2 glow-cyan-button">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span>Add to Cart</span>
+</button>
+<!-- Secondary: Wishlist -->
+<button class="p-3 rounded-lg border border-border-subtle bg-surface-card hover:border-border-highlight hover:text-primary-container text-text-secondary transition-all" title="Save to Watchlist">
+<span class="material-symbols-outlined" data-icon="bookmark_add">bookmark_add</span>
+</button>
+</div>
+<!-- Instant Buy Button -->
+<button class="w-full py-3 px-6 rounded-lg bg-surface-container-high border border-border-subtle hover:bg-surface-card-hover text-text-primary font-label-lg text-label-lg font-semibold active:scale-98 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="bolt">bolt</span>
+<span>Instant Express Checkout</span>
+</button>
+<!-- Delivery Estimate Calculator -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-card/40 border border-border-subtle font-body-sm text-body-sm text-text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="schedule">schedule</span>
+<span>Order within <strong class="text-text-primary">3 hrs 42 mins</strong> for <strong>Tomorrow, 10:30 AM</strong> arrival.</span>
+</div>
+<a class="font-label-mono text-xs text-primary-container hover:underline" href="#">Change Zip (94107)</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Divider -->
+<div class="h-px bg-border-subtle my-space-3xl w-full"></div>
+<!-- Technical Specification Tabbed Table Module -->
+<section class="mb-space-3xl" id="specifications">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-4">
+<div>
+<span class="font-label-mono text-xs text-primary-container uppercase tracking-wider">Engineering Blueprint</span>
+<h2 class="font-headline-lg text-headline-lg text-text-primary tracking-tight mt-1">Full Technical Specifications</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:text-primary-container font-label-md text-label-md text-text-secondary flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span>Download Spec Sheet (PDF)</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg border border-border-subtle bg-surface-card hover:text-primary-container font-label-md text-label-md text-text-secondary flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="compare_arrows">compare_arrows</span>
+<span>Compare vs M3 Max</span>
+</button>
+</div>
+</div>
+<!-- Specs Table Container -->
+<div class="rounded-xl border border-border-subtle bg-surface-card/70 backdrop-blur-md overflow-hidden shadow-xl">
+<table class="w-full text-left border-collapse spec-table">
+<thead>
+<tr class="bg-surface-dim/90 border-b border-border-subtle">
+<th class="py-3.5 px-6 font-label-mono text-xs font-semibold text-text-secondary uppercase w-1/4">Hardware Domain</th>
+<th class="py-3.5 px-6 font-label-mono text-xs font-semibold text-text-secondary uppercase w-3/4">Architecture Specification &amp; Standards</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle font-body-sm text-body-sm">
+<!-- Display -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="tv">tv</span>
+                ROG Nebula OLED Display
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                16-inch 2.5K (2560 x 1600, WQXGA) 16:10 aspect ratio, 240Hz refresh rate, 0.2ms gray-to-gray response time, 100% DCI-P3 color gamut, VESA DisplayHDR True Black 500 certified, Dolby Vision HDR, G-Sync support, Pantone Validated factory calibration (Delta E &lt; 1).
+              </td>
+</tr>
+<!-- CPU -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="memory">memory</span>
+                Central Processor (CPU)
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                Intel® Core™ Ultra 9 Processor 185H (2.3 GHz base, up to 5.1 GHz boost clock, 16 cores: 6 Performance-cores, 8 Efficient-cores, 2 Low-Power Efficient-cores, 22 threads) with integrated Intel® AI Boost NPU dedicated silicon.
+              </td>
+</tr>
+<!-- GPU -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="sports_esports">sports_esports</span>
+                Graphics Subsystem (GPU)
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                NVIDIA® GeForce RTX™ 4080 Laptop GPU, ROG Boost: 1715MHz at 115W TGP (1665MHz Boost Clock + 50MHz OC, 95W + 20W Dynamic Boost), 12GB GDDR6 VRAM. MUX Switch + NVIDIA Advanced Optimus hardware automatic routing.
+              </td>
+</tr>
+<!-- Memory & Storage -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="storage">storage</span>
+                Memory &amp; Storage Array
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                32GB LPDDR5X-7467 onboard RAM (Dual-channel 128-bit bus). Primary storage: 2TB M.2 NVMe™ PCIe® 4.0 SSD. Expansion capability: 1x additional M.2 2280 PCIe 4.0 slot (supports up to 4TB RAID 0 configuration).
+              </td>
+</tr>
+<!-- I/O Ports -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="cable">cable</span>
+                High-Speed I/O &amp; Networking
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                1x Thunderbolt™ 4 (DisplayPort™ 2.1, 100W USB-PD 3.0), 1x USB 3.2 Gen 2 Type-C (DP 1.4, PD), 2x USB 3.2 Gen 2 Type-A, 1x HDMI 2.1 FRL (4K@120Hz / 8K@60Hz), 1x SD Express 7.0 Card Reader (up to 985 MB/s), 1x 3.5mm Combo Audio Jack. Wi-Fi 7 (802.11be) 2x2 triple-band + Bluetooth® 5.4.
+              </td>
+</tr>
+<!-- Battery & Thermals -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="battery_charging_full">battery_charging_full</span>
+                Battery &amp; Thermals
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                90WHrs, 4-cell Li-ion extended pack. Included 240W GaN AC Power Adapter (Fast-charge 0 to 50% in 30 minutes) + 100W USB-C PD travel compatibility. Thermal liquid metal Thermal Grizzly Conductonaut + 2nd Gen Arc Flow fans with custom copper vapor chamber.
+              </td>
+</tr>
+<!-- Chassis Dimensions -->
+<tr>
+<td class="py-4 px-6 font-label-md text-label-md text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="straighten">straighten</span>
+                Chassis &amp; Form Factor
+              </td>
+<td class="py-4 px-6 text-text-secondary">
+                Precision CNC-machined 6063 Aluminum Alloy unibody in Eclipse Gray. Dimensions: 35.4 x 24.6 x 1.49 ~ 1.64 cm (13.94" x 9.69" x 0.59"). Net weight: 1.85 kg (4.08 lbs). Slash Lighting 7-zone customizable mini-LED array on lid.
+              </td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Frequently Bought Together / Ecosystem Module -->
+<section class="mb-space-3xl">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<span class="font-label-mono text-xs text-primary-container uppercase tracking-wider">Ecosystem Synchronization</span>
+<h3 class="font-headline-md text-headline-md text-text-primary tracking-tight">Frequently Deployed Hardware Node Accessories</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Accessory 1 -->
+<div class="p-4 rounded-xl bg-surface-card/80 border border-border-subtle hover:border-border-highlight transition-all flex flex-col justify-between group">
+<div>
+<div class="w-full aspect-[16/9] rounded-lg bg-surface-container-lowest flex items-center justify-center p-3 mb-3 border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform" data-alt="Modern ergonomic dark aluminum laptop cooling stand with dual ultra-quiet 120mm fans, elevated angle adjustment hinges, and glowing electric cyan cable management channel on a matte black desk surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0-sidfRzUxVlxNZSgEReQH7bvCoKlUNMiv3KNbiKdZEMhpXBDhl1IS2X4YctqXDA4SLwQm4TVCDJYvX4MZauBCjtbZvu_l_E96p5JJQFBjfdFLNakgUgMDnla6o6SBygw49MXJjlHy6P_NrlfZ04oanFY_wtcA6dwPg3IkN_d_7fOUw-9_8LUdrjJuv0Ru_wAqeALl5y1kpP_hJgSwexlkAqbn3tdUL6NpCBNno-PQpRiGRHGbiiHnw"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded font-label-mono text-[10px] bg-primary-container/10 text-primary-container border border-primary-container/20">0dB ACTIVE DOCK</span>
+<span class="font-label-mono text-xs text-status-success">In Stock</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary text-base mt-2">ROG Strix Arion CNC Cooling Dock</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Dual 140mm fluid dynamic bearing fans with integrated 4-port USB 3.2 hub.</p>
+</div>
+<div class="flex items-center justify-between mt-4 pt-3 border-t border-border-subtle">
+<span class="font-label-mono text-base font-bold text-text-primary">$89.00</span>
+<button class="px-3 py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-surface-base text-text-primary font-label-md text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add Node
+            </button>
+</div>
+</div>
+<!-- Accessory 2 -->
+<div class="p-4 rounded-xl bg-surface-card/80 border border-border-subtle hover:border-border-highlight transition-all flex flex-col justify-between group">
+<div>
+<div class="w-full aspect-[16/9] rounded-lg bg-surface-container-lowest flex items-center justify-center p-3 mb-3 border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform" data-alt="Ultra-compact black GaN fast wall charger with multiple USB-C ports glowing with subtle cyan indicators, resting beside a braided 240W silicone cable on a high-tech obsidian surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABg6ILVhrZEkGC8b63M1TGYp5_Gl8MeI-dAR9H_09vHLq6WG4H6664UYPmhcKA8qEa-k5RwX4bI72aWslDeDEWaBvSG6Rn0E8smqn6hGpHSSvmkS5imz1OW_KGs-NqqUNLheOF1DdE9cj75oCrVdBgdU3gRWOriF35fxbkpcjN9MEmGTS-9zz1ZeOWX5RIAgFsQBtxGW1wqf0aRpQ5bJr8xSz2QTJwA54Joh7ax_Uv60GVAeHzgU0QKA"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded font-label-mono text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20">GaN V FAST PD</span>
+<span class="font-label-mono text-xs text-status-success">In Stock</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary text-base mt-2">ROG 100W GaN Travel Charger</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Miniaturized pocket travel brick with 3x USB-C and 1x USB-A simultaneous fast charge.</p>
+</div>
+<div class="flex items-center justify-between mt-4 pt-3 border-t border-border-subtle">
+<span class="font-label-mono text-base font-bold text-text-primary">$69.00</span>
+<button class="px-3 py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-surface-base text-text-primary font-label-md text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add Node
+            </button>
+</div>
+</div>
+<!-- Accessory 3 -->
+<div class="p-4 rounded-xl bg-surface-card/80 border border-border-subtle hover:border-border-highlight transition-all flex flex-col justify-between group">
+<div>
+<div class="w-full aspect-[16/9] rounded-lg bg-surface-container-lowest flex items-center justify-center p-3 mb-3 border border-border-subtle overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform" data-alt="Ergonomic ultralight esports wireless gaming mouse with carbon fiber skeleton texture and precision optical sensor glowing with subtle electric cyan underglow against a clean dark tech backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZhfUF4YG0OqGy3mxDXTelNCf4G-SCGCp5yhmEtPhUCbS4D8KUwEZLwQ_pMf87M9BW9SVWAcfzbC2gIHLd88tcNyVWlbAefrsqSddVnQc9kIyjbSlTIvKbNAAiksW57US1IlfHTBm_C8e-Y-cFTdxFGNk1gf1S-hOWlj-kGRrt0Q1AI60pVYtbkbCOTglFpIyaDN-F4cG_4lzMprkrCvaZCYSUTOOUglQ78Q-MZ07ymJrckzjHxfuFQ"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded font-label-mono text-[10px] bg-primary-container/10 text-primary-container border border-primary-container/20">42,000 DPI</span>
+<span class="font-label-mono text-xs text-status-success">In Stock</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary text-base mt-2">ROG Harpe Ace Carbon Wireless</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">49-gram ultralight esports sensor with 8,000Hz polling rate booster.</p>
+</div>
+<div class="flex items-center justify-between mt-4 pt-3 border-t border-border-subtle">
+<span class="font-label-mono text-base font-bold text-text-primary">$149.00</span>
+<button class="px-3 py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-surface-base text-text-primary font-label-md text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add Node
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Verified Customer Reviews & Interactive Q&A Section -->
+<section class="mb-space-3xl" id="reviews">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left: Rating Summary Breakdown (4 Cols) -->
+<div class="lg:col-span-4 p-space-lg rounded-xl bg-surface-card/80 border border-border-subtle">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Verified Hardware Telemetry</h3>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Real-world thermal and workflow benchmarks from 348 engineers.</p>
+<!-- Big Rating Badge -->
+<div class="flex items-baseline gap-3 my-4">
+<span class="font-display-hero text-display-hero text-primary-container leading-none font-bold">4.9</span>
+<div>
+<div class="flex text-status-warning text-base">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-label-mono text-xs text-text-secondary mt-1">98% Recommendation Rate</p>
+</div>
+</div>
+<!-- Rating Bars -->
+<div class="space-y-2.5 my-4">
+<div class="flex items-center gap-2 font-label-mono text-xs">
+<span class="w-12 text-text-muted">5 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 92%;"></div>
+</div>
+<span class="w-8 text-right text-text-secondary">92%</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono text-xs">
+<span class="w-12 text-text-muted">4 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container/70 rounded-full" style="width: 6%;"></div>
+</div>
+<span class="w-8 text-right text-text-secondary">6%</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono text-xs">
+<span class="w-12 text-text-muted">3 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container/40 rounded-full" style="width: 1.5%;"></div>
+</div>
+<span class="w-8 text-right text-text-secondary">1.5%</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono text-xs">
+<span class="w-12 text-text-muted">2 Stars</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container/20 rounded-full" style="width: 0.5%;"></div>
+</div>
+<span class="w-8 text-right text-text-secondary">0.5%</span>
+</div>
+<div class="flex items-center gap-2 font-label-mono text-xs">
+<span class="w-12 text-text-muted">1 Star</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container/10 rounded-full" style="width: 0%;"></div>
+</div>
+<span class="w-8 text-right text-text-secondary">0%</span>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-border-subtle bg-surface-card hover:bg-surface-card-hover font-label-md text-label-md text-text-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="rate_review">rate_review</span>
+<span>Submit Benchmark &amp; Review</span>
+</button>
+</div>
+<!-- Right: Filtered Reviews & Technical Q&A (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Filter Controls -->
+<div class="flex items-center justify-between pb-2 border-b border-border-subtle">
+<div class="flex items-center gap-2 overflow-x-auto">
+<button class="px-3 py-1 rounded-full font-label-mono text-xs bg-primary-container text-surface-base font-bold">All (348)</button>
+<button class="px-3 py-1 rounded-full font-label-mono text-xs bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary">OLED Panel Quality (112)</button>
+<button class="px-3 py-1 rounded-full font-label-mono text-xs bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary">Thermals &amp; Fan Noise (84)</button>
+<button class="px-3 py-1 rounded-full font-label-mono text-xs bg-surface-card border border-border-subtle text-text-secondary hover:text-text-primary">Battery Runtime (53)</button>
+</div>
+</div>
+<!-- Review Card 1 -->
+<div class="p-4 rounded-xl bg-surface-card/60 border border-border-subtle flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-border-subtle flex items-center justify-center text-primary-container font-bold text-xs">
+                  MK
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary">Marcus K. (Principal 3D Artist)</span>
+<span class="px-1.5 py-0.2 rounded bg-status-success/10 text-status-success border border-status-success/20 font-label-mono text-[9px]">VERIFIED PURCHASER</span>
+</div>
+<p class="font-label-mono text-[11px] text-text-muted">Purchased RTX 4080 / 32GB / 2TB • 14 days ago</p>
+</div>
+</div>
+<div class="flex text-status-warning text-xs">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-secondary">
+              "The 240Hz OLED panel is a revelation for Unreal Engine 5 viewport manipulation and color-accurate grading. CNC unibody flex is virtually zero, competing directly with Razer Blade and MacBook Pro 16 build standards, but running at significantly higher graphics wattages. Thermal compound keeps keyboard deck under 36°C even under sustained rendering loads."
+            </p>
+<div class="flex items-center gap-4 text-text-muted font-label-mono text-xs pt-1">
+<button class="hover:text-primary-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span> 42 Engineers found helpful
+              </button>
+<span>•</span>
+<button class="hover:text-text-primary transition-colors">Reply</button>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="p-4 rounded-xl bg-surface-card/60 border border-border-subtle flex flex-col gap-3">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high border border-border-subtle flex items-center justify-center text-purple-400 font-bold text-xs">
+                  SL
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary">Soren L. (Machine Learning Engineer)</span>
+<span class="px-1.5 py-0.2 rounded bg-status-success/10 text-status-success border border-status-success/20 font-label-mono text-[9px]">VERIFIED PURCHASER</span>
+</div>
+<p class="font-label-mono text-[11px] text-text-muted">Purchased RTX 4080 / 64GB / 4TB • 1 month ago</p>
+</div>
+</div>
+<div class="flex text-status-warning text-xs">
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-text-secondary">
+              "The 12GB VRAM on the 4080 is critical for local quantization of Llama-3 8B parameter models. Battery life in Silent/Eco Mode with the Core Ultra 9 reaches almost 8.5 hours of code compilation and Docker workflows. LapHub expedited freight had it on my desk in Austin within 22 hours."
+            </p>
+<div class="flex items-center gap-4 text-text-muted font-label-mono text-xs pt-1">
+<button class="hover:text-primary-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span> 29 Engineers found helpful
+              </button>
+<span>•</span>
+<button class="hover:text-text-primary transition-colors">Reply</button>
+</div>
+</div>
+<!-- Q&A Module Accordion -->
+<div class="p-4 rounded-xl bg-surface-dim border border-border-subtle mt-2">
+<div class="flex items-center justify-between mb-3">
+<h4 class="font-label-md text-label-md text-text-primary font-bold uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-base" data-icon="help_center">help_center</span>
+                Hardware Technical Inquiries &amp; Answers
+              </h4>
+<button class="font-label-mono text-xs text-primary-container hover:underline">Ask Question</button>
+</div>
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="p-3 rounded bg-surface-card/60 border border-border-subtle">
+<p class="font-label-md text-label-md text-text-primary">Q: Can both M.2 NVMe slots run concurrently at PCIe 4.0 x4 without lane throttling?</p>
+<p class="text-text-secondary mt-1">A: Yes. The Intel HM770 motherboard platform routes 4 direct lanes from the CPU to slot 1, and 4 dedicated PCH chipset lanes to slot 2 for unconstrained RAID 0 sustained transfers.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full bg-surface-container-lowest border-t border-border-subtle mt-auto">
+<div class="w-full py-space-2xl px-space-lg md:px-margin-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-space-lg">
+<!-- Left: Brand & Copyright -->
+<div class="flex flex-col items-center md:items-start gap-1">
+<a class="font-headline-md text-headline-md font-extrabold text-primary-container tracking-tight" href="#">
+          LapHub
+        </a>
+<p class="font-body-sm text-body-sm text-text-muted text-center md:text-left">
+          © 2025 LapHub Inc. Ultra-Performance Computing Architectures. All rights reserved.
+        </p>
+</div>
+<!-- Right: Links -->
+<div class="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 font-label-mono text-label-mono">
+<a class="text-text-muted hover:text-text-secondary transition-colors" href="#">Hardware Warranty</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors" href="#">Enterprise Leasing</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors" href="#">Terms of Sale</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors" href="#">Privacy Protocol</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors" href="#">Technical Support</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors" href="#">Driver Repository</a>
+</div>
+</div>
+</footer>
+</body></html>

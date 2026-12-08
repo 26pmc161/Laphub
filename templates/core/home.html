@@ -1,0 +1,422 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}LapHub | Ultra-Performance Computing Architectures{% endblock %}
+
+{% block content %}
+<main class="max-w-[1440px] mx-auto px-space-md md:px-margin-desktop py-space-xl flex flex-col gap-space-3xl w-full">
+  
+  <!-- HERO SHOWCASE BANNER -->
+  <section class="relative rounded-2xl overflow-hidden border border-border-subtle bg-surface-container-lowest p-space-lg md:p-space-2xl">
+    <!-- Ambient light effect -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center relative z-10">
+      <!-- Hero Text & Metrics -->
+      <div class="lg:col-span-6 flex flex-col gap-space-md">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-label-mono text-label-mono px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            2025 FLAGSHIP NODE
+          </span>
+          <span class="font-label-mono text-label-mono px-3 py-1 rounded-full bg-tertiary-container/10 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim">
+            ARCHITECTURE VERIFIED
+          </span>
+        </div>
+
+        <h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero font-extrabold tracking-tight text-text-primary leading-tight">
+          ROG Strix SCAR 18 & MacBook Pro M3 Max
+        </h1>
+
+        <p class="font-body-lg text-body-lg text-text-secondary max-w-xl">
+          Next-Gen Computational Dominance. Engineered for heavy machine learning compilations, 8K ProRes render pipelines, and extreme frame-rate esports gaming.
+        </p>
+
+        <!-- Benchmark Tech Specs Badges -->
+        <div class="flex flex-wrap gap-2 pt-2">
+          <div class="card-glass px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container text-sm">mode_fan</span>
+            <span class="font-label-mono text-label-mono text-text-primary">Liquid Metal Conductonaut</span>
+          </div>
+          <div class="card-glass px-3.5 py-1.5 rounded-lg flex items-center gap-2 border-border-highlight">
+            <span class="material-symbols-outlined text-primary-container text-sm">memory</span>
+            <span class="font-label-mono text-label-mono text-primary-container font-semibold">RTX 4090 175W TGP</span>
+          </div>
+          <div class="card-glass px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container text-sm">tv</span>
+            <span class="font-label-mono text-label-mono text-text-primary">240Hz Nebula HDR 2.5K</span>
+          </div>
+        </div>
+
+        <!-- Hero CTAs -->
+        <div class="flex flex-wrap items-center gap-space-md pt-space-md">
+          <a href="{% url 'catalog:list' %}" class="bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-xl hover:shadow-[0_0_24px_rgba(0,229,255,0.4)] active:scale-95 transition-all duration-150 flex items-center gap-2 glow-cyan-button font-bold">
+            <span>Explore Ultra-Performance</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+          <a href="{% url 'catalog:list' %}" class="bg-surface-card/60 hover:bg-surface-card-hover/80 text-text-primary border border-border-subtle font-label-lg text-label-lg px-5 py-3.5 rounded-xl active:scale-95 transition-all duration-150 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">balance</span>
+            <span>Compare Specs</span>
+          </a>
+        </div>
+
+        <!-- Quick Stock & Rating micro-bar -->
+        <div class="flex items-center gap-space-lg pt-space-sm border-t border-border-subtle text-text-muted">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-status-warning text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="font-label-mono text-label-mono text-text-primary font-semibold">4.98 / 5.0</span>
+            <span class="font-body-sm text-body-sm">(340 verified reviews)</span>
+          </div>
+          <div class="h-4 w-px bg-border-subtle"></div>
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-status-success text-sm">local_shipping</span>
+            <span class="font-body-sm text-body-sm text-status-success font-medium">In Stock • Ships Overnight</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Hardware Visual Card -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-xl overflow-hidden card-glass p-4 border border-border-subtle group">
+          <div class="w-full h-80 sm:h-96 rounded-lg overflow-hidden relative bg-surface-base flex items-center justify-center">
+            <img 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQfleqtzL5v3bAS3nPyRb2Yk9_5MJQ5UUj6hzyoZx-1SGyp8yb23G9MpK2Qnn778usBRB3iXo2U36pn4UXeT7qLmsHzmf1dEVxXbGif-I9KwAhI7USeMmrRE7MbesDeWU6eZ5Uq8mUXwSQrqLBQagobvijw2Kwn4g-JQw3AuuhW5rxp5VictnxXlOl36S4dYSqvYYVox5QFpT2JgveCGJrKJimXbQ_TDHBEgGmvbOuG5axZsmKP24lbw" 
+              alt="ROG Strix SCAR 18 and MacBook Pro Hardware Node"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-base via-transparent to-transparent opacity-80"></div>
+            
+            <!-- Floating Spec Hologram Tag -->
+            <div class="absolute bottom-4 left-4 card-glass px-3 py-2 rounded-lg border border-border-highlight flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[18px]">speed</span>
+              </div>
+              <div>
+                <div class="font-label-mono text-[10px] text-text-muted">GEEKBENCH 6 MULTI</div>
+                <div class="font-headline-sm text-headline-sm text-primary-container">21,490 pts</div>
+              </div>
+            </div>
+
+            <!-- Price Tag Overlay -->
+            <div class="absolute top-4 right-4 bg-surface-base/90 border border-border-subtle px-3 py-1.5 rounded-lg backdrop-blur-md">
+              <span class="font-body-sm text-body-sm text-text-muted">Starting at</span>
+              <span class="font-headline-sm text-headline-sm font-bold text-text-primary ml-1">₹2,07,400</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPOSITION STRIP -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+    <div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+      <div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+        <span class="material-symbols-outlined">verified_user</span>
+      </div>
+      <div>
+        <h2 class="font-headline-sm text-label-lg font-bold text-text-primary">Free Insured Shipping</h2>
+        <p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Signature delivery via encrypted track node</p>
+      </div>
+    </div>
+    <div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+      <div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+        <span class="material-symbols-outlined">security_update_good</span>
+      </div>
+      <div>
+        <h2 class="font-headline-sm text-label-lg font-bold text-text-primary">2-Year Official Warranty</h2>
+        <p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Zero-deductible hardware replacement</p>
+      </div>
+    </div>
+    <div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+      <div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+        <span class="material-symbols-outlined">aspect_ratio</span>
+      </div>
+      <div>
+        <h2 class="font-headline-sm text-label-lg font-bold text-text-primary">Zero-Pixel Guarantee</h2>
+        <p class="font-body-sm text-body-sm text-text-secondary mt-0.5">30-day instant swap for display artifacts</p>
+      </div>
+    </div>
+    <div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+      <div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+        <span class="material-symbols-outlined">support_agent</span>
+      </div>
+      <div>
+        <h2 class="font-headline-sm text-label-lg font-bold text-text-primary">24/7 Tech Concierge</h2>
+        <p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Direct access to certified system architects</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND SHOWCASE STRIP -->
+  <section class="flex flex-col gap-space-md">
+    <div class="flex items-center justify-between">
+      <span class="font-label-mono text-label-mono text-text-muted uppercase">AUTHORIZED ARCHITECTURE PARTNERS</span>
+      <a class="font-label-mono text-label-mono text-primary-container hover:underline flex items-center gap-1" href="{% url 'catalog:list' %}">
+        Explore All Tiers
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+      </a>
+    </div>
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-space-md">
+      <a href="{% url 'catalog:list' %}?brand=Apple" class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+        <span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">laptop_mac</span>
+        <span class="font-label-lg text-label-lg text-text-primary font-semibold">Apple</span>
+        <span class="font-label-mono text-[10px] text-text-muted">Silicon M-Series</span>
+      </a>
+      <a href="{% url 'catalog:list' %}?brand=ASUS+ROG" class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+        <span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">sports_esports</span>
+        <span class="font-label-lg text-label-lg text-text-primary font-semibold">ASUS ROG</span>
+        <span class="font-label-mono text-[10px] text-text-muted">Strix & Zephyrus</span>
+      </a>
+      <a href="{% url 'catalog:list' %}?brand=Lenovo" class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+        <span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">memory</span>
+        <span class="font-label-lg text-label-lg text-text-primary font-semibold">Lenovo Legion</span>
+        <span class="font-label-mono text-[10px] text-text-muted">Coldfront 5.0</span>
+      </a>
+      <a href="{% url 'catalog:list' %}?brand=Dell+Technologies" class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+        <span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">rocket_launch</span>
+        <span class="font-label-lg text-label-lg text-text-primary font-semibold">Alienware / Dell</span>
+        <span class="font-label-mono text-[10px] text-text-muted">Cryo-Tech Nodes</span>
+      </a>
+      <a href="{% url 'catalog:list' %}?brand=Razer" class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+        <span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">terminal</span>
+        <span class="font-label-lg text-label-lg text-text-primary font-semibold">Razer</span>
+        <span class="font-label-mono text-[10px] text-text-muted">Blade Series</span>
+      </a>
+      <a href="{% url 'catalog:list' %}?brand=HP" class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+        <span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">bolt</span>
+        <span class="font-label-lg text-label-lg text-text-primary font-semibold">HP Omen</span>
+        <span class="font-label-mono text-[10px] text-text-muted">Transcend Core</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CATEGORY QUICK-BROWSE (BENTO STYLE) -->
+  <section class="flex flex-col gap-space-lg">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="font-label-mono text-label-mono text-primary-container">CURATED HARDWARE CLUSTERS</span>
+        <h2 class="font-headline-lg text-headline-lg font-bold text-text-primary mt-1">Category Architectures</h2>
+      </div>
+      <p class="font-body-sm text-body-sm text-text-muted max-w-sm">Tailored computational envelopes calibrated for specific workloads.</p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+      <!-- Bento 1: Gaming Beasts (Col-7) -->
+      <div class="md:col-span-7 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+        <div class="relative z-10 flex flex-col justify-between h-full min-h-[260px]">
+          <div>
+            <span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-status-danger/10 border border-status-danger/30 text-status-danger">HIGH-TGP GPUS</span>
+            <h3 class="font-headline-md text-headline-md font-bold text-text-primary mt-3">Gaming Beasts</h3>
+            <p class="font-body-md text-body-md text-text-secondary max-w-md mt-1">Up to Intel Core i9-14900HX, RTX 4090 with overclocked DDR5-5600 modules and mechanical keyboards.</p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="font-label-mono text-label-mono text-text-muted">Extreme Gaming Nodes</span>
+            <a href="{% url 'catalog:list' %}?category=extreme-gaming" class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg group-hover:translate-x-1 transition-transform">
+              Explore Rig Matrix <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <img 
+          class="absolute right-0 bottom-0 w-1/2 h-full object-cover opacity-25 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none" 
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJbpSR_7XnJX3puE96iiOA6VSCKt3aPHfmXNMxKgcqt_6Uy6HGQ2idsGQVaDeIg5Y11lIu-PYlCCLd9fdBo_-CuiLyIeD6pRVQcd_b9JMPLd4TOkQ6KdUKveSp7LFnoy95roqyCyY6tx8dvWmPSGgm-wMO4xtcZMhCw0Jt0-XHNJoiuQ6jIi25JkudEUShWDbDLJZf4kQD1UE43WtbtbgfD7S1RK-Rv00CrgQlIvGDjAXjmt9vRQhPEA" 
+          alt="Gaming Hardware Node"
+        />
+      </div>
+
+      <!-- Bento 2: Thin & Light Ultrabooks (Col-5) -->
+      <div class="md:col-span-5 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+        <div class="relative z-10 flex flex-col justify-between h-full min-h-[260px]">
+          <div>
+            <span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container">SUB-1.2KG ULTRA-PORTABLE</span>
+            <h3 class="font-headline-md text-headline-md font-bold text-text-primary mt-3">Thin & Light Ultrabooks</h3>
+            <p class="font-body-md text-body-md text-text-secondary mt-1">CNC milled chassis with 22-hour battery runtimes and vibrant 3K OLED anti-reflective panels.</p>
+          </div>
+          <div class="pt-4 flex items-center justify-between">
+            <span class="font-label-mono text-label-mono text-text-muted">Sub-1.2kg Mobile</span>
+            <a href="{% url 'catalog:list' %}?category=ultrabook" class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg group-hover:translate-x-1 transition-transform">
+              Inspect Lineup <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <img 
+          class="absolute right-0 bottom-0 w-2/3 h-full object-cover opacity-20 group-hover:opacity-35 transition-opacity duration-300 pointer-events-none" 
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjK87HpTP6iVcniUNF3amGR92EVydaOn1djq5TjJr2gwzWk-n3kg5yl5gUKF-2vqI5ohyDtri29iDaIQ67QvovoGJt3BCvn2nZoOF7vuFgBtoisGL9ZsXhFYJlS7jQdwFc5JcB2R8TyyZJbqhkajQf4S_yJIpL2zJHBVpWUMmC32HusDdRYXRKn6XBxnA_38NvpsdA_JyrLpf4TtqewmPFcoeHsybVRsB4Oh3BIYZ_bsBK5dD82ijI6g" 
+          alt="Thin Ultrabook"
+        />
+      </div>
+
+      <!-- Bento 3: Creator Studio Workstations (Col-4) -->
+      <div class="md:col-span-4 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+        <div class="relative z-10 flex flex-col justify-between h-full min-h-[240px]">
+          <div>
+            <span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-tertiary-fixed-dim/10 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim">COLOR-CALIBRATED ΔE &lt; 1</span>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-text-primary mt-3">Creator Studio</h3>
+            <p class="font-body-sm text-body-sm text-text-secondary mt-1">DCI-P3 100% color arrays with certified ISV workstation drivers.</p>
+          </div>
+          <a href="{% url 'catalog:list' %}?category=workstation" class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg mt-4 group-hover:translate-x-1 transition-transform">
+            Browse Workstations <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bento 4: Enterprise Business (Col-4) -->
+      <div class="md:col-span-4 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+        <div class="relative z-10 flex flex-col justify-between h-full min-h-[240px]">
+          <div>
+            <span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-status-warning/10 border border-status-warning/30 text-status-warning">vPRO & TPM 2.0 ENCRYPT</span>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-text-primary mt-3">Enterprise Business</h3>
+            <p class="font-body-sm text-body-sm text-text-secondary mt-1">ThinkPad X1 & Latitude fleets with hardware self-healing BIOS.</p>
+          </div>
+          <a href="{% url 'catalog:list' %}?category=enterprise" class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg mt-4 group-hover:translate-x-1 transition-transform">
+            View Fleet Nodes <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bento 5: Student Essentials (Col-4) -->
+      <div class="md:col-span-4 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+        <div class="relative z-10 flex flex-col justify-between h-full min-h-[240px]">
+          <div>
+            <span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-status-success/10 border border-status-success/30 text-status-success">CAMPUS ACCREDITED</span>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-text-primary mt-3">Student Essentials</h3>
+            <p class="font-body-sm text-body-sm text-text-secondary mt-1">High-efficiency chipsets with ruggedized spill-resistant keyboards.</p>
+          </div>
+          <a href="{% url 'catalog:list' %}?category=student" class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg mt-4 group-hover:translate-x-1 transition-transform">
+            Education Pricing <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CUSTOMER TESTIMONIALS & VERIFIED HARDWARE BENCHMARKS -->
+  <section class="flex flex-col gap-space-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between">
+      <div>
+        <span class="font-label-mono text-label-mono text-primary-container">ENGINEERING ARCHITECT VOICES</span>
+        <h2 class="font-headline-lg text-headline-lg font-bold text-text-primary mt-1">Ratings and Review</h2>
+      </div>
+      <div class="flex items-center gap-2 mt-2 sm:mt-0">
+        <span class="font-label-mono text-label-mono px-3 py-1 rounded bg-surface-card border border-border-subtle text-text-secondary">
+          Trustpilot 4.9/5
+        </span>
+        <span class="font-label-mono text-label-mono px-3 py-1 rounded bg-surface-card border border-border-subtle text-text-secondary">
+          SOC-2 Type II Certified
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+      <!-- Review 1 -->
+      <div class="card-glass p-space-lg rounded-xl flex flex-col justify-between border border-border-subtle">
+        <div>
+          <div class="flex items-center gap-1 text-primary-container mb-3">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+          </div>
+          <p class="font-body-md text-body-md text-text-primary">
+            "LapHub is the only hardware vendor that provides pre-calibrated thermals with zero bloatware out of the box. Our dev team's compile loops dropped from 48 minutes down to 11 minutes."
+          </p>
+        </div>
+        <div class="pt-4 mt-4 border-t border-border-subtle flex items-center gap-3">
+          <img class="w-10 h-10 rounded-full object-cover border border-border-highlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD22piCaXIqCNJZqlG9gPkZeFiT0OehUop5GGrf3zCl-ZeuLxohNC0ByuqzzRNJAvfo39o5vcCYFviGQ457UiTVeOOiOqbsUpjgtewxxn0qeSGe_CJhul-frFBnXP6IDjASuczxbdcA9mYEKYytG91WXuQWuebFoMedyayaDxlMqaIF_REkQ-0n5kZlRi7q-BcJpGuzY7P-gwT26Pvth5w6QETIDEiJIG9MfYdPtVZHOmtm3jFUmAR_8A" alt="Julian Vance"/>
+          <div>
+            <div class="font-label-lg text-label-lg font-semibold text-text-primary">Dr. Julian Vance</div>
+            <div class="font-label-mono text-label-mono text-text-muted">Lead AI Systems Architect • Synthetix</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="card-glass p-space-lg rounded-xl flex flex-col justify-between border border-border-subtle">
+        <div>
+          <div class="flex items-center gap-1 text-primary-container mb-3">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+          </div>
+          <p class="font-body-md text-body-md text-text-primary">
+            "The Zero-Pixel policy gave our color-critical post-production house absolute peace of mind. Delivery arrived in 18 hours with security sealed tamper-evident lockcases."
+          </p>
+        </div>
+        <div class="pt-4 mt-4 border-t border-border-subtle flex items-center gap-3">
+          <img class="w-10 h-10 rounded-full object-cover border border-border-highlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkzqvp_W72d7_8LcgVtfFlf1Vl13Z8UXIhIZlNSJwMjcJO38ZQ2NHij-hDaI-TX0DrcrNR8oQuorEVpbYu36P9HtOJ0B3d-mkrDXsJ24BptDNMwzK4-QN76FJLiENe0f5YCuL7BLUyQNKF9WREmESrxY2weYLAXDg_83shtGJKG8Tis0NkLJPGuH3DOWgk-A8z3oeY0pFR_u1BLqeG8yANjAkHvbqUi4HTncWTyvokO5fDqtkLF_97mg" alt="Elena Rostova"/>
+          <div>
+            <div class="font-label-lg text-label-lg font-semibold text-text-primary">Elena Rostova</div>
+            <div class="font-label-mono text-label-mono text-text-muted">VFX Supervisor • Quantum Post</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="card-glass p-space-lg rounded-xl flex flex-col justify-between border border-border-subtle">
+        <div>
+          <div class="flex items-center gap-1 text-primary-container mb-3">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+          </div>
+          <p class="font-body-md text-body-md text-text-primary">
+            "Enterprise leasing through LapHub transformed our hardware depreciation schedule. We refreshed 65 workstations simultaneously with automated endpoint registration."
+          </p>
+        </div>
+        <div class="pt-4 mt-4 border-t border-border-subtle flex items-center gap-3">
+          <img class="w-10 h-10 rounded-full object-cover border border-border-highlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHHX-Qlc8W-04b7SkiH_VbY7DONo_JbxbewzyPtj9mLM2UF_-U4jbhiuJeiUIBSlUmLktoC-pmdTRIpr78a3bjBL_3aFHB6zHwNpSni_hnWqv78UGur1_3_k60eZPkhZZmGALS99tptM1aAr7eLZAi_LRMeg_MqvVaeUgmQS2yply9I48SJbC4HTYAU9U-DlFuQkyup-vUX4LvXZwhUhBhVZkv2VY4fDK5758Rjv786Qgq4rKz3-9pvw" alt="Marcus Sterling"/>
+          <div>
+            <div class="font-label-lg text-label-lg font-semibold text-text-primary">Marcus Sterling</div>
+            <div class="font-label-mono text-label-mono text-text-muted">Chief Technology Officer • CloudZero</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER & ARCHITECTURE BRIEFING ENCLAVE -->
+  <section class="card-glass rounded-2xl p-space-xl border border-border-highlight relative overflow-hidden">
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+      <div class="lg:col-span-7 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container">terminal</span>
+          <span class="font-label-mono text-label-mono text-primary-container">WEEKLY COMPILATION LOGS</span>
+        </div>
+        <h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">Subscribe to Hardware Telemetry</h2>
+        <p class="font-body-md text-body-md text-text-secondary">
+          Direct benchmark analysis, silicon leak verification, driver stability notices, and private flash reserve allocations delivered to your inbox every Thursday.
+        </p>
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <form action="{% url 'core:newsletter' %}" method="POST" class="flex flex-col sm:flex-row gap-2">
+          {% csrf_token %}
+          <input 
+            name="email"
+            class="bg-surface-base border border-border-subtle rounded-lg px-4 py-3 text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container flex-1" 
+            placeholder="operator@domain.com" 
+            type="email" 
+            required
+          />
+          <button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3 rounded-lg hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] active:scale-95 transition-all font-bold" type="submit">
+            Initialize
+          </button>
+        </form>
+        <div class="flex items-center gap-2 text-text-muted font-label-mono text-[11px]">
+          <span class="material-symbols-outlined text-[14px]">lock</span>
+          <span>Zero spam. Strict zero-sale data integrity guarantee.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+

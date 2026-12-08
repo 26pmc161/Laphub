@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart & Hardware Manifest | LapHub{% endblock %}
+
+{% block content %}
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-space-md md:px-margin-desktop py-space-lg md:py-space-xl">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center gap-space-xs text-text-muted font-label-md text-label-md mb-space-md">
+    <a class="hover:text-text-primary transition-colors flex items-center gap-1" href="{% url 'core:home' %}">
+      <span class="material-symbols-outlined text-sm">home</span> Store
+    </a>
+    <span class="material-symbols-outlined text-xs text-text-muted">chevron_right</span>
+    <span class="text-primary-container font-medium">Hardware Manifest</span>
+  </nav>
+
+  <div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-lg">
+    <div>
+      <h1 class="font-headline-lg text-headline-lg font-bold text-text-primary">Cart Hardware Manifest</h1>
+      <p class="font-body-sm text-body-sm text-text-secondary mt-1">Review selected computing architectures before encrypted checkout.</p>
+    </div>
+    <span class="px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-xs font-semibold">
+      {{ cart_count }} CONFIGURATIONS
+    </span>
+  </div>
+
+  {% if has_unavailable_items %}
+    <div class="mb-space-md p-4 rounded-xl bg-status-danger/10 border border-status-danger/40 text-status-danger flex items-start gap-3">
+      <span class="material-symbols-outlined text-xl flex-shrink-0">warning</span>
+      <div class="text-sm">
+        <p class="font-bold">Some items in your cart are no longer available for purchase.</p>
+        <p class="text-xs text-text-secondary mt-0.5">Inactive or out-of-stock products must be removed before proceeding to checkout.</p>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if cart_count > 0 %}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+      <!-- Left Column: Cart Items -->
+      <div class="lg:col-span-8 flex flex-col gap-space-md">
+        {% for item in cart %}
+          <div class="glass-surface rounded-xl p-space-md border {% if not item.laptop.is_available_for_purchase or item.quantity > item.laptop.stock %}border-status-danger/50 opacity-85{% else %}border-border-subtle{% endif %} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-24 h-24 rounded-lg bg-surface-base border border-border-subtle p-1 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                <img src="{{ item.laptop.main_image }}" class="w-full h-full object-contain rounded" alt="{{ item.laptop.title }}"/>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-label-mono text-primary-container font-semibold uppercase">{{ item.laptop.brand.name }}</span>
+                  {% if not item.laptop.is_available_for_purchase %}
+                    <span class="px-2 py-0.5 rounded-full bg-status-danger/15 border border-status-danger/40 text-status-danger font-label-mono text-[10px] font-bold">
+                      {{ item.laptop.stock_status_label|upper }} — UNAVAILABLE
+                    </span>
+                  {% elif item.quantity > item.laptop.stock %}
+                    <span class="px-2 py-0.5 rounded-full bg-status-warning/15 border border-status-warning/40 text-status-warning font-label-mono text-[10px] font-bold">
+                      ONLY {{ item.laptop.stock }} IN STOCK
+                    </span>
+                  {% endif %}
+                </div>
+                <h3 class="font-headline-sm text-base font-bold text-text-primary">
+                  {% if item.laptop.is_active %}
+                    <a href="{% url 'catalog:detail' item.laptop.slug %}" class="hover:text-primary-container transition-colors">{{ item.laptop.title }}</a>
+                  {% else %}
+                    <span class="text-text-muted">{{ item.laptop.title }}</span>
+                  {% endif %}
+                </h3>
+                <p class="text-xs font-label-mono text-text-muted">{{ item.specs }}</p>
+                <div class="flex items-center gap-2 pt-1 font-label-mono text-sm">
+                  <span class="text-text-primary font-bold">₹{{ item.price }}</span>
+                  <span class="text-text-muted text-xs">each</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quantity & Remove Action -->
+            <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-3">
+              <div class="flex items-center border border-border-subtle rounded-lg bg-surface-card px-2">
+                <form action="{% url 'cart:update' item.laptop.id %}" method="POST" class="inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="quantity" value="{{ item.quantity|add:'-1' }}"/>
+                  <button type="submit" class="w-7 h-8 flex items-center justify-center text-text-secondary hover:text-text-primary active:scale-95">
+                    <span class="material-symbols-outlined text-sm">remove</span>
+                  </button>
+                </form>
+                <span class="w-8 text-center font-label-mono text-sm text-text-primary font-bold">{{ item.quantity }}</span>
+                <form action="{% url 'cart:update' item.laptop.id %}" method="POST" class="inline">
+                  {% csrf_token %}
+                  <input type="hidden" name="quantity" value="{{ item.quantity|add:'1' }}"/>
+                  <button type="submit" class="w-7 h-8 flex items-center justify-center text-text-secondary hover:text-text-primary active:scale-95">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="text-right">
+                <span class="font-label-mono text-base font-bold text-text-primary block">₹{{ item.total_price }}</span>
+                <form action="{% url 'cart:remove' item.laptop.id %}" method="POST" class="inline">
+                  {% csrf_token %}
+                  <button type="submit" class="text-xs text-text-muted hover:text-status-danger transition-colors font-label-mono">Remove</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
+        <!-- Continue shopping link -->
+        <div class="pt-4 flex justify-between items-center">
+          <a href="{% url 'catalog:list' %}" class="flex items-center gap-1 text-primary-container hover:underline font-label-md text-sm">
+            <span class="material-symbols-outlined text-base">arrow_back</span>
+            <span>Return to Catalog</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Summary Card -->
+      <div class="lg:col-span-4 flex flex-col gap-space-md lg:sticky lg:top-28">
+        <div class="glass-surface rounded-xl p-space-lg shadow-2xl border border-white/10">
+          <h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2 pb-space-sm border-b border-border-subtle mb-space-md">
+            <span class="material-symbols-outlined text-primary-container">receipt_long</span>
+            <span>Cost Summary</span>
+          </h2>
+
+          <div class="space-y-space-sm font-body-md text-body-md">
+            <div class="flex justify-between text-text-secondary">
+              <span>Hardware Subtotal</span>
+              <span class="font-label-mono text-text-primary">₹{{ cart_subtotal }}</span>
+            </div>
+            <div class="flex justify-between text-text-secondary">
+              <span>GST / Applicable Tax (18%)</span>
+              <span class="font-label-mono text-text-primary">₹{{ cart.get_tax }}</span>
+            </div>
+            <div class="flex justify-between text-text-secondary">
+              <span>Insured Standard Shipping</span>
+              <span class="font-label-mono text-status-success font-semibold">FREE (₹0.00)</span>
+            </div>
+            <div class="pt-space-sm border-t border-border-subtle flex justify-between items-baseline">
+              <div>
+                <span class="font-headline-md text-headline-md text-text-primary font-bold">Total Due</span>
+                <span class="block font-label-mono text-[11px] text-text-muted">TRANSIT INSURANCE INCLUDED</span>
+              </div>
+              <div class="text-right">
+                <span class="font-headline-lg text-headline-lg text-primary-container font-extrabold tracking-tight">₹{{ cart_total }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkout CTA -->
+          <div class="mt-space-lg">
+            {% if has_unavailable_items %}
+              <button type="button" disabled class="w-full py-3.5 px-space-md rounded-xl bg-surface-dim border border-status-danger/40 text-status-danger font-headline-sm text-base font-bold flex items-center justify-center gap-2 cursor-not-allowed opacity-75">
+                <span class="material-symbols-outlined text-[20px]">block</span>
+                <span>Remove Unavailable Items to Checkout</span>
+              </button>
+            {% else %}
+              <a href="{% url 'orders:checkout' %}" class="w-full py-3.5 px-space-md rounded-xl bg-primary-container hover:bg-primary text-surface-base font-headline-sm text-base font-bold flex items-center justify-center gap-2 glow-cyan-button active:scale-[0.99] transition-all">
+                <span class="material-symbols-outlined text-[20px]">lock</span>
+                <span>Proceed to Checkout</span>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Assurance mini-card -->
+        <div class="glass-surface p-space-md rounded-xl flex items-start gap-3 border border-border-subtle">
+          <div class="w-9 h-9 rounded-lg bg-surface-card flex items-center justify-center text-status-success border border-status-success/30 flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">verified</span>
+          </div>
+          <div class="text-xs">
+            <h4 class="font-headline-sm text-xs text-text-primary font-bold">Official Factory OEM Seal</h4>
+            <p class="text-text-muted mt-0.5">30-day zero dead pixel guarantee with prepaid expedited exchange.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="p-16 rounded-xl bg-surface-card/60 border border-border-subtle text-center space-y-4 max-w-xl mx-auto">
+      <div class="w-16 h-16 rounded-full bg-surface-container-high border border-border-subtle flex items-center justify-center text-primary-container mx-auto">
+        <span class="material-symbols-outlined text-3xl">shopping_cart</span>
+      </div>
+      <h2 class="font-headline-md text-text-primary font-bold">Your Hardware Manifest is Empty</h2>
+      <p class="text-text-secondary text-sm">Explore our catalog of ultra-performance computing architectures to populate your node.</p>
+      <a href="{% url 'catalog:list' %}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-surface-base font-label-lg font-bold glow-cyan-button">
+        <span>Explore Rigs & Workstations</span>
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </a>
+    </div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,199 @@
+LAPHUB  
+Project Title   
+Lap Hub - E-Commerce Laptop Shopping system  
+1. Introduction  
+1.1  Purpose  
+Lap Hub is a web-based application that enables users to browse, search, and            purchase 
+laptops online. It provides an easy -to-use platform for customers and an  admin panel for 
+managing products, orders, and users.  
+1.2  Document Conventions  
+• Admin – System Administrator  
+• User – Customer using the application  
+• DB – Database  
+• GUI – Graphical User Interface  
+1.3 Intended Audience  
+• Developers  
+• Testers  
+• Students  
+• End Users  
+1.4 Project Scope  
+LapHub is a web -based laptop shopping system that provides laptop browsing, product 
+searching, shopping cart, secure payment, and order tracking with an administrator 
+management panel.  
+1.5 References  
+• IEEE SRS Standard  
+• PHP Documentation  
+• MySQL Documentation  
+• HTML, CSS, JavaScript Documentation  
+
+2. Overall Description  
+2.1 Product Perspective  
+LapHub is a web-based e-commerce application developed using PHP and MySQL. It enables 
+customers to purchase laptops online while allowing administrators to manage the entire 
+system.  
+2.2 Product Features   
+• User Registration  
+• Login Authentication  
+• Product Categories  
+• Product Search  
+• Shopping Cart  
+• Order Management  
+• Admin Dashboard  
+• User Profile   
+2.3 User Classes and Characteristics  
+ Customer  
+• Browse Products  
+• Purchase laptops  
+• View order history  
+Administrator  
+• Manage Products  
+• Manage Users  
+• Mange Orders   
+2.4 Operating Environment  
+• Windows 10/11\  
+• DJANGO  
+• PYTHON 
+• MySQL  
+• Chrome, Edge, Firefox  
+
+2.5 Design and Implementation Constraints  
+• Internet connection required  
+• PYTHON and MySQL environment  
+• Responsive web interface  
+2.6 User Documentation  
+• User Manual  
+• Admin Manual  
+• Installation Guide  
+  
+3. System Features  
+3.1 User Registration  
+Description   
+• New users can create an account.  
+Inputs   
+• Name  
+• Email  
+• Password  
+• Phone Number  
+Outputs  
+• Registration Successful.  
+  
+  
+  
+3.2 User Login  
+Description  
+• Registered users can log in securely.  
+Inputs  
+• Email  
+
+• Password  
+Outputs   
+• User Dashboard  
+3.3 Product Management  
+Description  
+• Admin can add, edit, delete laptop products.  
+ Functional Requirements  
+• View Laptops  
+• Search Laptops   
+• Filters by brands  
+3.4 Order Management  
+Description   
+• Users to place, track and manage their laptops orders.  
+Functional Requirements  
+• Place order  
+• View orders  
+• Cancel order   
+• Order History   
+3.5 Payment Module  
+Description   
+• Users to Pay for the products.  
+Functional Requirements   
+• Online Payment  
+• Cash on Delivery (optional)  
+• Payment Confirmation  
+
+3.6 Admin Module  
+Description   
+• The Admin manage users, products, orders and the overall system activities.  
+Functional Requirements   
+• Add Product  
+• Update product  
+• Delete Product  
+• Manage Users  
+• Manage Orders  
+• View Report  
+    4.External Interface Requirements   
+4.1 User Interfaces  
+• Home Page  
+• Login Page   
+• Registration Page  
+• Product Page  
+• Product page  
+• Checkout Page   
+• Admin Dashboard  
+4.2 Hardware Interfaces  
+• Laptop   
+• Smartphone  
+4.3 Software Interfaces  
+• PYTHON 
+• MySQL  
+• HTML  
+• CSS  
+• Bootstrap  
+• JavaScript  
+4.4 Communication Interface  
+
+• HTTP/HTTPS 
+• Web Browser 
+• MySQL Database 
+• Error Message 
+• Web Server 
+      5.  Other Non-Functional Requirements 
+5.1 Performance Requirements 
+• The system should load pages within 3-5 seconds under normal network conditions. 
+• The system should support multiple users browsing and purchasing simultaneously. 
+• Search results should be displayed within 2 seconds of a query. 
+5.2 Safety Requirements 
+• Regular database backups should be maintained to prevent data loss. 
+• In case of payment failure, the order should not be processed and the user should be 
+notified. 
+5.3 Security Requirements 
+• User passwords must be stored in encrypted/hashed form. 
+• Only authenticated users can access the checkout and profile pages. 
+• Admin panel access should be restricted to authorized administrators only. 
+• Payment information should be handled through a secure gateway. 
+5.4 Software Quality Attributes 
+• Usability: The interface should be simple and easy to navigate for all users. 
+• Reliability: The system should function correctly without frequent failures. 
+• Availability: The system should always be accessible to users, barring maintenance. 
+• Maintainability: The system should be easy to update with new features or bug fixes. 
+• Portability: The system should work across different browsers and devices. 
+5.5 Scalability Requirements 
+• The database design should support addition of new product categories and brands. 
+• The system architecture should allow future integration of additional payment 
+gateways. 
+
+    
+ 
+   6. Other Requirements 
+The system should be developed in such a way that future enhancements such as AI -based 
+product recommendations can be supported. 
+•  Regular database backups should be maintained to prevent data loss. 
+• The system should follow standard web development and security practices. The 
+application should allow easy maintenance and future scalability. 
+• The system should be designed to support increased users, products, and orders in the 
+future. 
+•  The system should ensure data integrity and consistency during transactions. 
+•  The application should be compatible with commonly used web browsers and device 
+Appendix A : Glossary 
+• Admin – User who manages and controls the application. 
+• Customer – Registered user who can browse and purchase products. 
+• Product – Laptop or related item available for purchase. 
+• Cart – Temporary storage for products selected by the customer. 
+• Checkout – Process of confirming products and placing an order. 
+• Order – A confirmed purchase made by a customer. 
+• Payment Gateway – Service used for processing online payments. 
+• Database – Stores user, product, order, and payment-related data. 
+• Authentication – Process of verifying the identity of a user. 
+• HTTPS – Secure communication protocol used for protecting data transferred over the 
+web. 
+ 

@@ -1,0 +1,477 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Customer Profile & Orders | LapHub{% endblock %}
+
+{% block content %}
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-space-lg md:px-margin-desktop py-space-xl space-y-space-xl">
+  
+  <!-- User Profile Header Banner -->
+  <section class="relative rounded-xl overflow-hidden glass-surface border border-border-subtle p-space-lg md:p-space-xl">
+    <div class="absolute -right-24 -top-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute right-1/3 bottom-0 w-64 h-64 bg-secondary-container/15 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+      <!-- Left: User Identity -->
+      <div class="flex items-center gap-space-md md:gap-space-lg">
+        <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl border-2 border-primary-container/50 bg-surface-card p-1 shadow-2xl glow-cyan-sm overflow-hidden flex-shrink-0">
+          <img 
+            alt="User avatar profile" 
+            class="w-full h-full object-cover rounded-xl" 
+            src="{{ profile.avatar_url|default:'https://lh3.googleusercontent.com/aida-public/AB6AXuDVo3uksVHHvMugwe5qInjcAc_GD35xQ0KTQIqBXDkuD8P32o8mXC5SETZgvBLLdZoW5IujkP0AJalzM5FlONj2raRnc7qoe2FNNKN0gz8Equ91tF1WaaP8UvSV90oaI2kvVYRS7b7qtKTTQ7nO9tsc7ujTgUPozHiroA3D1jsEAEmrf06hF2ZrmlpKA2CMa_og9THTZuTmQepu6HFNnOOSTCzXYaCzgaiv_P9eccpaZY6Rt4Bx-JTkKA' }}"
+          />
+        </div>
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight font-extrabold">
+              Welcome back, {{ user.first_name|default:user.username|default:'Alex Vance' }}
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-label-mono uppercase tracking-wider flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">verified</span>
+              Verified Member
+            </span>
+          </div>
+          <p class="font-body-md text-text-secondary flex flex-wrap items-center gap-4 text-sm">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-text-muted">mail</span> {{ user.email|default:'alex.vance@quantum-arch.io' }}</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-text-muted">call</span> {{ profile.phone_number|default:'+1 (555) 019-8234' }}</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-text-muted">location_on</span> {{ profile.city|default:'Seattle' }}, {{ profile.state|default:'WA' }} (US-WEST)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Account Status & Quick Actions -->
+      <div class="flex items-center gap-space-md w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 md:border-l border-border-subtle pt-4 md:pt-0 md:pl-space-xl">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-1.5 text-text-muted font-label-mono text-xs uppercase tracking-wider">
+            <span class="material-symbols-outlined text-primary-container text-sm">inventory_2</span>
+            Total Orders
+          </div>
+          <div class="font-headline-md text-headline-md font-bold text-text-primary flex items-baseline gap-1">
+            <span>{{ orders|length|default:1 }}</span>
+            <span class="text-primary-container text-sm font-label-mono">ORDERS</span>
+          </div>
+          <div class="text-xs text-text-secondary">Standard Customer Account</div>
+        </div>
+        <a href="{% url 'catalog:list' %}" class="px-4 py-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-border-subtle hover:border-primary-container/40 text-text-primary text-xs font-label-md transition-all active:scale-95 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm text-primary-container">shopping_bag</span>
+          Browse Store
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Navigation Tabs -->
+  <div class="border-b border-border-subtle flex items-center gap-space-md overflow-x-auto no-scrollbar scroll-smooth">
+    <button class="text-primary-container border-b-2 border-primary-container pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2 font-bold">
+      <span class="material-symbols-outlined text-base">local_shipping</span>
+      Active Order
+      <span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-label-mono text-xs">{% if active_order %}1 Active{% else %}0 Active{% endif %}</span>
+    </button>
+    <a href="#order-history" class="text-text-secondary hover:text-text-primary transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+      <span class="material-symbols-outlined text-base">history</span>
+      Order History
+    </a>
+    <a href="{% url 'catalog:wishlist' %}" class="text-text-secondary hover:text-text-primary transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+      <span class="material-symbols-outlined text-base">favorite</span>
+      Saved Configurations / Wishlist
+      <span class="wishlist-badge-count bg-surface-card border border-border-subtle text-primary-container text-[11px] font-label-mono px-2 py-0.2 rounded-full {% if wishlist_count == 0 %}hidden{% endif %}">
+        {{ wishlist_count }}
+      </span>
+    </a>
+    <a href="{% url 'accounts:logout' %}" class="text-status-danger hover:underline transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-1 ml-auto">
+      <span class="material-symbols-outlined text-sm">logout</span>
+      Sign Out
+    </a>
+  </div>
+
+  {% if active_order %}
+    <!-- Live Order Tracker Card -->
+    <section class="glass-surface rounded-xl p-space-lg md:p-space-xl border border-border-subtle relative overflow-hidden space-y-space-xl">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-primary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Tracker Top Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md border-b border-border-subtle pb-space-lg">
+        <div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="font-headline-sm text-headline-sm font-bold text-text-primary">Order {{ active_order.order_number }}</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/40 text-primary-container font-label-mono text-xs font-semibold flex items-center gap-1.5 glow-cyan-sm">
+              <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+              {{ active_order.status }}
+            </span>
+          </div>
+          <p class="font-body-sm text-body-sm text-text-secondary mt-1">
+            Tracking ID: <span class="font-label-mono text-text-primary font-semibold">{{ active_order.tracking_id }}</span> • Cart Ref: <span class="font-label-mono text-primary-container font-semibold">#{{ active_order.cart_id|default:"N/A" }}</span> • Placed on {{ active_order.created_at|date:"M d, Y" }}
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-sm">
+          <div class="bg-surface-card px-4 py-2 rounded-lg border border-border-subtle text-right">
+            <div class="text-[11px] font-label-mono text-text-muted uppercase">Estimated Delivery</div>
+            <div class="font-headline-sm text-headline-sm text-primary-container font-bold">{{ active_order.estimated_delivery }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item Preview & Specs Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+        <!-- Hardware Render -->
+        {% with first_item=active_order.items.first %}
+          <div class="lg:col-span-4 bg-surface-base rounded-xl p-space-md border border-border-subtle relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-container/10 via-transparent to-transparent opacity-60"></div>
+            <div class="h-48 w-full flex items-center justify-center overflow-hidden rounded-lg">
+              {% if first_item %}
+                <img src="{{ first_item.laptop.main_image }}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" alt="{{ first_item.laptop.title }}"/>
+              {% else %}
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzlCDDMGrmelh_MlnuAojMXwISeCRpqOL9b7VuzCTx9gwFLaF98wIbJMdPG022fMwyCCSNjse2GfYNg7v7qMfgtQieZLg1VnBjquh5NyL_0eUXCjmGFddLx2Ebc196aa0myYZ4-5uto9Pphsgzo3HCY-tG-LE_IZ6K1VH4thjKwZK2p3j4fAaKT3NtVcTeOk_Z1P-cG-32MMEV5zz9hqoHWdMGjvroa27WXnhjAY0zCY1NYfwcidJrlQ" class="w-full h-full object-contain" alt="Hardware Render"/>
+              {% endif %}
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="text-xs font-label-mono text-text-muted">{{ active_order.serial_number }}</span>
+              <span class="text-xs font-label-mono text-status-success flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">check_circle</span> Hardware Verified
+              </span>
+            </div>
+          </div>
+
+          <!-- Product Specs & Configuration -->
+          <div class="lg:col-span-8 space-y-space-md">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-label-mono text-primary-container font-semibold uppercase tracking-wider">High Performance Architecture</span>
+              </div>
+              <h2 class="font-headline-md text-headline-md font-bold text-text-primary">
+                {% if first_item %}{{ first_item.laptop.title }}{% else %}ASUS ROG Zephyrus G16 (2025 Edition){% endif %}
+              </h2>
+              <p class="font-body-sm text-body-sm text-text-secondary mt-1">
+                Configured & Custom Benchmarked • 3-Year Enterprise Extended ProCare Warranty
+              </p>
+            </div>
+
+            <!-- Spec chips -->
+            <div class="flex flex-wrap gap-2">
+              {% if first_item %}
+                <span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm text-primary-container">memory</span> {{ first_item.laptop.processor }}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-label-mono text-xs flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm text-purple-400">developer_board</span> {{ first_item.laptop.gpu }}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm text-primary-container">storage</span> {{ first_item.laptop.ram }}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm text-primary-container">hard_drive</span> {{ first_item.laptop.storage }}
+                </span>
+              {% else %}
+                <span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs">Intel Core Ultra 9</span>
+                <span class="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-label-mono text-xs">RTX 4080 12GB</span>
+              {% endif %}
+            </div>
+
+            <div class="pt-2 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-baseline gap-2">
+                <span class="text-xs font-label-mono text-text-muted">Total Authorized:</span>
+                <span class="font-headline-sm text-headline-sm font-bold text-text-primary">₹{{ active_order.total_amount }}</span>
+                <span class="text-xs text-status-success font-label-mono">Paid via {{ active_order.payment_method }}</span>
+              </div>
+            </div>
+          </div>
+        {% endwith %}
+      </div>
+
+      <!-- Status Timeline with 6-step progress -->
+      <div class="space-y-4 pt-space-md border-t border-border-subtle">
+        <div class="flex items-center justify-between">
+          <span class="font-label-lg text-label-lg text-text-primary flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container">route</span>
+            Fulfillment & Courier Pipeline
+          </span>
+          <span class="font-label-mono text-xs text-primary-container font-semibold">Step {{ active_order.step_index }} of 6</span>
+        </div>
+
+        <div class="relative">
+          <!-- Timeline Bar Track -->
+          <div class="hidden md:block absolute top-5 left-8 right-8 h-0.5 bg-surface-variant z-0">
+            <div class="h-full bg-primary-container glow-cyan-sm transition-all duration-500" style="width: {% widthratio active_order.step_index 6 100 %}%;"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-4 relative z-10">
+            <!-- Step 1 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3">
+              <div class="w-10 h-10 rounded-full {% if active_order.step_index >= 1 %}bg-primary-container text-surface-base glow-cyan-sm{% else %}bg-surface-card text-text-muted{% endif %} flex items-center justify-center font-bold flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">done</span>
+              </div>
+              <div class="text-left md:text-center">
+                <div class="font-label-md text-label-md text-text-primary">Order Placed</div>
+                <div class="text-[11px] font-label-mono text-text-muted">Verified</div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3">
+              <div class="w-10 h-10 rounded-full {% if active_order.step_index >= 2 %}bg-primary-container text-surface-base glow-cyan-sm{% else %}bg-surface-card text-text-muted{% endif %} flex items-center justify-center font-bold flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">done</span>
+              </div>
+              <div class="text-left md:text-center">
+                <div class="font-label-md text-label-md text-text-primary">Payment Cleared</div>
+                <div class="text-[11px] font-label-mono text-text-muted">TLS 256-Bit</div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3">
+              <div class="w-10 h-10 rounded-full {% if active_order.step_index >= 3 %}bg-primary-container text-surface-base glow-cyan-sm{% else %}bg-surface-card text-text-muted{% endif %} flex items-center justify-center font-bold flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">done</span>
+              </div>
+              <div class="text-left md:text-center">
+                <div class="font-label-md text-label-md text-text-primary">Benchmarking & QA</div>
+                <div class="text-[11px] font-label-mono text-status-success">Pass 99.8%</div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3">
+              <div class="w-10 h-10 rounded-full {% if active_order.step_index >= 4 %}bg-primary-container text-surface-base ring-4 ring-primary-container/30 glow-cyan-md animate-pulse{% else %}bg-surface-card text-text-muted{% endif %} flex items-center justify-center font-bold flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">local_shipping</span>
+              </div>
+              <div class="text-left md:text-center">
+                <div class="font-label-md text-label-md text-primary-container font-bold">Dispatched</div>
+                <div class="text-[11px] font-label-mono text-primary-container font-semibold">FedEx Transit</div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 {% if active_order.step_index < 5 %}opacity-50{% endif %}">
+              <div class="w-10 h-10 rounded-full {% if active_order.step_index >= 5 %}bg-primary-container text-surface-base{% else %}bg-surface-card border border-border-subtle text-text-muted{% endif %} flex items-center justify-center font-bold flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">near_me</span>
+              </div>
+              <div class="text-left md:text-center">
+                <div class="font-label-md text-label-md text-text-secondary">Out for Delivery</div>
+                <div class="text-[11px] font-label-mono text-text-muted">Local Vehicle</div>
+              </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="flex md:flex-col items-center md:text-center gap-3 {% if active_order.step_index < 6 %}opacity-50{% endif %}">
+              <div class="w-10 h-10 rounded-full {% if active_order.step_index >= 6 %}bg-status-success text-white{% else %}bg-surface-card border border-border-subtle text-text-muted{% endif %} flex items-center justify-center font-bold flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">package_2</span>
+              </div>
+              <div class="text-left md:text-center">
+                <div class="font-label-md text-label-md text-text-secondary">Delivered</div>
+                <div class="text-[11px] font-label-mono text-text-muted">Signature Req.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping Logistics & Delivery Address Overview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg pt-space-sm">
+        <!-- Logistics & Transit Details -->
+        <div class="bg-surface-base rounded-xl p-space-md border border-border-subtle flex flex-col justify-between space-y-space-md">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-border-subtle pb-2">
+              <span class="text-xs font-label-mono text-text-muted uppercase">Carrier & Logistics</span>
+              <span class="text-xs font-label-mono text-primary-container font-semibold">Standard Insured Freight</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-lg bg-surface-card border border-border-subtle">
+                <span class="text-text-muted font-label-mono text-[10px] uppercase block">Carrier</span>
+                <span class="font-label-md text-text-primary font-semibold">FedEx Express Priority</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-surface-card border border-border-subtle">
+                <span class="text-text-muted font-label-mono text-[10px] uppercase block">Tracking Reference</span>
+                <span class="font-label-mono text-primary-container font-bold">{{ active_order.tracking_id }}</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-surface-card border border-border-subtle">
+                <span class="text-text-muted font-label-mono text-[10px] uppercase block">Current Status</span>
+                <span class="font-label-md text-status-success font-semibold">{{ active_order.status }}</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-surface-card border border-border-subtle">
+                <span class="text-text-muted font-label-mono text-[10px] uppercase block">Estimated Delivery</span>
+                <span class="font-label-md text-text-primary font-semibold">{{ active_order.estimated_delivery }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-border-subtle">
+            <a href="{% url 'orders:invoice' active_order.id %}" target="_blank" class="w-full py-2.5 px-3 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-border-subtle hover:border-primary-container/30 text-text-primary text-xs font-label-md transition-all active:scale-95 flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm text-primary-container">description</span>
+              Download Official Tax Invoice (PDF)
+            </a>
+          </div>
+        </div>
+
+        <!-- Destination Shipping Address -->
+        <div class="bg-surface-card rounded-xl p-space-md border border-border-subtle flex flex-col justify-between space-y-space-md">
+          <div class="space-y-space-sm">
+            <div class="flex items-center justify-between border-b border-border-subtle pb-2">
+              <span class="text-xs font-label-mono text-text-muted uppercase">Destination Address</span>
+              <span class="text-xs font-label-mono text-status-success flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">verified</span> Insured Recipient
+              </span>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-surface-base border border-border-subtle flex items-center justify-center text-primary-container flex-shrink-0">
+                <span class="material-symbols-outlined">location_on</span>
+              </div>
+              <div class="text-xs space-y-1">
+                <div class="font-label-md text-text-primary font-bold text-sm">{{ active_order.full_name }}</div>
+                <div class="text-text-secondary">{{ active_order.street_address }} {{ active_order.suite }}</div>
+                <div class="text-text-secondary">{{ active_order.city }}, {{ active_order.state }} {{ active_order.zip_code }}</div>
+                <div class="text-text-muted font-label-mono pt-1">Contact: {{ active_order.phone }} • {{ active_order.email }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-border-subtle flex items-center justify-between text-xs font-label-mono text-text-muted">
+            <span>Security Seal: Tamper-Evident</span>
+            <span class="text-primary-container font-semibold">Payment: {{ active_order.payment_method }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Controls Action Bar (SRS Section 3.4 Compliance) -->
+      <div class="flex flex-wrap items-center justify-between gap-space-md pt-space-md border-t border-border-subtle bg-surface-dim/40 -mx-space-lg md:-mx-space-xl -mb-space-lg md:-mb-space-xl p-space-lg">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-status-warning text-sm">lock_clock</span>
+          <span class="text-xs text-text-secondary">Order modifications permitted until item reaches final destination facility.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="showToast('Connecting directly to Priority Hardware Engineer Desk...', 'success')" class="px-4 py-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-border-subtle text-text-primary text-xs font-label-md transition-all active:scale-95 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-sm text-primary-container">support_agent</span>
+            Request Tech Support
+          </button>
+          
+          <!-- Cancel Order (SRS Section 3.4 Requirement) -->
+          <form action="{% url 'accounts:cancel_order' active_order.id %}" method="POST" onsubmit="return confirm('Are you sure you want to cancel order {{ active_order.order_number }} per SRS Section 3.4?');">
+            {% csrf_token %}
+            <button type="submit" class="px-4 py-2 rounded-lg bg-status-danger/10 hover:bg-status-danger/20 border border-status-danger/30 text-status-danger text-xs font-label-md transition-all active:scale-95 flex items-center gap-1.5" title="SRS Section 3.4: Order Cancellation Request">
+              <span class="material-symbols-outlined text-sm">cancel</span>
+              Cancel Order (SRS §3.4)
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Bento Grid Lower Tier: Past Orders & Profile Settings -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start" id="order-history">
+    <!-- Past Orders Component (8 Cols) -->
+    <section class="lg:col-span-8 space-y-space-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container">inventory_2</span>
+          <h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Order History & Archived Builds</h3>
+        </div>
+        <span class="text-xs font-label-mono text-text-muted">{{ past_orders.count }} Recorded Requisitions</span>
+      </div>
+
+      <div class="space-y-3">
+        {% for o in past_orders %}
+          <div class="glass-surface rounded-xl p-space-md border border-border-subtle hover:border-border-highlight transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-lg bg-surface-base border border-border-subtle p-1 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                {% with itm=o.items.first %}
+                  {% if itm %}
+                    <img src="{{ itm.laptop.main_image }}" class="w-full h-full object-contain rounded" alt="{{ itm.laptop.title }}"/>
+                  {% else %}
+                    <span class="material-symbols-outlined text-2xl text-primary-container">laptop</span>
+                  {% endif %}
+                {% endwith %}
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-label-md text-label-md text-text-primary font-semibold">
+                    {% with itm=o.items.first %}
+                      {{ itm.laptop.title|default:"Flagship Hardware Node" }}
+                    {% endwith %}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full {% if o.status == 'Delivered' %}bg-status-success/15 border-status-success/30 text-status-success{% elif o.status == 'Cancelled' %}bg-status-danger/15 border-status-danger/30 text-status-danger{% else %}bg-primary-container/15 border-primary-container/30 text-primary-container{% endif %} border font-label-mono text-[10px]">
+                    {{ o.status }}
+                  </span>
+                </div>
+                <div class="text-xs text-text-muted font-label-mono flex flex-wrap gap-x-3">
+                  <span>{{ o.order_number }}</span>
+                  <span class="text-primary-container">Cart #{{ o.cart_id|default:"N/A" }}</span>
+                  <span>{{ o.created_at|date:"M d, Y" }}</span>
+                  <span class="text-text-primary font-semibold">₹{{ o.total_amount }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+              <a href="{% url 'orders:invoice' o.id %}" target="_blank" class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">download</span> Invoice
+              </a>
+              <button onclick="showToast('Benchmarking review modal active', 'success')" class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">rate_review</span> Review
+              </button>
+            </div>
+          </div>
+        {% empty %}
+          <div class="p-8 rounded-xl bg-surface-card/40 border border-border-subtle text-center text-sm text-text-muted">
+            No historical archived orders found.
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Profile Details Quick-Edit Panel (4 Cols) -->
+    <section class="lg:col-span-4 glass-surface rounded-xl p-space-md md:p-space-lg border border-border-subtle space-y-space-md">
+      <div class="flex items-center justify-between border-b border-border-subtle pb-space-sm">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container">manage_accounts</span>
+          <h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Profile Telemetry</h3>
+        </div>
+      </div>
+
+      <form action="{% url 'accounts:update_profile' %}" method="POST" class="space-y-3">
+        {% csrf_token %}
+        <div>
+          <label class="block font-label-mono text-xs text-text-muted mb-1">Full Legal Name</label>
+          <input name="fullName" class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none" type="text" value="{{ user.first_name|default:user.username }} {{ user.last_name|default:'' }}"/>
+        </div>
+
+        <div>
+          <label class="block font-label-mono text-xs text-text-muted mb-1">Corporate Email</label>
+          <input name="email" class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none" type="email" value="{{ user.email }}"/>
+        </div>
+
+        <div>
+          <label class="block font-label-mono text-xs text-text-muted mb-1">Primary Phone</label>
+          <input name="phone" class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none" type="tel" value="{{ profile.phone_number }}"/>
+        </div>
+
+        <div>
+          <label class="block font-label-mono text-xs text-text-muted mb-1">Date of Birth</label>
+          <input name="dob" class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none [color-scheme:dark]" type="date" value="{{ profile.dob|date:'Y-m-d'|default:'' }}"/>
+        </div>
+
+        <!-- Saved Payment Cards -->
+        <div class="pt-2 border-t border-border-subtle space-y-2">
+          <label class="block font-label-mono text-xs text-text-muted uppercase">Saved Payment Cards</label>
+          <div class="p-2.5 rounded-lg bg-surface-base border border-border-subtle flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary-container">credit_card</span>
+              <div>
+                <div class="font-label-mono text-xs text-text-primary">Mastercard ending in 4912</div>
+                <div class="text-[10px] text-text-muted">Expires 09/28 • Default for orders</div>
+              </div>
+            </div>
+            <span class="text-xs text-primary-container font-label-mono font-semibold">Default</span>
+          </div>
+        </div>
+
+        <div class="pt-3">
+          <button class="w-full py-2 rounded-lg bg-primary-container hover:opacity-90 text-surface-base font-label-md text-xs font-semibold glow-cyan-sm transition-all active:scale-98" type="submit">
+            Update Profile Telemetry
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+{% endblock %}

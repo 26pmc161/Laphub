@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LapHub | Ultra-Performance Computing Architectures</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00363d",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#cdd7ff",
+            "primary": "#c3f5ff",
+            "primary-container": "#00e5ff",
+            "surface-variant": "#31353e",
+            "surface-container-lowest": "#0a0e16",
+            "status-danger": "#EF4444",
+            "outline-variant": "#3b494c",
+            "text-muted": "#6B7280",
+            "on-tertiary-fixed": "#23005c",
+            "border-subtle": "rgba(255, 255, 255, 0.08)",
+            "tertiary-fixed": "#e9ddff",
+            "border-highlight": "rgba(0, 229, 255, 0.3)",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed-variant": "#004f58",
+            "on-tertiary-fixed-variant": "#5516be",
+            "surface-container-highest": "#31353e",
+            "error": "#ffb4ab",
+            "on-tertiary": "#3c0091",
+            "surface-card-hover": "#1F2937",
+            "tertiary-fixed-dim": "#d0bcff",
+            "outline": "#849396",
+            "background": "#0f131c",
+            "text-secondary": "#9CA3AF",
+            "surface-tint": "#00daf3",
+            "surface-base": "#0B0F17",
+            "on-background": "#dfe2ee",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-card": "#111827",
+            "secondary": "#b4c5ff",
+            "on-error": "#690005",
+            "surface-container": "#1c2028",
+            "surface-container-low": "#181c24",
+            "inverse-on-surface": "#2c3039",
+            "secondary-container": "#0053db",
+            "on-secondary-fixed-variant": "#003ea8",
+            "inverse-primary": "#006875",
+            "surface-bright": "#353942",
+            "status-warning": "#F59E0B",
+            "secondary-fixed": "#dbe1ff",
+            "on-secondary-fixed": "#00174b",
+            "tertiary": "#f2e9ff",
+            "inverse-surface": "#dfe2ee",
+            "on-surface": "#dfe2ee",
+            "tertiary-container": "#d9c8ff",
+            "on-primary-container": "#00626e",
+            "on-secondary": "#002a78",
+            "primary-fixed": "#9cf0ff",
+            "text-primary": "#F9FAFB",
+            "on-primary-fixed": "#001f24",
+            "primary-fixed-dim": "#00daf3",
+            "status-success": "#10B981",
+            "on-tertiary-container": "#6834d1",
+            "surface": "#0f131c",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-3xl": "4rem",
+            "gutter": "1.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-mono": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.025em", "fontWeight": "600" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .spec-glow {
+      box-shadow: 0 0 24px -4px rgba(0, 229, 255, 0.25);
+    }
+    .card-glass {
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-text-primary min-h-screen selection:bg-primary-container selection:text-on-primary">
+<!-- TopNavBar Header (Shared Component: JSON Blueprint) -->
+<header class="w-full sticky top-0 z-50 bg-surface-dim/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-2xl">
+<div class="w-full flex items-center justify-between px-space-lg md:px-margin-desktop h-20 max-w-[1440px] mx-auto gap-space-md">
+<!-- Brand & Search cluster -->
+<div class="flex items-center gap-space-lg flex-1">
+<a class="flex items-center gap-2 group" href="#">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 border border-border-highlight flex items-center justify-center group-hover:scale-105 transition-transform duration-150">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">laptop_mac</span>
+</div>
+<span class="font-headline-md text-headline-md font-extrabold text-primary-container tracking-tight">LapHub</span>
+</a>
+<!-- Search Bar (on_left) -->
+<div class="hidden lg:flex items-center relative flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span>
+<input class="w-full bg-surface-card/80 border border-border-subtle rounded-lg pl-10 pr-24 py-2 text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search laptops, processors, RTX 4090..." type="text"/>
+<div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 bg-surface-container-high px-1.5 py-0.5 rounded border border-border-subtle">
+<span class="font-label-mono text-label-mono text-text-muted text-[10px]">⌘K</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Links (Active item: Laptops) -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-label-lg text-label-lg" href="#">Laptops</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Workstations</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Gaming</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Accessories</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg flex items-center gap-1" href="#">
+          Deals
+          <span class="w-1.5 h-1.5 rounded-full bg-status-danger animate-pulse"></span>
+</a>
+</nav>
+<!-- Trailing Action Icons, Cart, Account -->
+<div class="flex items-center gap-space-md">
+<!-- Icons Cluster from JSON: notifications, favorite, shopping_cart -->
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-text-secondary hover:bg-surface-card-hover/50 hover:text-text-primary active:scale-95 transition-all duration-150 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-text-secondary hover:bg-surface-card-hover/50 hover:text-text-primary active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<!-- Cart Primary Trailing Action -->
+<button class="flex items-center gap-2 bg-primary-container text-on-primary font-label-lg text-label-lg px-3.5 py-2 rounded-lg hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="hidden sm:inline">Cart</span>
+<span class="bg-on-primary text-primary px-1.5 py-0.2 rounded font-label-mono text-label-mono text-[11px]">3</span>
+</button>
+<!-- Account Secondary Trailing Action -->
+<button class="flex items-center gap-2 text-text-secondary hover:text-text-primary bg-surface-card border border-border-subtle px-3 py-1.5 rounded-lg active:scale-95 transition-all duration-150">
+<img class="w-6 h-6 rounded-full object-cover border border-border-highlight" data-alt="Close up photographic avatar of a male lead software engineer with glasses, soft cinematic studio side lighting, ultra realistic tech aesthetic with dark backdrop and cyan rim highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq44vcIBlJDeP1KmGqNyz8B69eB16gZLt34q-LvcV0VyzbQfeiBg0BAUA4zyxrt3gSfIH7fbUhzv9HeqbxTstewdQftJ9yXnivo-oP_OW6qUwTg6ksKZAXwfERuNtMrF40J9qtS7BYEVtzu5myoPXYyLDHjzm_Et-qos4o73vAIiJzH9TmfAb90t-CqsHKNFXTjsRb840hQr_gu572MfZro9evq2cS_jVkIhmGXdx51T8_b5VrMohXDw"/>
+<span class="hidden xl:inline font-label-lg text-label-lg">Account</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Showcase Container -->
+<main class="max-w-[1440px] mx-auto px-space-md md:px-margin-desktop py-space-xl flex flex-col gap-space-3xl">
+<!-- HERO SHOWCASE BANNER -->
+<section class="relative rounded-2xl overflow-hidden border border-border-subtle bg-surface-container-lowest p-space-lg md:p-space-2xl">
+<!-- Ambient light effect -->
+<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center relative z-10">
+<!-- Hero Text & Metrics -->
+<div class="lg:col-span-6 flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-mono text-label-mono px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+              2025 FLAGSHIP NODE
+            </span>
+<span class="font-label-mono text-label-mono px-3 py-1 rounded-full bg-tertiary-container/10 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim">
+              ARCHITECTURE VERIFIED
+            </span>
+</div>
+<h1 class="font-display-hero text-headline-lg-mobile md:text-display-hero font-extrabold tracking-tight text-text-primary leading-tight">
+            ROG Strix SCAR 18 &amp; MacBook Pro M3 Max
+          </h1>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-xl">
+            Next-Gen Computational Dominance. Engineered for heavy machine learning compilations, 8K ProRes render pipelines, and extreme frame-rate esports gaming.
+          </p>
+<!-- Benchmark Tech Specs Badges -->
+<div class="flex flex-wrap gap-2 pt-2">
+<div class="card-glass px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">mode_fan</span>
+<span class="font-label-mono text-label-mono text-text-primary">Liquid Metal Conductonaut Extreme</span>
+</div>
+<div class="card-glass px-3.5 py-1.5 rounded-lg flex items-center gap-2 border-border-highlight">
+<span class="material-symbols-outlined text-primary-container text-sm">memory</span>
+<span class="font-label-mono text-label-mono text-primary-container font-semibold">RTX 4090 175W TGP</span>
+</div>
+<div class="card-glass px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">tv</span>
+<span class="font-label-mono text-label-mono text-text-primary">240Hz Nebula HDR 2.5K</span>
+</div>
+</div>
+<!-- Hero CTAs -->
+<div class="flex flex-wrap items-center gap-space-md pt-space-md">
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-xl hover:shadow-[0_0_24px_rgba(0,229,255,0.4)] active:scale-95 transition-all duration-150 flex items-center gap-2">
+<span>Explore Ultra-Performance</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="bg-surface-card/60 hover:bg-surface-card-hover/80 text-text-primary border border-border-subtle font-label-lg text-label-lg px-5 py-3.5 rounded-xl active:scale-95 transition-all duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+<span>Compare Specs</span>
+</button>
+</div>
+<!-- Quick Stock & Rating micro-bar -->
+<div class="flex items-center gap-space-lg pt-space-sm border-t border-border-subtle text-text-muted">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-status-warning text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-mono text-label-mono text-text-primary font-semibold">4.98 / 5.0</span>
+<span class="font-body-sm text-body-sm">(340 verified reviews)</span>
+</div>
+<div class="h-4 w-px bg-border-subtle"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-status-success text-sm">local_shipping</span>
+<span class="font-body-sm text-body-sm text-status-success font-medium">In Stock • Ships Overnight</span>
+</div>
+</div>
+</div>
+<!-- Hero Hardware Visual Card -->
+<div class="lg:col-span-6 relative">
+<div class="relative rounded-xl overflow-hidden card-glass p-4 border border-border-subtle group">
+<div class="w-full h-80 sm:h-96 rounded-lg overflow-hidden relative bg-surface-base flex items-center justify-center">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Photorealistic studio shot of an ultra-high performance gaming laptop ROG Strix SCAR 18 side by side with a sleek Space Black MacBook Pro on an obsidian slate pedestal. Vibrant electric cyan neon accents illuminate the keyboard deck, with dark metallic reflections and high-contrast moody atmospheric lighting in a high-tech laboratory setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQfleqtzL5v3bAS3nPyRb2Yk9_5MJQ5UUj6hzyoZx-1SGyp8yb23G9MpK2Qnn778usBRB3iXo2U36pn4UXeT7qLmsHzmf1dEVxXbGif-I9KwAhI7USeMmrRE7MbesDeWU6eZ5Uq8mUXwSQrqLBQagobvijw2Kwn4g-JQw3AuuhW5rxp5VictnxXlOl36S4dYSqvYYVox5QFpT2JgveCGJrKJimXbQ_TDHBEgGmvbOuG5axZsmKP24lbw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-base via-transparent to-transparent opacity-80"></div>
+<!-- Floating Spec Hologram Tag -->
+<div class="absolute bottom-4 left-4 card-glass px-3 py-2 rounded-lg border border-border-highlight flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div>
+<div class="font-label-mono text-[10px] text-text-muted">GEEKBENCH 6 MULTI</div>
+<div class="font-headline-sm text-headline-sm text-primary-container">21,490 pts</div>
+</div>
+</div>
+<!-- Price Tag Overlay -->
+<div class="absolute top-4 right-4 bg-surface-base/90 border border-border-subtle px-3 py-1.5 rounded-lg backdrop-blur-md">
+<span class="font-body-sm text-body-sm text-text-muted">Starting at</span>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary ml-1">$3,499</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VALUE PROPOSITION STRIP -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+<div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-label-lg font-bold text-text-primary">Free Insured Shipping</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Signature delivery via encrypted track node</p>
+</div>
+</div>
+<div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+<div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+<span class="material-symbols-outlined">security_update_good</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-label-lg font-bold text-text-primary">2-Year Official Warranty</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Zero-deductible hardware replacement</p>
+</div>
+</div>
+<div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+<div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+<span class="material-symbols-outlined">aspect_ratio</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-label-lg font-bold text-text-primary">Zero-Pixel Guarantee</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">30-day instant swap for display artifacts</p>
+</div>
+</div>
+<div class="card-glass p-space-md rounded-xl flex items-start gap-3">
+<div class="p-2.5 rounded-lg bg-primary-container/10 text-primary-container">
+<span class="material-symbols-outlined">support_agent</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-label-lg font-bold text-text-primary">24/7 Tech Concierge</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Direct access to certified system architects</p>
+</div>
+</div>
+</section>
+<!-- BRAND SHOWCASE STRIP -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-text-muted">AUTHORIZED ARCHITECTURE PARTNERS</span>
+<a class="font-label-mono text-label-mono text-primary-container hover:underline flex items-center gap-1" href="#">
+          Explore All Tiers
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-3 sm:grid-cols-6 gap-space-md">
+<!-- Apple -->
+<div class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">laptop_mac</span>
+<span class="font-label-lg text-label-lg text-text-primary font-semibold">Apple</span>
+<span class="font-label-mono text-[10px] text-text-muted">Silicon M-Series</span>
+</div>
+<!-- ASUS ROG -->
+<div class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">sports_esports</span>
+<span class="font-label-lg text-label-lg text-text-primary font-semibold">ASUS ROG</span>
+<span class="font-label-mono text-[10px] text-text-muted">Strix &amp; Zephyrus</span>
+</div>
+<!-- Lenovo Legion -->
+<div class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">memory</span>
+<span class="font-label-lg text-label-lg text-text-primary font-semibold">Lenovo Legion</span>
+<span class="font-label-mono text-[10px] text-text-muted">Coldfront 5.0</span>
+</div>
+<!-- Dell Alienware -->
+<div class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">rocket_launch</span>
+<span class="font-label-lg text-label-lg text-text-primary font-semibold">Alienware</span>
+<span class="font-label-mono text-[10px] text-text-muted">Cryo-Tech Nodes</span>
+</div>
+<!-- HP Omen -->
+<div class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">terminal</span>
+<span class="font-label-lg text-label-lg text-text-primary font-semibold">HP Omen</span>
+<span class="font-label-mono text-[10px] text-text-muted">Transcend Series</span>
+</div>
+<!-- MSI -->
+<div class="card-glass p-4 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-border-highlight cursor-pointer group transition-all">
+<span class="material-symbols-outlined text-text-secondary group-hover:text-primary-container text-2xl transition-colors">bolt</span>
+<span class="font-label-lg text-label-lg text-text-primary font-semibold">MSI Titan</span>
+<span class="font-label-mono text-[10px] text-text-muted">Dragon Center Core</span>
+</div>
+</div>
+</section>
+<!-- CATEGORY QUICK-BROWSE (BENTO STYLE) -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<span class="font-label-mono text-label-mono text-primary-container">CURATED HARDWARE CLUSTERS</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary mt-1">Category Architectures</h2>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted max-w-sm">Tailored computational envelopes calibrated for specific workloads.</p>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<!-- Bento 1: Gaming Beasts (Col-7) -->
+<div class="md:col-span-7 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+<div class="relative z-10 flex flex-col justify-between h-full min-h-[260px]">
+<div>
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-status-danger/10 border border-status-danger/30 text-status-danger">HIGH-TGP GPUS</span>
+<h3 class="font-headline-md text-headline-md font-bold text-text-primary mt-3">Gaming Beasts</h3>
+<p class="font-body-md text-body-md text-text-secondary max-w-md mt-1">Up to Intel Core i9-14900HX, RTX 4090 with overclocked DDR5-5600 modules and mechanical keyboards.</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-text-muted">42 Systems Available</span>
+<a class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg group-hover:translate-x-1 transition-transform" href="#">
+                Explore Rig Matrix <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<img class="absolute right-0 bottom-0 w-1/2 h-full object-cover opacity-25 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none" data-alt="Extreme high-end backlit RGB gaming laptop workstation sitting open on a dark obsidian surface in an enthusiast tech setup, cyan and crimson underglow, hyper-detailed mechanical details and heat exhausts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJbpSR_7XnJX3puE96iiOA6VSCKt3aPHfmXNMxKgcqt_6Uy6HGQ2idsGQVaDeIg5Y11lIu-PYlCCLd9fdBo_-CuiLyIeD6pRVQcd_b9JMPLd4TOkQ6KdUKveSp7LFnoy95roqyCyY6tx8dvWmPSGgm-wMO4xtcZMhCw0Jt0-XHNJoiuQ6jIi25JkudEUShWDbDLJZf4kQD1UE43WtbtbgfD7S1RK-Rv00CrgQlIvGDjAXjmt9vRQhPEA"/>
+</div>
+<!-- Bento 2: Thin & Light Ultrabooks (Col-5) -->
+<div class="md:col-span-5 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+<div class="relative z-10 flex flex-col justify-between h-full min-h-[260px]">
+<div>
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-primary-container/10 border border-primary-container/30 text-primary-container">SUB-1.2KG ULTRA-PORTABLE</span>
+<h3 class="font-headline-md text-headline-md font-bold text-text-primary mt-3">Thin &amp; Light Ultrabooks</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-1">CNC milled chassis with 22-hour battery runtimes and vibrant 3K OLED anti-reflective panels.</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-text-muted">28 Systems Available</span>
+<a class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg group-hover:translate-x-1 transition-transform" href="#">
+                Inspect Lineup <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<img class="absolute right-0 bottom-0 w-2/3 h-full object-cover opacity-20 group-hover:opacity-35 transition-opacity duration-300 pointer-events-none" data-alt="Extremely slim modern laptop crafted from space grey anodized aluminum floating in zero gravity against a dark cosmic slate background with subtle electric cyan atmospheric rim lighting, ultra sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjK87HpTP6iVcniUNF3amGR92EVydaOn1djq5TjJr2gwzWk-n3kg5yl5gUKF-2vqI5ohyDtri29iDaIQ67QvovoGJt3BCvn2nZoOF7vuFgBtoisGL9ZsXhFYJlS7jQdwFc5JcB2R8TyyZJbqhkajQf4S_yJIpL2zJHBVpWUMmC32HusDdRYXRKn6XBxnA_38NvpsdA_JyrLpf4TtqewmPFcoeHsybVRsB4Oh3BIYZ_bsBK5dD82ijI6g"/>
+</div>
+<!-- Bento 3: Creator Studio Workstations (Col-4) -->
+<div class="md:col-span-4 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+<div class="relative z-10 flex flex-col justify-between h-full min-h-[240px]">
+<div>
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-tertiary-fixed-dim/10 border border-tertiary-fixed-dim/30 text-tertiary-fixed-dim">COLOR-CALIBRATED ΔE &lt; 1</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary mt-3">Creator Studio</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">DCI-P3 100% color arrays with certified ISV workstation drivers.</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg mt-4 group-hover:translate-x-1 transition-transform" href="#">
+              Browse Workstations <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Bento 4: Enterprise Business (Col-4) -->
+<div class="md:col-span-4 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+<div class="relative z-10 flex flex-col justify-between h-full min-h-[240px]">
+<div>
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-status-warning/10 border border-status-warning/30 text-status-warning">vPRO &amp; TPM 2.0 ENCRYPT</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary mt-3">Enterprise Business</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">ThinkPad X1 &amp; Latitude fleets with hardware self-healing BIOS.</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg mt-4 group-hover:translate-x-1 transition-transform" href="#">
+              View Fleet Nodes <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Bento 5: Student Essentials (Col-4) -->
+<div class="md:col-span-4 card-glass rounded-2xl p-space-lg relative overflow-hidden group border border-border-subtle hover:border-border-highlight transition-all">
+<div class="relative z-10 flex flex-col justify-between h-full min-h-[240px]">
+<div>
+<span class="font-label-mono text-label-mono px-2.5 py-1 rounded bg-status-success/10 border border-status-success/30 text-status-success">CAMPUS ACCREDITED</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary mt-3">Student Essentials</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">High-efficiency chipsets with ruggedized spill-resistant keyboards.</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary-container font-label-lg text-label-lg mt-4 group-hover:translate-x-1 transition-transform" href="#">
+              Education Pricing <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FLASH DEALS / LIMITED DROPS SECTION -->
+<section class="flex flex-col gap-space-lg">
+<div class="card-glass p-space-lg rounded-2xl border border-border-subtle flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-status-danger/10 border border-status-danger/30 flex items-center justify-center text-status-danger">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md font-bold text-text-primary">Flash Drops &amp; Verified Overstock</h2>
+<span class="bg-status-danger text-white text-[11px] font-label-mono px-2 py-0.5 rounded font-bold uppercase tracking-wider">HOT</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">Direct manufacturer allocation discounts. Quantities locked per node.</p>
+</div>
+</div>
+<!-- Countdown Timer Component -->
+<div class="flex items-center gap-2 bg-surface-container-lowest border border-border-subtle px-4 py-2.5 rounded-xl">
+<span class="font-label-mono text-label-mono text-text-muted mr-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-status-danger text-[16px]">timer</span>
+            ENDS IN:
+          </span>
+<div class="flex items-center gap-1.5 font-label-mono text-label-lg font-bold">
+<span class="bg-surface-card px-2 py-1 rounded text-primary-container">08</span>
+<span class="text-text-muted">:</span>
+<span class="bg-surface-card px-2 py-1 rounded text-primary-container">42</span>
+<span class="text-text-muted">:</span>
+<span class="bg-surface-card px-2 py-1 rounded text-status-danger animate-pulse">19</span>
+</div>
+</div>
+</div>
+<!-- Deals Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Deal Card 1 -->
+<div class="card-glass rounded-xl p-space-md border border-border-subtle flex flex-col justify-between group hover:border-border-highlight transition-all">
+<div>
+<div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-base flex items-center justify-center mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High quality 3D render of Lenovo Legion Pro 7i gaming laptop viewed from top-down three-quarter angle on matte carbon surface with subtle cyan backlight keyboard accents, ultra-crisp display screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBoDgnkFApfh6Jabkab7owyx2peu8BrF6FxcWmkNkw0ugw7-cbELxHnCRrDTneUqJwz168SnlpPr7e7KvpZGXkk9FpdyfpS3PZbd0l0ND6uJz8S94vefEjMugqrjY1wOMN_6z2GTJJVyJMnb8owAbhu6ytVu1tBOarTpaiX9WxXwd2JcwbjF-5vCqSEnp-xHAMyk0vIE-BHZhK95epD114u_ZKBHu1I5Hf15TbZ9mgBZXlRbogj5nsVg"/>
+<div class="absolute top-2.5 left-2.5 bg-status-danger text-white font-label-mono text-[11px] font-bold px-2 py-0.5 rounded">
+                SAVE $550 (-22%)
+              </div>
+<div class="absolute top-2.5 right-2.5 bg-surface-base/80 backdrop-blur-md text-text-muted hover:text-status-danger p-1.5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-mono text-label-mono text-primary-container">LEGION PRO 7i GEN 9</span>
+<span class="text-text-muted text-xs">•</span>
+<span class="font-label-mono text-label-mono text-status-success">3 Units Left</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary line-clamp-1">Lenovo Legion Pro 7i 16"</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">240Hz PureSight OLED, Coldfront Vapor Chamber</p>
+<!-- Quick Specs List -->
+<div class="grid grid-cols-3 gap-1.5 my-space-md py-2 border-y border-border-subtle font-label-mono text-[11px]">
+<div class="flex flex-col">
+<span class="text-text-muted">CPU</span>
+<span class="text-text-primary font-semibold truncate">i9-14900HX</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">GPU</span>
+<span class="text-primary-container font-semibold truncate">RTX 4080</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">MEMORY</span>
+<span class="text-text-primary font-semibold truncate">32GB DDR5</span>
+</div>
+</div>
+</div>
+<!-- Price & Action -->
+<div class="flex items-center justify-between pt-2">
+<div>
+<span class="text-text-muted line-through font-label-mono text-xs block">$2,499</span>
+<span class="font-headline-md text-headline-md font-bold text-text-primary">$1,949</span>
+</div>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-3.5 py-2 rounded-lg hover:shadow-[0_0_18px_rgba(0,229,255,0.4)] active:scale-95 transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<!-- Deal Card 2 -->
+<div class="card-glass rounded-xl p-space-md border border-border-subtle flex flex-col justify-between group hover:border-border-highlight transition-all">
+<div>
+<div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-base flex items-center justify-center mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Studio quality commercial photography of Apple MacBook Pro 16 inch Space Black resting on an architectural dark concrete pedestal with cool studio specular light highlights, showing the sleek Liquid Retina XDR screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAGjoDsrgZHt1_r4pYkD4ruZsxThOzsz4rfy96dm-xf9v6uGtH4ePnUSSddl6jUErqwhm5CLJBsFSgqiVm1QqxrkdMP1nuAZ_KALRo8ttf_NMtHuvLAPvOvgM_cvxlYZkMFJ1PMLj01qcBwqkU8rekLDA9uBvNe2hzBbhq9VlEyA3WbkH0fWTl1tw2kQ0A14d_NjC26qwyvOwLnssiudM_JfXF1zCB57uBGjtLSK9P4i5hcHxdJ6mHgA"/>
+<div class="absolute top-2.5 left-2.5 bg-status-danger text-white font-label-mono text-[11px] font-bold px-2 py-0.5 rounded">
+                SAVE $400 (-15%)
+              </div>
+<div class="absolute top-2.5 right-2.5 bg-surface-base/80 backdrop-blur-md text-text-muted hover:text-status-danger p-1.5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-mono text-label-mono text-primary-container">APPLE SILICON M3 MAX</span>
+<span class="text-text-muted text-xs">•</span>
+<span class="font-label-mono text-label-mono text-status-success">Instant Delivery</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary line-clamp-1">MacBook Pro 16" Space Black</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">16-core CPU, 40-core GPU, 16.2-inch Liquid Retina XDR</p>
+<!-- Quick Specs List -->
+<div class="grid grid-cols-3 gap-1.5 my-space-md py-2 border-y border-border-subtle font-label-mono text-[11px]">
+<div class="flex flex-col">
+<span class="text-text-muted">CHIP</span>
+<span class="text-text-primary font-semibold truncate">M3 Max 16C</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">RAM</span>
+<span class="text-primary-container font-semibold truncate">48GB Unified</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">STORAGE</span>
+<span class="text-text-primary font-semibold truncate">1TB NVMe</span>
+</div>
+</div>
+</div>
+<!-- Price & Action -->
+<div class="flex items-center justify-between pt-2">
+<div>
+<span class="text-text-muted line-through font-label-mono text-xs block">$3,999</span>
+<span class="font-headline-md text-headline-md font-bold text-text-primary">$3,599</span>
+</div>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-3.5 py-2 rounded-lg hover:shadow-[0_0_18px_rgba(0,229,255,0.4)] active:scale-95 transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<!-- Deal Card 3 -->
+<div class="card-glass rounded-xl p-space-md border border-border-subtle flex flex-col justify-between group hover:border-border-highlight transition-all">
+<div>
+<div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-base flex items-center justify-center mb-space-md">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High tech product showcase of an ASUS ROG Zephyrus G16 platinum white finish resting on a dark carbon fiber texture table, subtle white slash LED lighting on the lid, crisp professional hardware render." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuYBR8kaSUBKmiuGAkfnS8tT0YlS4KDcMlU6lGeLqQ04LivLCSCt8oT54BfEazZp3V4teu1OWWu5EtwQjMBCUDAuTxDM3P5voqJMTD_nKFLp6jep03RxsLqzmefQJx-COv5sQKy2ItaRK4E0wsZhpTJtKmEcNFiiKsKe1zJ1sihhwVV1qM8DQhV-mpJYDao8sPM9RKWUUD8sqrCk0uzqGXMhCg7LGmJ4QSvD-n9MPEyG5O2tLok6qMFA"/>
+<div class="absolute top-2.5 left-2.5 bg-status-danger text-white font-label-mono text-[11px] font-bold px-2 py-0.5 rounded">
+                SAVE $300 (-12%)
+              </div>
+<div class="absolute top-2.5 right-2.5 bg-surface-base/80 backdrop-blur-md text-text-muted hover:text-status-danger p-1.5 rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-mono text-label-mono text-primary-container">ZEPHYRUS G16 OLED</span>
+<span class="text-text-muted text-xs">•</span>
+<span class="font-label-mono text-label-mono text-status-warning">Selling Rapidly</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary line-clamp-1">ASUS ROG Zephyrus G16 (2024)</h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Slash Lighting, 240Hz 0.2ms OLED Panel, 1.85kg Chassis</p>
+<!-- Quick Specs List -->
+<div class="grid grid-cols-3 gap-1.5 my-space-md py-2 border-y border-border-subtle font-label-mono text-[11px]">
+<div class="flex flex-col">
+<span class="text-text-muted">CPU</span>
+<span class="text-text-primary font-semibold truncate">Ultra 9 185H</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">GPU</span>
+<span class="text-primary-container font-semibold truncate">RTX 4070 105W</span>
+</div>
+<div class="flex flex-col">
+<span class="text-text-muted">PANEL</span>
+<span class="text-text-primary font-semibold truncate">2.5K OLED</span>
+</div>
+</div>
+</div>
+<!-- Price & Action -->
+<div class="flex items-center justify-between pt-2">
+<div>
+<span class="text-text-muted line-through font-label-mono text-xs block">$2,299</span>
+<span class="font-headline-md text-headline-md font-bold text-text-primary">$1,999</span>
+</div>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-3.5 py-2 rounded-lg hover:shadow-[0_0_18px_rgba(0,229,255,0.4)] active:scale-95 transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CUSTOMER TESTIMONIALS & VERIFIED HARDWARE BENCHMARKS -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between">
+<div>
+<span class="font-label-mono text-label-mono text-primary-container">ENGINEERING ARCHITECT VOICES</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary mt-1">Validated Deployments</h2>
+</div>
+<div class="flex items-center gap-2 mt-2 sm:mt-0">
+<span class="font-label-mono text-label-mono px-3 py-1 rounded bg-surface-card border border-border-subtle text-text-secondary">
+            Trustpilot 4.9/5
+          </span>
+<span class="font-label-mono text-label-mono px-3 py-1 rounded bg-surface-card border border-border-subtle text-text-secondary">
+            SOC-2 Type II Certified
+          </span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Review 1 -->
+<div class="card-glass p-space-lg rounded-xl flex flex-col justify-between border border-border-subtle">
+<div>
+<div class="flex items-center gap-1 text-primary-container mb-3">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-text-primary">
+              "LapHub is the only hardware vendor that provides pre-calibrated thermals with zero bloatware out of the box. Our dev team's compile loops dropped from 48 minutes down to 11 minutes."
+            </p>
+</div>
+<div class="pt-4 mt-4 border-t border-border-subtle flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-border-highlight" data-alt="Portrait of an AI Research Lead engineer with focused expression, wearing dark minimalist tech hoodie, sharp cinematic studio lighting, dark modern office environment with blurred cyan display panels in background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD22piCaXIqCNJZqlG9gPkZeFiT0OehUop5GGrf3zCl-ZeuLxohNC0ByuqzzRNJAvfo39o5vcCYFviGQ457UiTVeOOiOqbsUpjgtewxxn0qeSGe_CJhul-frFBnXP6IDjASuczxbdcA9mYEKYytG91WXuQWuebFoMedyayaDxlMqaIF_REkQ-0n5kZlRi7q-BcJpGuzY7P-gwT26Pvth5w6QETIDEiJIG9MfYdPtVZHOmtm3jFUmAR_8A"/>
+<div>
+<div class="font-label-lg text-label-lg font-semibold text-text-primary">Dr. Julian Vance</div>
+<div class="font-label-mono text-label-mono text-text-muted">Lead AI Systems Architect • Synthetix</div>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="card-glass p-space-lg rounded-xl flex flex-col justify-between border border-border-subtle">
+<div>
+<div class="flex items-center gap-1 text-primary-container mb-3">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-text-primary">
+              "The Zero-Pixel policy gave our color-critical post-production house absolute peace of mind. Delivery arrived in 18 hours with security sealed tamper-evident lockcases."
+            </p>
+</div>
+<div class="pt-4 mt-4 border-t border-border-subtle flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-border-highlight" data-alt="Professional portrait of a female creative director in visual effects, clean modern look, soft dark room studio lighting with crisp cyan and purple aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkzqvp_W72d7_8LcgVtfFlf1Vl13Z8UXIhIZlNSJwMjcJO38ZQ2NHij-hDaI-TX0DrcrNR8oQuorEVpbYu36P9HtOJ0B3d-mkrDXsJ24BptDNMwzK4-QN76FJLiENe0f5YCuL7BLUyQNKF9WREmESrxY2weYLAXDg_83shtGJKG8Tis0NkLJPGuH3DOWgk-A8z3oeY0pFR_u1BLqeG8yANjAkHvbqUi4HTncWTyvokO5fDqtkLF_97mg"/>
+<div>
+<div class="font-label-lg text-label-lg font-semibold text-text-primary">Elena Rostova</div>
+<div class="font-label-mono text-label-mono text-text-muted">VFX Supervisor • Quantum Post</div>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="card-glass p-space-lg rounded-xl flex flex-col justify-between border border-border-subtle">
+<div>
+<div class="flex items-center gap-1 text-primary-container mb-3">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-text-primary">
+              "Enterprise leasing through LapHub transformed our hardware depreciation schedule. We refreshed 65 workstations simultaneously with automated endpoint registration."
+            </p>
+</div>
+<div class="pt-4 mt-4 border-t border-border-subtle flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover border border-border-highlight" data-alt="Executive male portrait in business casual attire with glasses, modern high-tech enterprise boardroom background, soft dark cinematic tone with subtle blue light accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHHX-Qlc8W-04b7SkiH_VbY7DONo_JbxbewzyPtj9mLM2UF_-U4jbhiuJeiUIBSlUmLktoC-pmdTRIpr78a3bjBL_3aFHB6zHwNpSni_hnWqv78UGur1_3_k60eZPkhZZmGALS99tptM1aAr7eLZAi_LRMeg_MqvVaeUgmQS2yply9I48SJbC4HTYAU9U-DlFuQkyup-vUX4LvXZwhUhBhVZkv2VY4fDK5758Rjv786Qgq4rKz3-9pvw"/>
+<div>
+<div class="font-label-lg text-label-lg font-semibold text-text-primary">Marcus Sterling</div>
+<div class="font-label-mono text-label-mono text-text-muted">Chief Technology Officer • CloudZero</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- NEWSLETTER & ARCHITECTURE BRIEFING ENCLAVE -->
+<section class="card-glass rounded-2xl p-space-xl border border-border-highlight relative overflow-hidden">
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-7 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">terminal</span>
+<span class="font-label-mono text-label-mono text-primary-container">WEEKLY COMPILATION LOGS</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-text-primary">Subscribe to Hardware Telemetry</h2>
+<p class="font-body-md text-body-md text-text-secondary">
+            Direct benchmark analysis, silicon leak verification, driver stability notices, and private flash reserve allocations delivered to your inbox every Thursday.
+          </p>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-3">
+<form class="flex flex-col sm:flex-row gap-2" onsubmit="event.preventDefault();">
+<input class="bg-surface-base border border-border-subtle rounded-lg px-4 py-3 text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container flex-1" placeholder="operator@domain.com" type="email"/>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3 rounded-lg hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] active:scale-95 transition-all" type="submit">
+              Initialize
+            </button>
+</form>
+<div class="flex items-center gap-2 text-text-muted font-label-mono text-[11px]">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Zero spam. Strict zero-sale data integrity guarantee.</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component: JSON Blueprint) -->
+<footer class="w-full mt-auto py-space-2xl px-space-lg md:px-margin-desktop max-w-[1440px] mx-auto flex flex-col gap-space-xl border-t border-border-subtle dark:border-border-subtle bg-surface-container-lowest dark:bg-surface-container-lowest">
+<!-- Top Footer Link Architecture -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-space-lg pb-space-lg border-b border-border-subtle">
+<!-- Brand column -->
+<div class="col-span-2 flex flex-col gap-space-md">
+<a class="flex items-center gap-2" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container/10 border border-border-highlight flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">laptop_mac</span>
+</div>
+<span class="font-headline-md text-headline-md font-extrabold text-primary-container">LapHub</span>
+</a>
+<p class="font-body-sm text-body-sm text-text-secondary max-w-sm">
+          Ultra-Performance Computing Architectures. The authoritative destination for validated high-density computing rigs, workstations, and silicon nodes.
+        </p>
+<div class="flex items-center gap-3 text-text-muted">
+<span class="w-8 h-8 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center hover:text-primary-container hover:border-border-highlight cursor-pointer transition-all">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</span>
+<span class="w-8 h-8 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center hover:text-primary-container hover:border-border-highlight cursor-pointer transition-all">
+<span class="material-symbols-outlined text-[18px]">code</span>
+</span>
+<span class="w-8 h-8 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center hover:text-primary-container hover:border-border-highlight cursor-pointer transition-all">
+<span class="material-symbols-outlined text-[18px]">rss_feed</span>
+</span>
+</div>
+</div>
+<!-- Links Column 1: Compute Hardware -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-mono text-label-mono text-text-primary uppercase">Hardwares</span>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">GeForce RTX 4090 Rigs</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Apple M3 Max Clusters</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Intel Core Ultra Nodes</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">AMD Ryzen AI Series</a>
+</div>
+<!-- Links Column 2: Exact JSON Links -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-mono text-label-mono text-text-primary uppercase">Protocols</span>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Hardware Warranty</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Enterprise Leasing</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Terms of Sale</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Privacy Protocol</a>
+</div>
+<!-- Links Column 3: Exact JSON Links Continued -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-mono text-label-mono text-text-primary uppercase">Engineering</span>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Technical Support</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Driver Repository</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Thermal Whitepapers</a>
+<a class="font-label-mono text-label-mono text-text-muted hover:text-text-secondary transition-colors" href="#">Benchmark API</a>
+</div>
+</div>
+<!-- Bottom Copyright & Security Badges -->
+<div class="flex flex-col md:flex-row justify-between items-center gap-space-md text-center md:text-left">
+<p class="font-label-mono text-label-mono text-text-muted">
+        © 2025 LapHub Inc. Ultra-Performance Computing Architectures. All rights reserved.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-4 text-text-muted font-label-mono text-[11px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-status-success">verified</span>
+          ISO 27001 Certified
+        </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-status-success">shield</span>
+          256-Bit SSL Secured
+        </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-status-success">bolt</span>
+          99.99% Node Uptime
+        </span>
+</div>
+</div>
+</footer>
+</body></html>

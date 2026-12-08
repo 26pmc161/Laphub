@@ -1,0 +1,463 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ultra-Performance Hardware Checkout | LapHub{% endblock %}
+
+{% block content %}
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-space-md md:px-margin-desktop py-space-lg md:py-space-xl">
+  
+  <!-- Security Status Bar -->
+  <div class="flex items-center justify-between p-3 px-4 rounded-xl bg-surface-card/60 border border-border-subtle mb-space-lg">
+    <div class="flex items-center gap-2 text-status-success font-label-mono text-xs">
+      <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+      <span class="font-semibold">256-Bit TLS End-to-End Cryptographic Checkout Rail</span>
+    </div>
+    <div class="hidden sm:flex items-center gap-2 text-xs font-label-mono text-text-muted">
+      <span>Priority Concierge:</span>
+      <span class="text-primary font-bold">+1 (800) 527-4822</span>
+    </div>
+  </div>
+
+  <!-- Progress Flow Stepper -->
+  <section class="mb-space-xl">
+    <div class="glass-surface rounded-xl p-space-md md:p-space-lg max-w-4xl mx-auto shadow-lg">
+      <div class="grid grid-cols-4 gap-2 relative">
+        <!-- Step 1: Cart Review (Completed) -->
+        <a href="{% url 'cart:detail' %}" class="flex flex-col items-center text-center group cursor-pointer">
+          <div class="w-10 h-10 rounded-full bg-status-success/20 border-2 border-status-success text-status-success flex items-center justify-center font-label-mono text-label-md mb-2 shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+          </div>
+          <span class="font-label-md text-label-md text-text-primary">1. Cart Review</span>
+          <span class="hidden sm:inline font-label-mono text-[10px] text-status-success">VERIFIED</span>
+        </a>
+
+        <!-- Step 2: Shipping Details (Active) -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-surface-base font-bold flex items-center justify-center font-label-mono text-label-md mb-2 shadow-[0_0_16px_rgba(0,229,255,0.6)] ring-2 ring-primary-container/40">
+            02
+          </div>
+          <span class="font-label-md text-label-md text-primary-container font-semibold">2. Shipping Address</span>
+          <span class="hidden sm:inline font-label-mono text-[10px] text-primary-container">CURRENT STEP</span>
+        </div>
+
+        <!-- Step 3: Payment Method (Next) -->
+        <div class="flex flex-col items-center text-center opacity-85">
+          <div class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-text-secondary flex items-center justify-center font-label-mono text-label-md mb-2">
+            03
+          </div>
+          <span class="font-label-md text-label-md text-text-secondary">3. Payment Node</span>
+          <span class="hidden sm:inline font-label-mono text-[10px] text-text-muted">INTEGRATED</span>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div class="flex flex-col items-center text-center opacity-50">
+          <div class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-text-muted flex items-center justify-center font-label-mono text-label-md mb-2">
+            04
+          </div>
+          <span class="font-label-md text-label-md text-text-muted">4. Order Complete</span>
+          <span class="hidden sm:inline font-label-mono text-[10px] text-text-muted">NEXT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-Column Checkout Layout -->
+  <form id="checkoutForm" action="{% url 'orders:checkout' %}" method="POST">
+    {% csrf_token %}
+    <input type="hidden" id="payment-method-input" name="payment_method" value="Credit / Debit"/>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+      <!-- LEFT COLUMN: Forms, Delivery, & Payment Execution (7 Cols on Desktop) -->
+      <div class="lg:col-span-7 flex flex-col gap-space-lg">
+        
+        <!-- Express Checkout Cluster -->
+        <section class="glass-surface rounded-xl p-space-lg shadow-xl">
+          <div class="flex items-center justify-between mb-space-md">
+            <h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container">bolt</span>
+              Express Precision Checkout
+            </h2>
+            <span class="font-label-mono text-label-mono text-text-muted">Instant Dispatch</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+            <button type="button" onclick="showToast('Apple Pay biometric token authorized', 'success')" class="h-12 rounded-lg bg-surface-card-hover border border-border-subtle hover:border-white/30 text-white flex items-center justify-center gap-2 font-label-lg text-label-lg active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-[22px]">phone_iphone</span>
+              <span>Apple Pay</span>
+            </button>
+            <button type="button" onclick="showToast('Google Pay node connected', 'success')" class="h-12 rounded-lg bg-surface-card-hover border border-border-subtle hover:border-white/30 text-white flex items-center justify-center gap-2 font-label-lg text-label-lg active:scale-95 transition-all">
+              <span class="font-label-mono text-primary font-bold text-[18px]">G</span>
+              <span>Google Pay</span>
+            </button>
+            <button type="button" onclick="showToast('PayPal verified token recognized', 'success')" class="h-12 rounded-lg bg-[#003087]/30 border border-[#0079C1]/50 hover:bg-[#003087]/50 text-[#00E5FF] flex items-center justify-center gap-2 font-label-lg text-label-lg active:scale-95 transition-all">
+              <span class="font-bold tracking-tight italic">PayPal</span>
+            </button>
+          </div>
+          <div class="relative flex py-space-md items-center">
+            <div class="flex-grow border-t border-border-subtle"></div>
+            <span class="flex-shrink mx-4 font-label-mono text-label-mono text-text-muted uppercase">OR CONTINUE WITH ENTERPRISE SHIPPING</span>
+            <div class="flex-grow border-t border-border-subtle"></div>
+          </div>
+        </section>
+
+        <!-- Form: Shipping Destination -->
+        <section class="glass-surface rounded-xl p-space-lg shadow-xl">
+          <div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-text-primary">Shipping Address</h2>
+            </div>
+            <span class="font-label-mono text-label-mono text-primary-container">SECURE REPOSIT</span>
+          </div>
+
+          <div class="space-y-space-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+              <div>
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="fullName">Full Legal Name *</label>
+                <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="fullName" name="fullName" type="text" required value="{{ initial.full_name }}"/>
+              </div>
+              <div>
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="corporateEmail">Corporate / Contact Email *</label>
+                <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="corporateEmail" name="corporateEmail" type="email" required value="{{ initial.email }}"/>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+              <div class="sm:col-span-2">
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="phoneNumber">Phone Number (Delivery SMS Updates) *</label>
+                <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="phoneNumber" name="phoneNumber" type="tel" required value="{{ initial.phone }}"/>
+              </div>
+              <div>
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingCountry">Country / Region *</label>
+                <select class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingCountry" name="shippingCountry">
+                  <option selected>United States</option>
+                  <option>Canada</option>
+                  <option>United Kingdom</option>
+                  <option>Germany</option>
+                  <option>Japan</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingAddress">Street Address *</label>
+              <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingAddress" name="shippingAddress" type="text" required value="{{ initial.street_address }}"/>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+              <div>
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingSuite">Suite / Unit / Floor</label>
+                <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container" id="shippingSuite" name="shippingSuite" type="text" value="{{ initial.suite }}"/>
+              </div>
+              <div>
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingCity">City *</label>
+                <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container" id="shippingCity" name="shippingCity" type="text" required value="{{ initial.city }}"/>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingState">State *</label>
+                  <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container" id="shippingState" name="shippingState" type="text" required value="{{ initial.state }}"/>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingZip">ZIP Code *</label>
+                  <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container" id="shippingZip" name="shippingZip" type="text" required value="{{ initial.zip_code }}"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Delivery Speed Method -->
+        <section class="glass-surface rounded-xl p-space-lg shadow-xl">
+          <div class="flex items-center gap-space-sm pb-space-md border-b border-border-subtle mb-space-md">
+            <div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+              <span class="material-symbols-outlined text-[20px]">schedule</span>
+            </div>
+            <h2 class="font-headline-sm text-headline-sm text-text-primary">Delivery Speed & Transit Protocol</h2>
+          </div>
+          <div class="space-y-space-sm">
+            <label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-card/60 border-2 border-primary-container cursor-pointer transition-all">
+              <div class="flex items-center gap-space-md">
+                <input checked class="w-4 h-4 text-primary-container bg-surface-base border-gray-600 focus:ring-primary-container" name="delivery_method" type="radio" value="Standard Insured Freight"/>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-label-lg text-label-lg text-text-primary font-semibold">Standard Insured Freight</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-label-mono bg-status-success/20 text-status-success border border-status-success/40">COMPLIMENTARY</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Estimated 2-3 Business Days. Tamper-evident secure carton.</p>
+                </div>
+              </div>
+              <span class="font-headline-sm text-headline-sm text-status-success font-bold">FREE</span>
+            </label>
+
+            <label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-card/30 border border-border-subtle hover:border-white/20 cursor-pointer transition-all">
+              <div class="flex items-center gap-space-md">
+                <input class="w-4 h-4 text-primary-container bg-surface-base border-gray-600 focus:ring-primary-container" name="delivery_method" type="radio" value="Priority Air Express (Next Morning)"/>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-label-lg text-label-lg text-text-primary font-semibold">Priority Air Express (Next Morning)</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-label-mono bg-secondary-container/20 text-secondary border border-secondary/40">AIR TRANSIT</span>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Guaranteed delivery by 10:30 AM tomorrow. Direct biometric signature required.</p>
+                </div>
+              </div>
+              <span class="font-headline-sm text-headline-sm text-text-primary font-bold">+₹1,999.00</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Payment Method Selection (SRS §3.5 compliant) -->
+        <section class="glass-surface rounded-xl p-space-lg shadow-xl" id="payment-cluster">
+          <div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+                <span class="material-symbols-outlined text-[20px]">credit_card</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-text-primary">Payment Architecture</h2>
+            </div>
+            <span class="font-label-mono text-label-mono text-status-success flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-status-success inline-block animate-pulse"></span>
+              PCI-DSS Level 1 Gateway
+            </span>
+          </div>
+
+          <!-- Method Selector Tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-space-lg" id="payment-tabs">
+            <button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border bg-primary-container/15 text-primary-container border-primary-container flex flex-col items-center gap-1 shadow-[0_0_12px_rgba(0,229,255,0.2)]" id="tab-card" onclick="switchPayment('card')" type="button">
+              <span class="material-symbols-outlined text-[20px]">credit_card</span>
+              Credit / Debit
+            </button>
+            <button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1" id="tab-netbanking" onclick="switchPayment('netbanking')" type="button">
+              <span class="material-symbols-outlined text-[20px]">account_balance</span>
+              Net Banking
+            </button>
+            <button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1" id="tab-upi" onclick="switchPayment('upi')" type="button">
+              <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+              UPI / Wallet QR
+            </button>
+            <button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1" id="tab-cod" onclick="switchPayment('cod')" type="button">
+              <span class="material-symbols-outlined text-[20px]">payments</span>
+              Cash on Delivery
+            </button>
+          </div>
+
+          <!-- Tab Content: 1. Credit Card -->
+          <div class="space-y-space-md" id="content-card">
+            <div class="flex items-center justify-between p-space-sm bg-surface-card/40 rounded-lg border border-border-subtle">
+              <span class="font-label-md text-label-md text-text-secondary">Accepted Cards</span>
+              <div class="flex items-center gap-space-sm font-label-mono text-label-mono">
+                <span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-[#00E5FF] font-bold">VISA</span>
+                <span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-[#F59E0B] font-bold">MC</span>
+                <span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-[#38BDF8] font-bold">AMEX</span>
+              </div>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardNumber">Card Number *</label>
+              <div class="relative">
+                <input class="w-full h-11 pl-space-sm pr-12 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container tracking-wider" id="cardNumber" type="text" value="4532 •••• •••• 8841"/>
+                <div class="absolute right-3 top-2.5 text-primary-container">
+                  <span class="material-symbols-outlined text-[22px]">credit_card</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+              <div>
+                <label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardHolder">Cardholder Name *</label>
+                <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container uppercase" id="cardHolder" type="text" value="ALEXANDER WRIGHT"/>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardExpiry">Expiry MM/YY *</label>
+                  <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-md text-center focus:outline-none focus:border-primary-container" id="cardExpiry" type="text" value="08/28"/>
+                </div>
+                <div>
+                  <label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardCvv">CVV/CVC *</label>
+                  <input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-md text-center focus:outline-none focus:border-primary-container" id="cardCvv" maxlength="4" type="password" value="882"/>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content: 2. Net Banking -->
+          <div class="hidden space-y-space-md" id="content-netbanking">
+            <p class="font-body-sm text-body-sm text-text-secondary">Select an authorized banking institution to initiate an institutional wire transfer through verified clearing rails:</p>
+            <div>
+              <label class="block font-label-md text-label-md text-text-secondary mb-1" for="bankSelect">Primary Banking Portal</label>
+              <select class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container" id="bankSelect">
+                <option>JPMorgan Chase Commercial Direct</option>
+                <option>Bank of America Merrill Lynch Wire</option>
+                <option>Wells Fargo Corporate Gateway</option>
+                <option>Citigroup Institutional Cash</option>
+                <option>Silicon Valley Bank / First Citizens</option>
+              </select>
+            </div>
+            <div class="p-space-sm bg-surface-card/60 rounded-lg border border-border-subtle text-text-secondary text-body-sm flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container">info</span>
+              <span>You will be redirected securely to authenticate through your bank's OAuth token system.</span>
+            </div>
+          </div>
+
+          <!-- Tab Content: 3. UPI / Digital Wallet QR -->
+          <div class="hidden flex flex-col items-center justify-center p-space-md text-center space-y-3 bg-surface-card/40 rounded-xl border border-border-subtle" id="content-upi">
+            <div class="p-3 bg-white rounded-lg shadow-md inline-block">
+              <div class="w-36 h-36 border-4 border-dashed border-gray-800 flex items-center justify-center bg-gray-100 rounded">
+                <span class="material-symbols-outlined text-gray-900 text-[64px]">qr_code_2</span>
+              </div>
+            </div>
+            <p class="font-label-mono text-label-mono text-primary-container">Scan dynamically with Google Pay, PhonePe, or Apple Wallet</p>
+            <div class="w-full max-w-xs">
+              <label class="block font-label-md text-label-md text-text-secondary mb-1 text-left" for="upiId">Or enter VPA / UPI ID</label>
+              <div class="flex gap-2">
+                <input class="w-full h-10 px-3 rounded-lg bg-surface-base border border-border-subtle text-text-primary font-label-mono text-body-sm" id="upiId" placeholder="enterprise@okhdfcbank" type="text"/>
+                <button class="px-3 rounded-lg bg-surface-card border border-border-highlight text-primary-container text-label-md font-semibold" type="button">Verify</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content: 4. Cash on Delivery (SRS Section 3.5) -->
+          <div class="hidden p-space-md rounded-xl bg-status-warning/10 border border-status-warning/30 space-y-2" id="content-cod">
+            <div class="flex items-center gap-2 text-status-warning font-headline-sm text-headline-sm">
+              <span class="material-symbols-outlined">local_shipping</span>
+              <h3>Cash on Delivery (SRS Sec 3.5 Spec)</h3>
+            </div>
+            <p class="font-body-md text-body-md text-text-primary">Pay upon physical inspection when the courier delivers your enterprise hardware node.</p>
+            <p class="font-body-sm text-body-sm text-text-muted">A mandatory verification SMS with a 6-digit one-time code will be dispatched to your phone before courier dispatch. Exact cash or courier pos card accepted.</p>
+          </div>
+
+          <!-- Billing Address Checkbox -->
+          <div class="mt-space-lg pt-space-md border-t border-border-subtle">
+            <label class="flex items-center gap-space-sm cursor-pointer select-none">
+              <input checked class="w-4 h-4 rounded text-primary-container bg-surface-base border-gray-600 focus:ring-primary-container" type="checkbox"/>
+              <span class="font-body-md text-body-md text-text-primary">Billing address matches shipping address</span>
+            </label>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <div class="mt-space-lg">
+            <button type="submit" class="w-full py-4 px-space-lg rounded-xl bg-primary-container hover:bg-primary text-surface-base font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm neon-cyan-glow active:scale-[0.99] transition-all">
+              <span class="material-symbols-outlined text-[24px]">lock</span>
+              <span>Place Order & Authorize ₹{{ total }}</span>
+            </button>
+            <div class="flex items-center justify-center gap-2 mt-space-sm text-text-muted font-label-mono text-label-mono">
+              <span class="material-symbols-outlined text-[16px] text-status-success">security</span>
+              <span>Encrypted via 256-bit cryptographic protocol. Zero storage of raw CVV numbers.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Order Summary Card (5 Cols on Desktop) -->
+      <div class="lg:col-span-5 flex flex-col gap-space-lg lg:sticky lg:top-28">
+        <!-- Summary Glass Card -->
+        <section class="glass-surface rounded-xl p-space-lg shadow-2xl border border-white/10">
+          <div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+            <h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+              Order Hardware Manifest
+            </h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-label-mono">{{ cart|length }} ITEMS</span>
+          </div>
+
+          <!-- Item List Review -->
+          <div class="space-y-space-md mb-space-lg">
+            {% for item in cart %}
+              <div class="flex gap-space-sm items-start p-space-sm rounded-lg bg-surface-card/40 border border-border-subtle/50">
+                <div class="w-20 h-20 rounded-lg bg-surface-base border border-border-subtle overflow-hidden flex-shrink-0 relative flex items-center justify-center p-1">
+                  <img src="{{ item.laptop.main_image }}" class="w-full h-full object-cover rounded" alt="{{ item.laptop.title }}"/>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex justify-between items-start gap-1">
+                    <h3 class="font-headline-sm text-[15px] leading-snug text-text-primary truncate">{{ item.laptop.title }}</h3>
+                    <span class="font-label-mono text-text-primary font-bold text-[15px]">₹{{ item.price }}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1 mt-1">
+                    <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary text-[10px] font-label-mono">{{ item.laptop.processor|slice:":15" }}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary text-[10px] font-label-mono">{{ item.laptop.gpu|slice:":15" }}</span>
+                  </div>
+                  <div class="flex items-center justify-between mt-2">
+                    <span class="font-label-mono text-label-mono text-text-muted">Qty: {{ item.quantity }}</span>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Promo Code Input Group -->
+          <div class="mb-space-lg">
+            <label class="block font-label-md text-label-md text-text-secondary mb-1" for="promoCode">Corporate Voucher or Partner Code</label>
+            <div class="flex gap-2">
+              <div class="relative flex-1">
+                <input class="w-full h-10 px-3 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-sm uppercase focus:outline-none focus:border-primary-container" id="promoCode" placeholder="LAPHUB-DEV-2025" type="text"/>
+              </div>
+              <button onclick="showToast('Corporate discount code verified: 5% applied', 'success')" class="px-4 h-10 rounded-lg bg-surface-card-hover border border-border-subtle hover:border-primary-container text-text-primary hover:text-primary-container font-label-md text-label-md transition-all" type="button">
+                Apply
+              </button>
+            </div>
+          </div>
+
+          <!-- Cost Calculation Breakdown Table -->
+          <div class="space-y-space-sm pt-space-md border-t border-border-subtle font-body-md text-body-md">
+            <div class="flex justify-between text-text-secondary">
+              <span>Hardware Subtotal</span>
+              <span class="font-label-mono text-text-primary">₹{{ subtotal }}</span>
+            </div>
+            <div class="flex justify-between text-text-secondary">
+              <span class="flex items-center gap-1">
+                GST / Applicable Tax (18%)
+                <span class="material-symbols-outlined text-[14px] text-text-muted cursor-help" title="Calculated according to shipping jurisdiction">help</span>
+              </span>
+              <span class="font-label-mono text-text-primary">₹{{ tax }}</span>
+            </div>
+            <div class="flex justify-between text-text-secondary">
+              <span>Insured Standard Shipping</span>
+              <span class="font-label-mono text-status-success font-semibold">FREE (₹0.00)</span>
+            </div>
+            <div class="pt-space-sm border-t border-border-subtle flex justify-between items-baseline">
+              <div>
+                <span class="font-headline-md text-headline-md text-text-primary font-bold">Total Due</span>
+                <span class="block font-label-mono text-[11px] text-text-muted">ALL TAXES & TRANSIT INSURANCE INCLUDED</span>
+              </div>
+              <div class="text-right">
+                <span class="font-headline-lg text-headline-lg text-primary-container font-extrabold tracking-tight">₹{{ total }}</span>
+                <span class="block font-label-mono text-[11px] text-primary">INR NET 0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Buyer Hardware Assurance Bento Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-space-sm">
+          <div class="glass-surface p-space-md rounded-xl flex items-start gap-space-sm border border-border-subtle">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-status-success border border-status-success/30 flex-shrink-0">
+              <span class="material-symbols-outlined text-[22px]">published_with_changes</span>
+            </div>
+            <div>
+              <h4 class="font-headline-sm text-[14px] text-text-primary font-semibold">30-Day Hassle-Free Returns</h4>
+              <p class="font-body-sm text-body-sm text-text-muted mt-0.5">Zero restocking fees on manufacturer factory seals. Prepaid insured pickup.</p>
+            </div>
+          </div>
+          <div class="glass-surface p-space-md rounded-xl flex items-start gap-space-sm border border-border-subtle">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary-container border border-primary-container/30 flex-shrink-0">
+              <span class="material-symbols-outlined text-[22px]">verified</span>
+            </div>
+            <div>
+              <h4 class="font-headline-sm text-[14px] text-text-primary font-semibold">Official OEM Brand Warranty</h4>
+              <p class="font-body-sm text-body-sm text-text-muted mt-0.5">2-Year North America hardware coverage + on-site technician triage support.</p>
+            </div>
+          </div>
+          <div class="glass-surface p-space-md rounded-xl flex items-start gap-space-sm border border-border-subtle">
+            <div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-secondary border border-secondary/30 flex-shrink-0">
+              <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+            </div>
+            <div>
+              <h4 class="font-headline-sm text-[14px] text-text-primary font-semibold">Tamper-Evident Delivery Box</h4>
+              <p class="font-body-sm text-body-sm text-text-muted mt-0.5">Fiber-reinforced anti-theft serialized seal verification before customer handoff.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </form>
+</main>
+{% endblock %}

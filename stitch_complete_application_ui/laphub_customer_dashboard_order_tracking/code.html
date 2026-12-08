@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LapHub - Customer Profile &amp; Order Tracking</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00363d",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#cdd7ff",
+            "primary": "#c3f5ff",
+            "primary-container": "#00e5ff",
+            "surface-variant": "#31353e",
+            "surface-container-lowest": "#0a0e16",
+            "status-danger": "#EF4444",
+            "outline-variant": "#3b494c",
+            "text-muted": "#6B7280",
+            "on-tertiary-fixed": "#23005c",
+            "border-subtle": "rgba(255, 255, 255, 0.08)",
+            "tertiary-fixed": "#e9ddff",
+            "border-highlight": "rgba(0, 229, 255, 0.3)",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed-variant": "#004f58",
+            "on-tertiary-fixed-variant": "#5516be",
+            "surface-container-highest": "#31353e",
+            "error": "#ffb4ab",
+            "on-tertiary": "#3c0091",
+            "surface-card-hover": "#1F2937",
+            "tertiary-fixed-dim": "#d0bcff",
+            "outline": "#849396",
+            "background": "#0f131c",
+            "text-secondary": "#9CA3AF",
+            "surface-tint": "#00daf3",
+            "surface-base": "#0B0F17",
+            "on-background": "#dfe2ee",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-card": "#111827",
+            "secondary": "#b4c5ff",
+            "on-error": "#690005",
+            "surface-container": "#1c2028",
+            "surface-container-low": "#181c24",
+            "inverse-on-surface": "#2c3039",
+            "secondary-container": "#0053db",
+            "on-secondary-fixed-variant": "#003ea8",
+            "inverse-primary": "#006875",
+            "surface-bright": "#353942",
+            "status-warning": "#F59E0B",
+            "secondary-fixed": "#dbe1ff",
+            "on-secondary-fixed": "#00174b",
+            "tertiary": "#f2e9ff",
+            "inverse-surface": "#dfe2ee",
+            "on-surface": "#dfe2ee",
+            "tertiary-container": "#d9c8ff",
+            "on-primary-container": "#00626e",
+            "on-secondary": "#002a78",
+            "primary-fixed": "#9cf0ff",
+            "text-primary": "#F9FAFB",
+            "on-primary-fixed": "#001f24",
+            "primary-fixed-dim": "#00daf3",
+            "status-success": "#10B981",
+            "on-tertiary-container": "#6834d1",
+            "surface": "#0f131c",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-3xl": "4rem",
+            "gutter": "1.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-mono": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.025em", "fontWeight": "600" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-surface {
+      background-color: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glow-cyan-sm {
+      box-shadow: 0 0 16px -2px rgba(0, 229, 255, 0.25);
+    }
+    .glow-cyan-md {
+      box-shadow: 0 0 24px -2px rgba(0, 229, 255, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-text-primary min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-surface-base">
+<!-- TopNavBar Header Anchor Component -->
+<header class="w-full sticky top-0 z-50 bg-surface-dim/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-border-subtle shadow-2xl">
+<div class="max-w-[1440px] mx-auto h-20 px-space-lg md:px-margin-desktop flex items-center justify-between gap-space-md">
+<!-- Brand & Search cluster -->
+<div class="flex items-center gap-space-xl">
+<a class="font-headline-md text-headline-md font-extrabold text-primary-container tracking-tight flex items-center gap-2 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="memory">memory</span>
+<span>LapHub</span>
+</a>
+<!-- Search Bar (on_left) -->
+<div class="hidden lg:flex items-center relative w-72">
+<span class="material-symbols-outlined absolute left-3 text-text-muted text-lg pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-card/90 border border-border-subtle rounded-lg text-text-primary placeholder:text-text-muted font-body-sm text-body-sm focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 transition-all" placeholder="Search orders, serials, hardware..." type="text"/>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Laptops</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Workstations</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Gaming</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Accessories</a>
+<a class="text-text-secondary hover:text-text-primary transition-colors font-label-lg text-label-lg" href="#">Deals</a>
+</nav>
+<!-- Trailing Action Cluster -->
+<div class="flex items-center gap-space-md">
+<!-- Icon Actions -->
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/50 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container glow-cyan-sm"></span>
+</button>
+<button aria-label="Wishlist" class="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/50 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Cart" class="flex items-center gap-2 p-2 px-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/50 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_cart">shopping_cart</span>
+<span class="hidden sm:inline font-label-lg text-label-lg">Cart</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-variant text-primary-container font-label-mono text-xs font-semibold">2</span>
+</button>
+<!-- User Profile Avatar Pill (Active Account) -->
+<div class="flex items-center gap-3 pl-space-sm border-l border-border-subtle">
+<div class="relative cursor-pointer group">
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden p-0.5 glow-cyan-sm transition-all duration-300 group-hover:scale-105">
+<img alt="User avatar profile image" class="w-full h-full object-cover rounded-full" data-alt="Cyberpunk high-tech portrait of a software architect in dark ambient cyan rim lighting with subtle technological cybernetic glasses against an obsidian server-room background, sharp professional realism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM285rHeRsJVImRWykPAnAn688RZMsitg6LaK7DWJDOaeQ5dqzUXMvaVc0l_1ejku3ZXc-Jkp44UzkXl_DexEC4MQpJFSKnrlkpzZhwNQPCfiTYPqhs5SsscphHmDEKdXlhLYRRxcr7KIpd7-lemaL91q7TI9pw3S8NeAmWyKQ-JwhDEg5FYQqN3y5wTVMh-Chu1bazlTZJtq86iFq04kB2NqxDWThS704AJgRj3lhIPbd3ExQqvWmXA"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-status-success rounded-full border-2 border-surface-base"></span>
+</div>
+<div class="hidden xl:flex flex-col text-left">
+<span class="font-label-md text-label-md text-text-primary leading-tight">Alex Vance</span>
+<span class="font-label-mono text-[10px] text-primary-container">PRO BUILDER</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas Container -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-space-lg md:px-margin-desktop py-space-xl space-y-space-xl">
+<!-- User Profile Header Banner -->
+<section class="relative rounded-xl overflow-hidden glass-surface border border-border-subtle p-space-lg md:p-space-xl">
+<!-- Ambient background glow elements -->
+<div class="absolute -right-24 -top-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/3 bottom-0 w-64 h-64 bg-secondary-container/15 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+<!-- Left: User Identity -->
+<div class="flex items-center gap-space-md md:gap-space-lg">
+<div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl border-2 border-primary-container/50 bg-surface-card p-1 shadow-2xl glow-cyan-sm overflow-hidden flex-shrink-0">
+<img alt="User avatar profile image" class="w-full h-full object-cover rounded-xl" data-alt="High-detail cinematic photo of an elite tech specialist with subtle holographic interface reflections on dark skin, dark slate background, professional studio lighting with electric cyan rim lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVo3uksVHHvMugwe5qInjcAc_GD35xQ0KTQIqBXDkuD8P32o8mXC5SETZgvBLLdZoW5IujkP0AJalzM5FlONj2raRnc7qoe2FNNKN0gz8Equ91tF1WaaP8UvSV90oaI2kvVYRS7b7qtKTTQ7nO9tsc7ujTgUPozHiroA3D1jsEAEmrf06hF2ZrmlpKA2CMa_og9THTZuTmQepu6HFNnOOSTCzXYaCzgaiv_P9eccpaZY6Rt4Bx-JTkKA"/>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2.5">
+<h1 class="font-headline-lg text-headline-lg md:text-headline-lg text-text-primary tracking-tight font-extrabold">Welcome back, Alex Vance</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-label-mono uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="verified">verified</span>
+                Elite Pro Builder
+              </span>
+</div>
+<p class="font-body-md text-text-secondary flex flex-wrap items-center gap-4 text-sm">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-text-muted" data-icon="mail">mail</span> alex.vance@quantum-arch.io</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-text-muted" data-icon="call">call</span> +1 (555) 019-8234</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-text-muted" data-icon="location_on">location_on</span> Seattle, WA (US-WEST)</span>
+</p>
+</div>
+</div>
+<!-- Right: Loyalty & Metric Node -->
+<div class="flex items-center gap-space-md w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 md:border-l border-border-subtle pt-4 md:pt-0 md:pl-space-xl">
+<div class="space-y-0.5">
+<div class="flex items-center gap-1.5 text-text-muted font-label-mono text-xs uppercase tracking-wider">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="token">token</span>
+              Loyalty Points
+            </div>
+<div class="font-headline-md text-headline-md font-bold text-text-primary flex items-baseline gap-1">
+<span>2,450</span>
+<span class="text-primary-container text-sm font-label-mono">PTS</span>
+</div>
+<div class="text-xs text-text-secondary">Next tier upgrade at 3,000 pts</div>
+</div>
+<button class="px-4 py-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-border-subtle hover:border-primary-container/40 text-text-primary text-xs font-label-md transition-all active:scale-95 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="redeem">redeem</span>
+            Redeem Perks
+          </button>
+</div>
+</div>
+</section>
+<!-- Dashboard Navigation Tabs -->
+<div class="border-b border-border-subtle flex items-center gap-space-md overflow-x-auto no-scrollbar scroll-smooth">
+<button class="text-primary-container border-b-2 border-primary-container pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="local_shipping">local_shipping</span>
+        Active Orders &amp; Tracking
+        <span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-label-mono text-xs">1 Active</span>
+</button>
+<button class="text-text-secondary hover:text-text-primary transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="history">history</span>
+        Order History
+      </button>
+<button class="text-text-secondary hover:text-text-primary transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="bookmark">bookmark</span>
+        Saved Configurations / Wishlist
+      </button>
+<button class="text-text-secondary hover:text-text-primary transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="home_pin">home_pin</span>
+        Delivery Addresses
+      </button>
+<button class="text-text-secondary hover:text-text-primary transition-colors pb-3 pt-1 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="shield">shield</span>
+        Security &amp; Password
+      </button>
+</div>
+<!-- Live Order Tracker Card (Order #LH-89421) -->
+<section class="glass-surface rounded-xl p-space-lg md:p-space-xl border border-border-subtle relative overflow-hidden space-y-space-xl">
+<!-- Glow ambient accent -->
+<div class="absolute top-0 right-0 w-80 h-80 bg-primary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Tracker Top Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md border-b border-border-subtle pb-space-lg">
+<div>
+<div class="flex items-center gap-3 flex-wrap">
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">Order #LH-89421</span>
+<span class="px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/40 text-primary-container font-label-mono text-xs font-semibold flex items-center gap-1.5 glow-cyan-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+              Dispatched via FedEx Priority
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+            Tracking ID: <span class="font-label-mono text-text-primary font-semibold">FX-9920148201</span> • Placed on Oct 24, 2025 at 09:42 AM PST
+          </p>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-sm">
+<div class="bg-surface-card px-4 py-2 rounded-lg border border-border-subtle text-right">
+<div class="text-[11px] font-label-mono text-text-muted uppercase">Estimated Delivery</div>
+<div class="font-headline-sm text-headline-sm text-primary-container font-bold">Tomorrow, Oct 26 • by 4:30 PM</div>
+</div>
+</div>
+</div>
+<!-- Item Preview & Specs Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Hardware Render -->
+<div class="lg:col-span-4 bg-surface-base rounded-xl p-space-md border border-border-subtle relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/10 via-transparent to-transparent opacity-60"></div>
+<div class="h-48 w-full flex items-center justify-center overflow-hidden rounded-lg">
+<img alt="Hardware preview ASUS ROG Zephyrus" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" data-alt="High-performance sleek gunmetal gaming laptop ASUS ROG Zephyrus G16 with subtle RGB keyboard illumination and razor-thin display bezel on an obsidian reflective surface, dark moody studio lighting with cyan and violet highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzlCDDMGrmelh_MlnuAojMXwISeCRpqOL9b7VuzCTx9gwFLaF98wIbJMdPG022fMwyCCSNjse2GfYNg7v7qMfgtQieZLg1VnBjquh5NyL_0eUXCjmGFddLx2Ebc196aa0myYZ4-5uto9Pphsgzo3HCY-tG-LE_IZ6K1VH4thjKwZK2p3j4fAaKT3NtVcTeOk_Z1P-cG-32MMEV5zz9hqoHWdMGjvroa27WXnhjAY0zCY1NYfwcidJrlQ"/>
+</div>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-xs font-label-mono text-text-muted">ID: ROG-G16-U9</span>
+<span class="text-xs font-label-mono text-status-success flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span> Hardware Verified
+            </span>
+</div>
+</div>
+<!-- Product Specs & Configuration -->
+<div class="lg:col-span-8 space-y-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs font-label-mono text-primary-container font-semibold uppercase tracking-wider">High Performance Architecture</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-text-primary">ASUS ROG Zephyrus G16 (2025 Edition)</h2>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+              Configured &amp; Custom Benchmarked for Alex Vance • 3-Year Enterprise Extended ProCare Warranty
+            </p>
+</div>
+<!-- Spec chips -->
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="memory">memory</span> Intel Core Ultra 9 185H
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 font-label-mono text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-purple-400" data-icon="developer_board">developer_board</span> NVIDIA RTX 4080 (175W TGP)
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="storage">storage</span> 32GB LPDDR5X 7467MHz
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="hard_drive">hard_drive</span> 2TB Gen4 NVMe M.2 SSD
+            </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-primary font-label-mono text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-text-muted" data-icon="monitor">monitor</span> 16" 2.5K OLED 240Hz 0.2ms
+            </span>
+</div>
+<div class="pt-2 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-baseline gap-2">
+<span class="text-xs font-label-mono text-text-muted">Total Charged:</span>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">$2,899.99</span>
+<span class="text-xs text-status-success font-label-mono">Paid via Apple Pay (Mastercard ending 4912)</span>
+</div>
+<a class="text-xs font-label-lg text-primary-container hover:underline flex items-center gap-1" href="#quick-support">
+              View Complete Hardware Build Sheet <span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Status Timeline with glowing electric cyan progress -->
+<div class="space-y-4 pt-space-md border-t border-border-subtle">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="route">route</span>
+            Fulfillment &amp; Courier Pipeline
+          </span>
+<span class="font-label-mono text-xs text-primary-container font-semibold">Step 4 of 6 Completed</span>
+</div>
+<!-- Horizontal Stepper on Desktop, Vertical on Mobile -->
+<div class="relative">
+<!-- Timeline Bar Track -->
+<div class="hidden md:block absolute top-5 left-8 right-8 h-0.5 bg-surface-variant z-0">
+<div class="h-full bg-primary-container glow-cyan-sm transition-all duration-500" style="width: 65%;"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-6 gap-4 relative z-10">
+<!-- Step 1: Completed -->
+<div class="flex md:flex-col items-center md:text-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-surface-base flex items-center justify-center font-bold glow-cyan-sm flex-shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="done">done</span>
+</div>
+<div class="text-left md:text-center">
+<div class="font-label-md text-label-md text-text-primary">Order Placed</div>
+<div class="text-[11px] font-label-mono text-text-muted">Oct 24, 09:42</div>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex md:flex-col items-center md:text-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-surface-base flex items-center justify-center font-bold glow-cyan-sm flex-shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="done">done</span>
+</div>
+<div class="text-left md:text-center">
+<div class="font-label-md text-label-md text-text-primary">Payment Verified</div>
+<div class="text-[11px] font-label-mono text-text-muted">Oct 24, 09:43</div>
+</div>
+</div>
+<!-- Step 3: Completed -->
+<div class="flex md:flex-col items-center md:text-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-surface-base flex items-center justify-center font-bold glow-cyan-sm flex-shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="done">done</span>
+</div>
+<div class="text-left md:text-center">
+<div class="font-label-md text-label-md text-text-primary">Benchmarking &amp; QA</div>
+<div class="text-[11px] font-label-mono text-status-success">3DMark Pass 99.8%</div>
+</div>
+</div>
+<!-- Step 4: Active (Dispatched with FedEx Priority) -->
+<div class="flex md:flex-col items-center md:text-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-surface-base flex items-center justify-center font-bold ring-4 ring-primary-container/30 glow-cyan-md flex-shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-xl" data-icon="local_shipping">local_shipping</span>
+</div>
+<div class="text-left md:text-center">
+<div class="font-label-md text-label-md text-primary-container font-bold">Dispatched (FedEx)</div>
+<div class="text-[11px] font-label-mono text-primary-container font-semibold">In Transit • Portland Hub</div>
+</div>
+</div>
+<!-- Step 5: Upcoming -->
+<div class="flex md:flex-col items-center md:text-center gap-3 opacity-50">
+<div class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-text-muted flex items-center justify-center font-bold flex-shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="near_me">near_me</span>
+</div>
+<div class="text-left md:text-center">
+<div class="font-label-md text-label-md text-text-secondary">Out for Delivery</div>
+<div class="text-[11px] font-label-mono text-text-muted">Est. Oct 26, 08:00 AM</div>
+</div>
+</div>
+<!-- Step 6: Upcoming -->
+<div class="flex md:flex-col items-center md:text-center gap-3 opacity-50">
+<div class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-text-muted flex items-center justify-center font-bold flex-shrink-0">
+<span class="material-symbols-outlined text-xl" data-icon="package_2">package_2</span>
+</div>
+<div class="text-left md:text-center">
+<div class="font-label-md text-label-md text-text-secondary">Delivered</div>
+<div class="text-[11px] font-label-mono text-text-muted">Recipient Signature req.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Tracking Map & Courier Dispatch Status Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg pt-space-sm">
+<!-- Interactive Map Preview Plate -->
+<div class="lg:col-span-7 bg-surface-base rounded-xl border border-border-subtle overflow-hidden relative min-h-[220px] flex flex-col justify-between p-space-md" data-location="Seattle" style="">
+<!-- Stylized map graphic placeholder -->
+<div class="absolute inset-0 opacity-40 bg-cover bg-center" data-alt="Dark mode high-tech satellite GIS map showing glowing cyan GPS routing lines and location nodes across urban Pacific Northwest terrain with vector topography overlays." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO9zpWZC3H5u01OCJ2WubymYmCM11ahhg-1cTbgoofwwpTEvBlcZskx-bpzRhwxURSn0iupOqPYc9OX-ZgeDKXMumMbCd7PmI46BaoNOsgzD94oMMrPkjjM5c3qe-oDup8qTPkk9DDfJCON7w-y-E9Ant06wZeV-QNjLE34sEpXyGtx2MHvzhvK6LA2rkGMjgijiE9V1q7pEOflrd-WxBNhKNMvJ2QvJu6axYNaZ_9SNKtu1YE8tlUag')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-base via-surface-base/70 to-transparent"></div>
+<!-- Map overlaid telemetry -->
+<div class="relative z-10 flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-md bg-surface-card/90 backdrop-blur-md border border-border-subtle text-primary-container font-label-mono text-xs flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-success animate-ping"></span> GPS Telemetry Live
+            </span>
+<span class="text-xs font-label-mono text-text-muted bg-surface-card/80 px-2 py-0.5 rounded">Sensors: Active 22°C (Thermal-safe)</span>
+</div>
+<div class="relative z-10 bg-surface-card/95 backdrop-blur-md p-3 rounded-lg border border-border-subtle mt-16 max-w-md">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary-container/10 rounded-md text-primary-container">
+<span class="material-symbols-outlined text-xl" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-text-primary">Departed FedEx Sorting Hub, OR</div>
+<div class="text-xs text-text-secondary font-label-mono">Scan timestamp: 14:18 PST • Vehicle #FX-7740</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Courier Details & Shipping Address -->
+<div class="lg:col-span-5 bg-surface-card rounded-xl p-space-md border border-border-subtle flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between border-b border-border-subtle pb-2">
+<span class="text-xs font-label-mono text-text-muted uppercase">Carrier Intelligence</span>
+<span class="text-xs font-label-mono text-primary-container">FedEx Express Priority</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-base border border-border-subtle flex items-center justify-center text-primary-container flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="pin_drop">pin_drop</span>
+</div>
+<div class="text-xs space-y-0.5">
+<div class="font-label-md text-text-primary">Destination Address:</div>
+<div class="text-text-secondary">Alex Vance (ATTN: Hardware Lab)</div>
+<div class="text-text-secondary">4820 Pike Street, Suite #14B</div>
+<div class="text-text-secondary">Seattle, WA 98101, United States</div>
+<div class="text-text-muted font-label-mono">Gate Access Code: #8921</div>
+</div>
+</div>
+</div>
+<!-- Quick Action Buttons for Tracker -->
+<div class="grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
+<!-- Tax Invoice Button -->
+<button class="px-3 py-2 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle hover:border-primary-container/30 text-text-primary text-xs font-label-md transition-all active:scale-95 flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-text-muted" data-icon="description">description</span>
+              Tax Invoice (PDF)
+            </button>
+<!-- Track Courier Live Button -->
+<button class="px-3 py-2 rounded-lg bg-primary-container text-surface-base hover:opacity-90 font-label-md text-xs font-semibold glow-cyan-sm transition-all active:scale-95 flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-sm" data-icon="radar">radar</span>
+              Track Courier Live
+            </button>
+</div>
+</div>
+</div>
+<!-- Order Controls Action Bar (SRS Section 3.4 Compliance) -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pt-space-md border-t border-border-subtle bg-surface-dim/40 -mx-space-lg md:-mx-space-xl -mb-space-lg md:-mb-space-xl p-space-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-warning text-sm" data-icon="lock_clock">lock_clock</span>
+<span class="text-xs text-text-secondary">Order modifications permitted until item reaches final destination facility.</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Request Tech Support -->
+<button class="px-4 py-2 rounded-lg bg-surface-card hover:bg-surface-card-hover border border-border-subtle text-text-primary text-xs font-label-md transition-all active:scale-95 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary-container" data-icon="support_agent">support_agent</span>
+            Request Tech Support
+          </button>
+<!-- Cancel Order (SRS Section 3.4 Requirement) -->
+<button class="px-4 py-2 rounded-lg bg-status-danger/10 hover:bg-status-danger/20 border border-status-danger/30 text-status-danger text-xs font-label-md transition-all active:scale-95 flex items-center gap-1.5" title="SRS Section 3.4: Order Cancellation Request">
+<span class="material-symbols-outlined text-sm" data-icon="cancel">cancel</span>
+            Cancel Order (SRS §3.4)
+          </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Lower Tier: Past Orders & Profile Settings -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Past Orders Component (8 Cols) -->
+<section class="lg:col-span-8 space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="inventory_2">inventory_2</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Order History &amp; Archived Builds</h3>
+</div>
+<a class="text-xs font-label-lg text-primary-container hover:underline flex items-center gap-1" href="#">
+            View All (14 items) <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+<div class="space-y-3">
+<!-- Past Order Item 1 -->
+<div class="glass-surface rounded-xl p-space-md border border-border-subtle hover:border-border-highlight transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-base border border-border-subtle p-1 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="MacBook Pro Hardware Preview" class="w-full h-full object-cover rounded" data-alt="Apple MacBook Pro 16 space black edition resting on minimalist architectural concrete table, pristine cinematic studio illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlVRCSNeG0aovanoFDXFOihgEZnMq8r3YXyCJ3dPERyPcppxtYK1kbY_qv-Qedr4aFvPyl6vE5El1S9V9xrjovm3_iEj3frweQvhMCvSERFQXXI6L45uTY4Vkexqi-6taB6JmnTD2Q9dvtVZ71BuLuXtv_4GtR9HMdjUqyy59efWUi-HXwekJUGI3NTEfMmNqewXbeia0fgqigbE7lSXiya8ZVoOH74rvJrPsFiAodlLsEd0yvnZAS0A"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary">Apple MacBook Pro 16" (M3 Max / 64GB / 1TB)</span>
+<span class="px-2 py-0.5 rounded-full bg-status-success/15 border border-status-success/30 text-status-success font-label-mono text-[10px]">Delivered</span>
+</div>
+<div class="text-xs text-text-muted font-label-mono flex flex-wrap gap-x-3">
+<span>Order #LH-77290</span>
+<span>Delivered: Aug 12, 2025</span>
+<span class="text-text-primary font-semibold">$3,999.00</span>
+</div>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-2 w-full md:w-auto justify-end">
+<button class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="download">download</span> Invoice
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="rate_review">rate_review</span> Review
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 hover:bg-primary-container/20 border border-primary-container/30 text-primary-container text-xs font-label-md transition-all flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-xs" data-icon="restart_alt">restart_alt</span> Reorder
+              </button>
+</div>
+</div>
+<!-- Past Order Item 2 -->
+<div class="glass-surface rounded-xl p-space-md border border-border-subtle hover:border-border-highlight transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-base border border-border-subtle p-1 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Lenovo ThinkPad P1 Workstation" class="w-full h-full object-cover rounded" data-alt="Lenovo ThinkPad P1 Gen 7 high performance mobile workstation sitting open with vivid CAD schematic on screen, atmospheric matte dark finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADOT3DEvetGla8clM_alk_FrVyO9YZ5MUc85DEfAY1rip5_rG0SF-GoSVat1do4qW7lYR1VrQcdLcixy8Jg2gQ3Wdu7XOODvWGcMXJkxNBCee2w-YKP-rfZQhvQtTkVfwFLbzRTihCBcocd2zqaX048XyBdnbE4UWHsTYiDGzXzxr4PPS0QwCQ71PrqvmHCb5L545XSB-DxSIDTShha3BOixzHaVDOu4u0ADV-ErQ-qT4-Y3ZlMytGlQ"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary">Lenovo ThinkPad P1 Gen 7 (Core Ultra 7 / RTX 2000 Ada)</span>
+<span class="px-2 py-0.5 rounded-full bg-status-success/15 border border-status-success/30 text-status-success font-label-mono text-[10px]">Delivered</span>
+</div>
+<div class="text-xs text-text-muted font-label-mono flex flex-wrap gap-x-3">
+<span>Order #LH-66014</span>
+<span>Delivered: Jun 04, 2025</span>
+<span class="text-text-primary font-semibold">$2,449.00</span>
+</div>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-2 w-full md:w-auto justify-end">
+<button class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="download">download</span> Invoice
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="rate_review">rate_review</span> Review
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 hover:bg-primary-container/20 border border-primary-container/30 text-primary-container text-xs font-label-md transition-all flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-xs" data-icon="restart_alt">restart_alt</span> Reorder
+              </button>
+</div>
+</div>
+<!-- Past Order Item 3 (Accessory Package) -->
+<div class="glass-surface rounded-xl p-space-md border border-border-subtle hover:border-border-highlight transition-all duration-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-base border border-border-subtle p-1 flex-shrink-0 flex items-center justify-center overflow-hidden">
+<img alt="Thunderbolt Docking Station" class="w-full h-full object-cover rounded" data-alt="Anodized aluminum Thunderbolt 4 dual 4K docking hub with braided black cables illuminated with subtle cyan indicator LEDs on a carbon desk mat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHCXlAHl5XwCrC7MycWedI46PbjUrqpueXEOZO5l9FYAcyfYLLEDsh9I0i-SgMF4tFGJp1zdghIPdfQGorCiTEdGtsa5XFJCt22uNXSnVTD4CiO4_esboOgsc46S_l4jyxK_7eZGwXHrFxk7evN2TLaFl7ulziOsSIBFKoG2m9q28xqjpFoz_0_VxknCjXkZgJHw4FLIy1BIOAJm4o5ODSpjHaqWUVt1FzpnXyKB5-hsKjf_AcKRKSiw"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary">CalDigit TS4 Thunderbolt 4 Station + 240W GaN Adapter</span>
+<span class="px-2 py-0.5 rounded-full bg-status-success/15 border border-status-success/30 text-status-success font-label-mono text-[10px]">Delivered</span>
+</div>
+<div class="text-xs text-text-muted font-label-mono flex flex-wrap gap-x-3">
+<span>Order #LH-51009</span>
+<span>Delivered: Feb 18, 2025</span>
+<span class="text-text-primary font-semibold">$489.50</span>
+</div>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="flex items-center gap-2 w-full md:w-auto justify-end">
+<button class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="download">download</span> Invoice
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-base hover:bg-surface-card-hover border border-border-subtle text-text-secondary hover:text-text-primary text-xs font-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="rate_review">rate_review</span> Review
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 hover:bg-primary-container/20 border border-primary-container/30 text-primary-container text-xs font-label-md transition-all flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-xs" data-icon="restart_alt">restart_alt</span> Reorder
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Profile Details Quick-Edit Panel (4 Cols) -->
+<section class="lg:col-span-4 glass-surface rounded-xl p-space-md md:p-space-lg border border-border-subtle space-y-space-md">
+<div class="flex items-center justify-between border-b border-border-subtle pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="manage_accounts">manage_accounts</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-text-primary">Profile Details</h3>
+</div>
+<button class="text-xs font-label-mono text-primary-container hover:underline" id="editToggleBtn">Edit Info</button>
+</div>
+<form class="space-y-3" id="profileForm" onsubmit="event.preventDefault();">
+<div>
+<label class="block font-label-mono text-xs text-text-muted mb-1">Full Legal Name</label>
+<div class="relative">
+<input class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none" type="text" value="Alex Vance"/>
+</div>
+</div>
+<div>
+<label class="block font-label-mono text-xs text-text-muted mb-1">Corporate Email</label>
+<div class="relative">
+<input class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none" type="email" value="alex.vance@quantum-arch.io"/>
+</div>
+</div>
+<div>
+<label class="block font-label-mono text-xs text-text-muted mb-1">Primary Phone</label>
+<div class="relative">
+<input class="w-full px-3 py-2 bg-surface-base/80 border border-border-subtle rounded-lg text-text-primary text-xs font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container/30 outline-none" type="tel" value="+1 (555) 019-8234"/>
+</div>
+</div>
+<!-- Saved Payment Methods -->
+<div class="pt-2 border-t border-border-subtle space-y-2">
+<label class="block font-label-mono text-xs text-text-muted uppercase">Saved Payment Cards</label>
+<div class="p-2.5 rounded-lg bg-surface-base border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="credit_card">credit_card</span>
+<div>
+<div class="font-label-mono text-xs text-text-primary">Mastercard ending in 4912</div>
+<div class="text-[10px] text-text-muted">Expires 09/28 • Default for orders</div>
+</div>
+</div>
+<span class="text-xs text-primary-container font-label-mono">Default</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-base border border-border-subtle flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-muted" data-icon="credit_card">credit_card</span>
+<div>
+<div class="font-label-mono text-xs text-text-primary">Visa ending in 8831</div>
+<div class="text-[10px] text-text-muted">Expires 11/26 • Backup</div>
+</div>
+</div>
+<button class="text-[11px] text-text-muted hover:text-text-primary" type="button">Make Default</button>
+</div>
+</div>
+<div class="pt-3">
+<button class="w-full py-2 rounded-lg bg-primary-container hover:opacity-90 text-surface-base font-label-md text-xs font-semibold glow-cyan-sm transition-all active:scale-98" type="submit">
+              Update Profile Details
+            </button>
+</div>
+</form>
+</section>
+</div>
+</main>
+<!-- Standard Footer Component Anchor -->
+<footer class="w-full mt-auto py-space-2xl px-space-lg md:px-margin-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-space-lg border-t border-border-subtle bg-surface-container-lowest text-text-muted">
+<!-- Brand Info & Copyright -->
+<div class="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+<span class="font-headline-md text-headline-md font-extrabold text-primary-container">LapHub</span>
+<span class="hidden md:inline text-border-subtle">|</span>
+<p class="font-body-sm text-body-sm text-text-muted">
+        © 2025 LapHub Inc. Ultra-Performance Computing Architectures. All rights reserved.
+      </p>
+</div>
+<!-- Navigation & Policies Links -->
+<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+<a class="text-text-muted hover:text-text-secondary transition-colors font-label-mono text-label-mono" href="#">Hardware Warranty</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors font-label-mono text-label-mono" href="#">Enterprise Leasing</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors font-label-mono text-label-mono" href="#">Terms of Sale</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors font-label-mono text-label-mono" href="#">Privacy Protocol</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors font-label-mono text-label-mono" href="#">Technical Support</a>
+<a class="text-text-muted hover:text-text-secondary transition-colors font-label-mono text-label-mono" href="#">Driver Repository</a>
+</div>
+</footer>
+<!-- Micro-interactions Script -->
+<script>
+    // Quick toast simulation when profile updates or actions trigger
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('profileForm');
+      if (form) {
+        form.addEventListener('submit', () => {
+          const originalBtn = form.querySelector('button[type="submit"]');
+          const originalText = originalBtn.innerText;
+          originalBtn.innerText = 'Profile Synchronized!';
+          originalBtn.classList.add('bg-status-success', 'text-white');
+          setTimeout(() => {
+            originalBtn.innerText = originalText;
+            originalBtn.classList.remove('bg-status-success', 'text-white');
+          }, 2000);
+        });
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LapHub - Ultra-Performance Hardware Checkout</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Play CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config Token Injection -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#00363d",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#0f131c",
+            "surface-container-high": "#262a33",
+            "on-secondary-container": "#cdd7ff",
+            "primary": "#c3f5ff",
+            "primary-container": "#00e5ff",
+            "surface-variant": "#31353e",
+            "surface-container-lowest": "#0a0e16",
+            "status-danger": "#EF4444",
+            "outline-variant": "#3b494c",
+            "text-muted": "#6B7280",
+            "on-tertiary-fixed": "#23005c",
+            "border-subtle": "rgba(255, 255, 255, 0.08)",
+            "tertiary-fixed": "#e9ddff",
+            "border-highlight": "rgba(0, 229, 255, 0.3)",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed-variant": "#004f58",
+            "on-tertiary-fixed-variant": "#5516be",
+            "surface-container-highest": "#31353e",
+            "error": "#ffb4ab",
+            "on-tertiary": "#3c0091",
+            "surface-card-hover": "#1F2937",
+            "tertiary-fixed-dim": "#d0bcff",
+            "outline": "#849396",
+            "background": "#0f131c",
+            "text-secondary": "#9CA3AF",
+            "surface-tint": "#00daf3",
+            "surface-base": "#0B0F17",
+            "on-background": "#dfe2ee",
+            "secondary-fixed-dim": "#b4c5ff",
+            "surface-card": "#111827",
+            "secondary": "#b4c5ff",
+            "on-error": "#690005",
+            "surface-container": "#1c2028",
+            "surface-container-low": "#181c24",
+            "inverse-on-surface": "#2c3039",
+            "secondary-container": "#0053db",
+            "on-secondary-fixed-variant": "#003ea8",
+            "inverse-primary": "#006875",
+            "surface-bright": "#353942",
+            "status-warning": "#F59E0B",
+            "secondary-fixed": "#dbe1ff",
+            "on-secondary-fixed": "#00174b",
+            "tertiary": "#f2e9ff",
+            "inverse-surface": "#dfe2ee",
+            "on-surface": "#dfe2ee",
+            "tertiary-container": "#d9c8ff",
+            "on-primary-container": "#00626e",
+            "on-secondary": "#002a78",
+            "primary-fixed": "#9cf0ff",
+            "text-primary": "#F9FAFB",
+            "on-primary-fixed": "#001f24",
+            "primary-fixed-dim": "#00daf3",
+            "status-success": "#10B981",
+            "on-tertiary-container": "#6834d1",
+            "surface": "#0f131c",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "3rem",
+            "space-sm": "0.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-3xl": "4rem",
+            "gutter": "1.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-mono": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.025em", "fontWeight": "600" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }],
+            "body-md": ["0.875rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-surface {
+      background-color: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-floating {
+      background-color: rgba(31, 41, 55, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+    }
+    .neon-cyan-glow {
+      box-shadow: 0 0 24px -2px rgba(0, 229, 255, 0.35);
+    }
+    .neon-cyan-glow:hover {
+      box-shadow: 0 0 28px 2px rgba(0, 229, 255, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-surface-base text-text-primary min-h-screen flex flex-col font-body-md text-body-md antialiased selection:bg-primary-container selection:text-surface-base">
+<!-- Top Checkout Specialized Web Header (Derived from TopNavBar Shared Spec) -->
+<header class="w-full sticky top-0 z-50 bg-surface-dim/80 backdrop-blur-md shadow-2xl">
+<div class="max-w-[1440px] mx-auto h-20 px-space-md md:px-margin-desktop flex items-center justify-between">
+<!-- Brand Anchor -->
+<div class="flex items-center gap-space-md">
+<a class="flex items-center gap-space-sm group active:scale-95 transition-transform duration-150" href="#">
+<div class="w-10 h-10 rounded-lg bg-surface-card border border-border-highlight flex items-center justify-center neon-cyan-glow">
+<span class="material-symbols-outlined text-primary-container text-[26px]">laptop_chromebook</span>
+</div>
+<span class="font-headline-md text-headline-md font-extrabold text-primary-container tracking-tight">LapHub</span>
+</a>
+<div class="hidden sm:block h-5 w-[1px] bg-border-subtle"></div>
+<span class="hidden sm:inline-flex font-label-mono text-label-mono text-text-secondary">HARDWARE CHECKOUT NODE v4.9</span>
+</div>
+<!-- Center SSL Security Trust Pill -->
+<div class="hidden md:flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-card border border-border-subtle text-status-success shadow-inner">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-mono text-label-mono font-medium tracking-wide">256-Bit TLS End-to-End Encrypted</span>
+</div>
+<!-- Trailing Action: Phone Concierge Support & Return Link -->
+<div class="flex items-center gap-space-md">
+<div class="hidden lg:flex flex-col text-right">
+<span class="font-label-md text-label-md text-text-muted uppercase">Priority Hardware Desk</span>
+<span class="font-label-mono text-label-mono text-primary font-semibold tracking-wider">+1 (800) 527-4822</span>
+</div>
+<a class="flex items-center gap-1 text-text-secondary hover:text-text-primary px-space-sm py-1.5 rounded-lg border border-border-subtle bg-surface-card/40 transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="hidden sm:inline">Return to Cart</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Checkout Container Canvas -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-space-md md:px-margin-desktop py-space-lg md:py-space-xl">
+<!-- Progress Flow Stepper -->
+<section class="mb-space-xl">
+<div class="glass-surface rounded-xl p-space-md md:p-space-lg max-w-4xl mx-auto shadow-lg">
+<div class="grid grid-cols-4 gap-2 relative">
+<!-- Step 1: Cart Review (Completed) -->
+<div class="flex flex-col items-center text-center group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-status-success/20 border-2 border-status-success text-status-success flex items-center justify-center font-label-mono text-label-md mb-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-md text-label-md text-text-primary">1. Cart Review</span>
+<span class="hidden sm:inline font-label-mono text-[10px] text-status-success">VERIFIED</span>
+</div>
+<!-- Step 2: Shipping Details (Active) -->
+<div class="flex flex-col items-center text-center">
+<div class="w-10 h-10 rounded-full bg-primary-container text-surface-base font-bold flex items-center justify-center font-label-mono text-label-md mb-2 shadow-[0_0_16px_rgba(0,229,255,0.6)] ring-2 ring-primary-container/40">
+              02
+            </div>
+<span class="font-label-md text-label-md text-primary-container font-semibold">2. Shipping Address</span>
+<span class="hidden sm:inline font-label-mono text-[10px] text-primary-container">CURRENT STEP</span>
+</div>
+<!-- Step 3: Payment Method (Next) -->
+<div class="flex flex-col items-center text-center opacity-70">
+<div class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-text-secondary flex items-center justify-center font-label-mono text-label-md mb-2">
+              03
+            </div>
+<span class="font-label-md text-label-md text-text-secondary">3. Payment Node</span>
+<span class="hidden sm:inline font-label-mono text-[10px] text-text-muted">PENDING</span>
+</div>
+<!-- Step 4: Confirmation -->
+<div class="flex flex-col items-center text-center opacity-40">
+<div class="w-10 h-10 rounded-full bg-surface-card border border-border-subtle text-text-muted flex items-center justify-center font-label-mono text-label-md mb-2">
+              04
+            </div>
+<span class="font-label-md text-label-md text-text-muted">4. Order Complete</span>
+<span class="hidden sm:inline font-label-mono text-[10px] text-text-muted">LOCKED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Two-Column Checkout Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Forms, Delivery, & Payment Execution (7 Cols on Desktop) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Express Checkout Cluster -->
+<section class="glass-surface rounded-xl p-space-lg shadow-xl">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">bolt</span>
+              Express Precision Checkout
+            </h2>
+<span class="font-label-mono text-label-mono text-text-muted">Instant Dispatch</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<!-- Apple Pay -->
+<button class="h-12 rounded-lg bg-surface-card-hover border border-border-subtle hover:border-white/30 text-white flex items-center justify-center gap-2 font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px]">phone_iphone</span>
+<span>Apple Pay</span>
+</button>
+<!-- Google Pay -->
+<button class="h-12 rounded-lg bg-surface-card-hover border border-border-subtle hover:border-white/30 text-white flex items-center justify-center gap-2 font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+<span class="font-label-mono text-primary font-bold text-[18px]">G</span>
+<span>Google Pay</span>
+</button>
+<!-- PayPal -->
+<button class="h-12 rounded-lg bg-[#003087]/30 border border-[#0079C1]/50 hover:bg-[#003087]/50 text-[#00E5FF] flex items-center justify-center gap-2 font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+<span class="font-bold tracking-tight italic">PayPal</span>
+</button>
+</div>
+<div class="relative flex py-space-md items-center">
+<div class="flex-grow border-t border-border-subtle"></div>
+<span class="flex-shrink mx-4 font-label-mono text-label-mono text-text-muted uppercase">OR CONTINUE WITH ENTERPRISE SHIPPING</span>
+<div class="flex-grow border-t border-border-subtle"></div>
+</div>
+</section>
+<!-- Form: Shipping Destination -->
+<section class="glass-surface rounded-xl p-space-lg shadow-xl">
+<div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Shipping Address</h2>
+</div>
+<span class="font-label-mono text-label-mono text-primary-container">SECURE REPOSIT</span>
+</div>
+<form class="space-y-space-md" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="fullName">Full Legal Name *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="fullName" placeholder="e.g. Alex Henderson" type="text" value="Alexander Wright"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="corporateEmail">Corporate / Contact Email *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="corporateEmail" placeholder="user@domain.com" type="email" value="alex.wright@quantumgrid.io"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="phoneNumber">Phone Number (Delivery SMS Tracking) *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="phoneNumber" placeholder="+1 (555) 000-0000" type="tel" value="+1 (415) 890-2391"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingCountry">Country / Region *</label>
+<select class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingCountry">
+<option selected="">United States</option>
+<option>Canada</option>
+<option>United Kingdom</option>
+<option>Germany</option>
+<option>Japan</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingAddress">Street Address *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingAddress" placeholder="Building, Street, Suite" type="text" value="742 Evergreen Silicon Parkway"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingSuite">Suite / Unit / Floor</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingSuite" placeholder="Suite 400" type="text" value="Floor 14, Lab 9"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingCity">City *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingCity" placeholder="City" type="text" value="San Francisco"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingState">State *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingState" placeholder="CA" type="text" value="CA"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="shippingZip">ZIP Code *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="shippingZip" placeholder="94107" type="text" value="94107"/>
+</div>
+</div>
+</div>
+</form>
+</section>
+<!-- Delivery Speed Method -->
+<section class="glass-surface rounded-xl p-space-lg shadow-xl">
+<div class="flex items-center gap-space-sm pb-space-md border-b border-border-subtle mb-space-md">
+<div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Delivery Speed &amp; Transit Protocol</h2>
+</div>
+<div class="space-y-space-sm">
+<!-- Option 1: Standard (Selected) -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-card/60 border-2 border-primary-container cursor-pointer transition-all">
+<div class="flex items-center gap-space-md">
+<input checked="" class="w-4 h-4 text-primary-container bg-surface-base border-gray-600 focus:ring-primary-container" name="delivery_method" type="radio"/>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-text-primary">Standard Insured Freight</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-mono bg-status-success/20 text-status-success border border-status-success/40">COMPLIMENTARY</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Estimated 2-3 Business Days. Tamper-evident secure carton with live tracking.</p>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-status-success font-bold">FREE</span>
+</label>
+<!-- Option 2: Priority Express -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-card/30 border border-border-subtle hover:border-white/20 cursor-pointer transition-all">
+<div class="flex items-center gap-space-md">
+<input class="w-4 h-4 text-primary-container bg-surface-base border-gray-600 focus:ring-primary-container" name="delivery_method" type="radio"/>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-text-primary">Priority Air Express (Next Morning)</span>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-mono bg-secondary-container/20 text-secondary border border-secondary/40">AIR TRANSIT</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Guaranteed delivery by 10:30 AM tomorrow. Direct biometric/signature required.</p>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-text-primary font-bold">+$29.00</span>
+</label>
+</div>
+</section>
+<!-- Payment Method Selection (Tabbed & SRS 3.5 compliant) -->
+<section class="glass-surface rounded-xl p-space-lg shadow-xl" id="payment-cluster">
+<div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Payment Architecture</h2>
+</div>
+<span class="font-label-mono text-label-mono text-status-success flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-success inline-block animate-pulse"></span>
+              PCI-DSS Level 1 Gateway
+            </span>
+</div>
+<!-- Method Selector Tabs -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-space-lg" id="payment-tabs">
+<button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border bg-primary-container/15 text-primary-container border-primary-container flex flex-col items-center gap-1" id="tab-card" onclick="switchPayment('card')" type="button">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+              Credit / Debit
+            </button>
+<button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1" id="tab-netbanking" onclick="switchPayment('netbanking')" type="button">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+              Net Banking
+            </button>
+<button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1" id="tab-upi" onclick="switchPayment('upi')" type="button">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+              UPI / Wallet QR
+            </button>
+<button class="py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1" id="tab-cod" onclick="switchPayment('cod')" type="button">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+              Cash on Delivery
+            </button>
+</div>
+<!-- Tab Content: 1. Credit Card (Active) -->
+<div class="space-y-space-md" id="content-card">
+<div class="flex items-center justify-between p-space-sm bg-surface-card/40 rounded-lg border border-border-subtle">
+<span class="font-label-md text-label-md text-text-secondary">Accepted Cards</span>
+<div class="flex items-center gap-space-sm font-label-mono text-label-mono">
+<span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-[#00E5FF] font-bold">VISA</span>
+<span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-[#F59E0B] font-bold">MC</span>
+<span class="px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-[#38BDF8] font-bold">AMEX</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardNumber">Card Number *</label>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-12 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container tracking-wider" id="cardNumber" type="text" value="4532 •••• •••• 8841"/>
+<div class="absolute right-3 top-2.5 text-primary-container">
+<span class="material-symbols-outlined text-[22px]">credit_card</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardHolder">Cardholder Name *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container uppercase" id="cardHolder" type="text" value="ALEXANDER WRIGHT"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardExpiry">Expiry MM/YY *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-md text-center focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="cardExpiry" type="text" value="08/28"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="cardCvv">CVV/CVC *</label>
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-md text-center focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="cardCvv" maxlength="4" type="password" value="•••"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab Content: 2. Net Banking (Hidden by default) -->
+<div class="hidden space-y-space-md" id="content-netbanking">
+<p class="font-body-sm text-body-sm text-text-secondary">Select an authorized banking institution to initiate an institutional wire transfer through verified clearing rails:</p>
+<div>
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="bankSelect">Primary Banking Portal</label>
+<select class="w-full h-11 px-space-sm rounded-lg bg-surface-card border border-border-subtle text-text-primary font-body-md text-body-md focus:outline-none focus:border-primary-container" id="bankSelect">
+<option>JPMorgan Chase Commercial Direct</option>
+<option>Bank of America Merrill Lynch Wire</option>
+<option>Wells Fargo Corporate Gateway</option>
+<option>Citigroup Institutional Cash</option>
+<option>Silicon Valley Bank / First Citizens</option>
+</select>
+</div>
+<div class="p-space-sm bg-surface-card/60 rounded-lg border border-border-subtle text-text-secondary text-body-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">info</span>
+<span>You will be redirected securely to authenticate through your bank's OAuth token system.</span>
+</div>
+</div>
+<!-- Tab Content: 3. UPI / Digital Wallet QR (Hidden by default) -->
+<div class="hidden flex flex-col items-center justify-center p-space-md text-center space-y-3 bg-surface-card/40 rounded-xl border border-border-subtle" id="content-upi">
+<div class="p-3 bg-white rounded-lg shadow-md inline-block">
+<div class="w-36 h-36 border-4 border-dashed border-gray-800 flex items-center justify-center bg-gray-100 rounded">
+<span class="material-symbols-outlined text-gray-900 text-[64px]">qr_code_2</span>
+</div>
+</div>
+<p class="font-label-mono text-label-mono text-primary-container">Scan dynamically with Google Pay, PhonePe, or Apple Wallet</p>
+<div class="w-full max-w-xs">
+<label class="block font-label-md text-label-md text-text-secondary mb-1 text-left" for="upiId">Or enter VPA / UPI ID</label>
+<div class="flex gap-2">
+<input class="w-full h-10 px-3 rounded-lg bg-surface-base border border-border-subtle text-text-primary font-label-mono text-body-sm" id="upiId" placeholder="enterprise@okhdfcbank" type="text"/>
+<button class="px-3 rounded-lg bg-surface-card border border-border-highlight text-primary-container text-label-md font-semibold" type="button">Verify</button>
+</div>
+</div>
+</div>
+<!-- Tab Content: 4. Cash on Delivery (SRS Section 3.5) -->
+<div class="hidden p-space-md rounded-xl bg-status-warning/10 border border-status-warning/30 space-y-2" id="content-cod">
+<div class="flex items-center gap-2 text-status-warning font-headline-sm text-headline-sm">
+<span class="material-symbols-outlined">local_shipping</span>
+<h3>Cash on Delivery (SRS Sec 3.5 Spec)</h3>
+</div>
+<p class="font-body-md text-body-md text-text-primary">Pay upon physical inspection when the courier delivers your enterprise hardware node.</p>
+<p class="font-body-sm text-body-sm text-text-muted">A mandatory verification SMS with a 6-digit one-time code will be dispatched to your phone before courier dispatch. Exact cash or courier pos card accepted.</p>
+</div>
+<!-- Billing Address Checkbox -->
+<div class="mt-space-lg pt-space-md border-t border-border-subtle">
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary-container bg-surface-base border-gray-600 focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-text-primary">Billing address matches shipping address</span>
+</label>
+</div>
+<!-- Primary Submit Button -->
+<div class="mt-space-lg">
+<button class="w-full py-4 px-space-lg rounded-xl bg-primary-container hover:bg-primary text-surface-base font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm neon-cyan-glow active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+<span>Place Order &amp; Pay $2,747.76</span>
+</button>
+<div class="flex items-center justify-center gap-2 mt-space-sm text-text-muted font-label-mono text-label-mono">
+<span class="material-symbols-outlined text-[16px] text-status-success">security</span>
+<span>Encrypted via 256-bit cryptographic protocol. Zero storage of raw CVV numbers.</span>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN: Order Summary Card (5 Cols on Desktop) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg lg:sticky lg:top-28">
+<!-- Summary Glass Card -->
+<section class="glass-surface rounded-xl p-space-lg shadow-2xl border border-white/10">
+<div class="flex items-center justify-between pb-space-md border-b border-border-subtle mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+              Order Hardware Manifest
+            </h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-mono text-label-mono">2 ITEMS</span>
+</div>
+<!-- Item List Review -->
+<div class="space-y-space-md mb-space-lg">
+<!-- Item 1: Flagship Laptop -->
+<div class="flex gap-space-sm items-start p-space-sm rounded-lg bg-surface-card/40 border border-border-subtle/50">
+<div class="w-20 h-20 rounded-lg bg-surface-base border border-border-subtle overflow-hidden flex-shrink-0 relative flex items-center justify-center p-1">
+<img class="w-full h-full object-cover rounded" data-alt="Futuristic ultra-slim carbon black ASUS ROG gaming laptop resting open on an obsidian matte surface with a dark technical neon cyan back-glow and glowing keyboard accents in high fidelity studio product photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrllb6_d8L9QvuOaYCGL4j3P_D9UgIisUe84gyddo0aqHb5mQjdVY1jYX39B9UMReH65zmNvne8wUB9vJ6HA6uTIjgFSmZDCE3_rOgMNWQcSc3UaNAxpKehb4gxENYhH0w4zVaSbwhs4RbUt8lTiiinJEdgoNPV9grczBCfwvQNB0gFA1KKdqYwey4DvweRT-0QvAuTNfVWOCJA_G7577sZAoi1HCTfb3oHPkeH2SatasBuTVjjsQNYQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start gap-1">
+<h3 class="font-headline-sm text-[15px] leading-snug text-text-primary truncate">ASUS ROG Zephyrus G16 (2024)</h3>
+<span class="font-label-mono text-text-primary font-bold text-[15px]">$2,499.00</span>
+</div>
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary text-[10px] font-label-mono">Intel Core Ultra 9</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary text-[10px] font-label-mono">RTX 4090 16GB</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary-fixed-dim text-[10px] font-label-mono">32GB RAM</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-label-mono text-label-mono text-text-muted">Qty: 01 · 2.5K OLED 240Hz</span>
+<button class="text-text-muted hover:text-status-danger text-body-sm transition-colors" type="button">Remove</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Accessory Charger -->
+<div class="flex gap-space-sm items-start p-space-sm rounded-lg bg-surface-card/40 border border-border-subtle/50">
+<div class="w-20 h-20 rounded-lg bg-surface-base border border-border-subtle overflow-hidden flex-shrink-0 relative flex items-center justify-center p-1">
+<img class="w-full h-full object-cover rounded" data-alt="Minimalist matte black 100W GaN compact USB-C travel power adapter for laptops with subtle electric cyan LED power indicator and dual Thunderbolt ports in crisp high-contrast technological product lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNW9VWMNJvEG_MUeUSW-N2qeSDeUDEF6h1CEtiOjBNnkwqHP-Bi1sVY6ujCUZ0Gt9KPRW1C9CvSdSHdhkrB-FufPCUdaAQ9hA_DYZdxXvE86aik0vAWXhXX0ppGTLkp9oSE5I-AGPj0qDOlWInJHjilatNoDabGduZJv4pOwhX4LF9G0So0pCkPpZS7OdTHJkhlOIMlwyar3fwGkQUMHbqXiceTdhUI0Pr1xVki8Q3GAXAFdnuZKVLIw"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start gap-1">
+<h3 class="font-headline-sm text-[15px] leading-snug text-text-primary truncate">ROG 100W GaN Travel Charger</h3>
+<span class="font-label-mono text-text-primary font-bold text-[15px]">$69.00</span>
+</div>
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary text-[10px] font-label-mono">Dual USB-C PD 3.0</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary text-[10px] font-label-mono">Compact GaN</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-label-mono text-label-mono text-text-muted">Qty: 01 · 1.8m Braided Cord</span>
+<button class="text-text-muted hover:text-status-danger text-body-sm transition-colors" type="button">Remove</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Code Input Group -->
+<div class="mb-space-lg">
+<label class="block font-label-md text-label-md text-text-secondary mb-1" for="promoCode">Corporate Voucher or Partner Code</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<input class="w-full h-10 px-3 rounded-lg bg-surface-card border border-border-subtle text-text-primary font-label-mono text-body-sm uppercase focus:outline-none focus:border-primary-container" id="promoCode" placeholder="LAPHUB-DEV-2025" type="text"/>
+</div>
+<button class="px-4 h-10 rounded-lg bg-surface-card-hover border border-border-subtle hover:border-primary-container text-text-primary hover:text-primary-container font-label-md text-label-md transition-all" type="button">
+                Apply
+              </button>
+</div>
+</div>
+<!-- Cost Calculation Breakdown Table -->
+<div class="space-y-space-sm pt-space-md border-t border-border-subtle font-body-md text-body-md">
+<div class="flex justify-between text-text-secondary">
+<span>Hardware Subtotal</span>
+<span class="font-label-mono text-text-primary">$2,568.00</span>
+</div>
+<div class="flex justify-between text-text-secondary">
+<span class="flex items-center gap-1">
+                Estimated Sales Tax (CA 7.00%)
+                <span class="material-symbols-outlined text-[14px] text-text-muted cursor-help" title="Calculated according to shipping jurisdiction">help</span>
+</span>
+<span class="font-label-mono text-text-primary">$179.76</span>
+</div>
+<div class="flex justify-between text-text-secondary">
+<span>Insured Standard Shipping</span>
+<span class="font-label-mono text-status-success font-semibold">FREE ($0.00)</span>
+</div>
+<div class="pt-space-sm border-t border-border-subtle flex justify-between items-baseline">
+<div>
+<span class="font-headline-md text-headline-md text-text-primary font-bold">Total Due</span>
+<span class="block font-label-mono text-[11px] text-text-muted">ALL TAXES &amp; TRANSIT INSURANCE INCLUDED</span>
+</div>
+<div class="text-right">
+<span class="font-headline-lg text-headline-lg text-primary-container font-extrabold tracking-tight">$2,747.76</span>
+<span class="block font-label-mono text-[11px] text-primary">USD NET 0</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Buyer Hardware Assurance Bento Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-space-sm">
+<div class="glass-surface p-space-md rounded-xl flex items-start gap-space-sm border border-border-subtle">
+<div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-status-success border border-status-success/30 flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">published_with_changes</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[14px] text-text-primary font-semibold">30-Day Hassle-Free Returns</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Zero restocking fees on manufacturer factory seals. Prepaid insured pickup.</p>
+</div>
+</div>
+<div class="glass-surface p-space-md rounded-xl flex items-start gap-space-sm border border-border-subtle">
+<div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-primary-container border border-primary-container/30 flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[14px] text-text-primary font-semibold">Official OEM Brand Warranty</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">2-Year North America hardware coverage + on-site technician triage support.</p>
+</div>
+</div>
+<div class="glass-surface p-space-md rounded-xl flex items-start gap-space-sm border border-border-subtle">
+<div class="w-10 h-10 rounded-lg bg-surface-card flex items-center justify-center text-secondary border border-secondary/30 flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-[14px] text-text-primary font-semibold">Tamper-Evident Delivery Box</h4>
+<p class="font-body-sm text-body-sm text-text-muted mt-0.5">Fiber-reinforced anti-theft serialized seal verification before customer handoff.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Standard Footer (Exact Shared Spec Mapping) -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-border-subtle py-space-2xl px-space-lg md:px-margin-desktop">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-space-lg">
+<!-- Brand & Compliance Column -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left gap-1">
+<span class="font-headline-md text-headline-md font-extrabold text-primary-container">LapHub</span>
+<p class="font-body-sm text-body-sm text-text-muted max-w-md">© 2025 LapHub Inc. Ultra-Performance Computing Architectures. All rights reserved.</p>
+<div class="flex items-center gap-3 mt-2">
+<span class="px-2 py-0.5 rounded bg-surface-card text-[11px] font-label-mono text-text-secondary border border-border-subtle">Norton Secured</span>
+<span class="px-2 py-0.5 rounded bg-surface-card text-[11px] font-label-mono text-text-secondary border border-border-subtle">PCI DSS Level 1</span>
+<span class="px-2 py-0.5 rounded bg-surface-card text-[11px] font-label-mono text-text-secondary border border-border-subtle">SOC 2 Type II</span>
+</div>
+</div>
+<!-- Links Column (Exact Labels from JSON) -->
+<div class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2 font-label-mono text-label-mono">
+<a class="text-text-muted hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#">Hardware Warranty</a>
+<a class="text-text-muted hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#">Enterprise Leasing</a>
+<a class="text-text-muted hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#">Terms of Sale</a>
+<a class="text-text-muted hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#">Privacy Protocol</a>
+<a class="text-text-muted hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#">Technical Support</a>
+<a class="text-text-muted hover:text-primary-container transition-colors duration-150 active:opacity-80" href="#">Driver Repository</a>
+</div>
+</div>
+</footer>
+<!-- Interactive JavaScript for Payment Tab Switching -->
+<script>
+    function switchPayment(method) {
+      const tabs = ['card', 'netbanking', 'upi', 'cod'];
+      tabs.forEach(item => {
+        const btn = document.getElementById('tab-' + item);
+        const content = document.getElementById('content-' + item);
+        
+        if (item === method) {
+          btn.className = "py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border bg-primary-container/15 text-primary-container border-primary-container flex flex-col items-center gap-1 shadow-[0_0_12px_rgba(0,229,255,0.2)]";
+          content.classList.remove('hidden');
+        } else {
+          btn.className = "py-2.5 px-2 rounded-lg text-center font-label-md text-label-md transition-all border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-surface-card-hover/40 flex flex-col items-center gap-1";
+          content.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body></html>
